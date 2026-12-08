@@ -1,0 +1,358 @@
+{
+  "book": "HTML/CSS講座 基礎",
+  "bookSlug": "html-css-basics",
+  "syllabusRef": "HTML/CSS基礎講座",
+  "lessonNumbers": [
+    2
+  ],
+  "unitId": "1",
+  "unitTitle": "1. Webシステムの概要/環境構築",
+  "unitSlug": "01-web-system-overview-and-setup",
+  "fetchedAt": "2026-12-08T08:05:24.431Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "今回の内容",
+      "text": "・HTML/CSSを学ぶメリット\n・Webシステムの仕組み",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要",
+      "text": "・HTML/CSSを学ぶメリット（今回のトピック）\n・Webシステムの仕組み",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要 - HTML/CSSを学ぶメリット",
+      "text": "1. Web開発の基礎\nHTMLは、Webブラウザが表示する内容（テキスト・画像・リンクなど）と構造を定義します。\nWeb制作の基礎をしっかりと固めることができます。\n2. デザインとレイアウトの制御\nCSSは、Webページの見た目やレイアウトを自在にコントロールできます。\nこれにより、ユーザーにとって魅力的で使いやすいWebページが作成できるようになります。\n3. フロントエンド開発のスキル向上\nHTML/CSSのスキルは、JavaScriptなどの他のフロントエンド技術を学ぶ際に大いに役立ちます。\n4. SEOの理解と実装\nHTMLは、検索エンジン最適化（SEO）のための基本的な構造を提供します。\n適切なタグやメタデータを使うことで、Webサイトの検索エンジンランキングを向上させることができます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要",
+      "text": "・HTML/CSSを学ぶメリット\n・Webシステムの仕組み（今回のトピック）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要 - Webシステムの仕組み",
+      "text": "Webサイトは、目的に応じて様々な種類分けがされます。\n\n【Webサイトの種類と説明】\n・業務支援サイト：企業の運営をサポートするWebサイト。業務効率化・データの一元管理など目的は企業ごとに異なります。\n・コーポレートサイト：企業や組織の情報を提供するWebサイト。企業の情報を伝え、ブランドイメージを形成することが主な目的です。\n・ECサイト：商品やサービスをオンラインで販売するためのWebサイト。\n・メディアサイト：ニュース・記事・リポートなどを提供するWebサイト。\n・コミュニティサイト：ユーザー同士が交流し、情報を共有するためのWebサイト。\n・ブログサイト：個人や企業が定期的にコンテンツを発信するためのWebサイト。\n\n[CHECK]\nこの講座では、基本的な業務支援サイトのページデザイン・作成を目標としています。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要 - Webシステムの仕組み",
+      "text": "Webサイトは、様々な素材を基に構成されています。\n\n【Webサイトの構成要素と拡張子】\n・HTML：HTML（.html）\n・CSS：CSS(.css)\n・動的処理：JavaScript(.js)\n・画像：PNG(.png)、JPEG(.jpegまたは.jpg)、GIF(.gif)など\n・音声：MP3(.mp3)、WAV(.wav)、AIFF(.aif)など\n・動画：MP4(.mp4)、AVI(.avi)、mov(.mov)など\n\nWebサイトはこれらの素材が組み合わさって構成され、ユーザーに対してコンテンツを提供し、機能を実現します。これらの素材を適切に選定することで、Webサイトのパフォーマンス・ユーザーエクスペリエンス・検索エンジンでの評価が向上します。\n\n[CHECK]\nWebサイトは、様々な構成要素から成り立っています。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要 - Webシステムの仕組み",
+      "text": "Webページはどのように閲覧できているのでしょうか？\n（例）「https://sie.co.jp/」にアクセスしたとき\n\n[図解] 左側に「表示上の変化」としてブラウザにWebページが表示されている画面スクリーンショット、右側に「実際に行われている通信」のフロー図が示されている。クライアントはまずDNSサーバへ「名前解決」のやり取りを行い、次にWebサーバへ「リクエスト」を送り、Webサーバから「レスポンス」を受け取る。\n\n[CHECK]\nクライアントとWebサーバー間で、HTTPリクエストとHTTPレスポンスがやり取りされている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要 - Webシステムの仕組み",
+      "text": "クライアントがサーバーに対してリソースを要求する際、リクエストメッセージが送信されます。\nリクエストメッセージの構造は以下のようになっています。\n1. リクエストライン\nメソッド、リクエストURI、HTTPバージョンから構成される。\n2. ヘッダー\nリクエストに関する追加情報が含まれます。\n3. 空行\nヘッダーとリクエストボディを区切るための空行です。\n4. リクエストボディ\nPOSTやPUTリクエストなどでサーバーに送信するデータを含みます。\nGETリクエストでは通常、ボディは含まれません。\n\n[図解] クライアントからWebサーバへ向かう「リクエスト」（赤字強調）と、Webサーバからクライアントへ返る「レスポンス」の矢印図。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要 - Webシステムの仕組み",
+      "text": "リクエストメッセージの冒頭である、リクエストラインは3つの部分で構成されます。\n1. メソッド：クライアントが行いたい操作を指定します。\n・GET：リソースを取得する。\n・POST：リソースを送信して作成または処理する。\n・PUT：リソースを完全に更新または置き換えする。\n・DELETE：リソースを削除する。\n\n2. URL：特定のWebリソースを指し示すためのアドレスです。\n例：https://www.example.com/path/to/resource?query=param#fragment\n・https://：プロトコル\n・www.example.com：ドメイン名\n・/path/to/resource：サーバー内の特定のリソースへのパス\n・?query=param：クエリパラメータ（オプション）\n・#fragment：フラグメント識別子（ページ内の特定の位置を指す）\n\n3. プロトコルバージョン：使用するHTTPのバージョンを指定します（例: HTTP/1.1）。",
+      "codeBlocks": [
+        "https://www.example.com/path/to/resource?query=param#fragment"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要 - Webシステムの仕組み",
+      "text": "サーバーがクライアントからのリクエストに応答する際、レスポンスメッセージが送信されます。\nレスポンスメッセージの構造は以下のようになっています。\n1. ステータスライン\nHTTPバージョン、ステータスコード、ステータスメッセージから構成される。\n2. ヘッダー\nレスポンスに関する追加情報が含まれます。\n3. 空行\nヘッダーとレスポンスボディを区切るための空行です。\n4. レスポンスボディ\nクライアントに返される実際のデータが含まれます。\nHTML・画像・JSONデータなどのリクエストされたリソースがここに含まれます。\n\n[図解] クライアントからWebサーバへの「リクエスト」と、Webサーバからクライアントへ返る「レスポンス」（赤字強調）の矢印図。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "Webシステムの概要 - Webシステムの仕組み",
+      "text": "レスポンスメッセージの冒頭である、ステータスラインは3つの部分で構成されます。\n1. プロトコルバージョン：使用しているHTTPのバージョンを指定します（例: HTTP/1.1）。\n2. ステータスコード：リクエストの処理結果を示す3桁の数字\n3. ステータスメッセージ\n\n【主なステータスコード一覧】\n・1xx（処理が継続中）：100 Continue（サーバーがリクエストの処理を継続中）\n・2xx（正常終了）：200 OK（リクエストが正常処理され、レスポンスが返された。）、201 Created（リクエスト成功し、リソースが作成された）\n・3xx（リダイレクト）：301 Moved Permanently（リソースが恒久的に別の場所に移動された。）、302 Found（リソースが一時的に別の場所に移動された。）\n・4xx（クライアントエラー）：401 Unauthorized（認証が必要なリソースに対して、認証情報がない。）、403 Forbidden（アクセス権限がないため、リクエストが拒否された。）、404 Not Found（リクエストしたリソースがサーバー上に存在しないことを示しています。）\n・5xx（サーバエラー）：500 Internal Server Error（サーバー内部でエラーが発生した。）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "1-1. Webシステムの概要",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n・HTML/CSSを学ぶことで、Web開発の基礎が学べます。\n・Webサイトは、業務支援サイト・コーポレートサイトなど目的に応じて分類されます。\n・リクエストメッセージは、リクエストライン・ヘッダー・空行・リクエストボディから構成されます。\n・リクエストラインは、メソッド・リクエストURI・HTTPバージョンから構成されます。\n・レスポンスメッセージは、ステータスライン・ヘッダー・空行・レスポンスボディから構成されます。\n・ステータスラインはHTTPバージョン・ステータスコード・ステータスメッセージから構成されます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "今回の内容",
+      "text": "・テキストエディタとは\n・開発者ツールとは",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p01.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "テキストエディタと開発者ツール",
+      "text": "・テキストエディタとは（今回のトピック）\n・開発者ツールとは",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p02.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "テキストエディタと開発者ツール - テキストエディタとは",
+      "text": "テキストエディタとは、テキストデータを作成、編集するためのソフトウェアのことです。\n\n主な機能は、以下の通りです。\n・プレーンテキスト編集\n・シンタックスハイライト\n・自動補完\n・プラグインと拡張機能\n\n代表的なテキストエディタとして、\nVisual Studio Code・サクラエディタ・Atom・Brackets・Notepad++・Sublime Text・Vim\nなどが挙げられます。\n\n[CHECK]\nテキストエディタにより、効率的でエラーの少ないコーディングが実現します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p03.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "テキストエディタと開発者ツール - テキストエディタとは",
+      "text": "Visual Studio Codeをインストールし、使用してみましょう。\n① Visual Studio Codeのインストールサイトにアクセス。\n自身のOSに対応するインストーラーをダウンロードします。\n② インストーラを実行。\n\n[図解] Visual Studio Code公式ダウンロードページ（Windows / Linux / Mac 用のダウンロードボタン）と、ダウンロードしたインストーラファイル「VSCodeUserSetup-x64-1.91.1.exe」のスクリーンショット。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p04.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "テキストエディタと開発者ツール - テキストエディタとは",
+      "text": "[図解] Visual Studio Codeの画面構成図。\n・アクティビティバー（左端のアイコン列）\n・サイドバー（左側のエクスプローラー等）\n・エディタ（中央上のコード編集領域。2-1.html のコードが表示されている）\n・パネル（中央下の問題・出力・デバッグコンソール等）\n・ステータスバー（最下部の行・列・UTF-8・HTML・Go Live・Prettier等の表示バー）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>HTML基本書式</title>\n  </head>\n  <body>\n    <h1>HTMLの基本書式</h1>\n    <p>これはHTMLの基本書式の例です。</p>\n  </body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p05.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "テキストエディタと開発者ツール - テキストエディタとは",
+      "text": "Visual Studio Code（VS Code）には、HTML/CSSを記述する際に役立つ拡張機能が数多くあります。\n以下に、HTML/CSSの開発において重宝される拡張機能をいくつか紹介します。\n\n【おすすめの拡張機能】\n・Live Sever（Live Server）：開発中のHTMLファイルをローカルのWebサーバーでホットリロード（自動リロード）しながらプレビューできる拡張機能です。\n・Prettier：コードのフォーマットを自動で整えてくれる拡張機能です。HTML・CSS・JavaScriptなど、さまざまな言語に対応しています。\n・HTML CSS Support：HTMLファイル内で使用しているクラスやIDに対して、リアルタイムでCSSファイル内のスタイルを補完してくれる拡張機能です。\n・Emmet：VS Codeに標準搭載されている機能で、HTMLやCSSのコードを高速に書くためのショートカット集です。\n・Auto Rename Tag：HTMLタグを編集する際、開始タグと終了タグの両方を自動的に変更する拡張機能です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p06.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "テキストエディタと開発者ツール",
+      "text": "・テキストエディタとは\n・開発者ツールとは（今回のトピック）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p07.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "テキストエディタと開発者ツール - 開発者ツールとは",
+      "text": "開発者ツールは、ブラウザ内で動作するウェブページの解析やデバッグを行うツールです。\n主要なブラウザ（Google Chrome・Firefox・Microsoft Edge・Safari）には開発者ツールが内蔵されています。\n\n■ 開発者ツールの主なタブ\n・Elements: HTMLやCSSの構造を確認、編集できます。\n・Console: JavaScriptのエラーやログを確認できます。直接JavaScriptを実行することも可能です。\n・Network: ページのリソース（画像、スクリプト、CSSなど）のロード状況を確認し、分析できます。\n・Sources: JavaScriptファイルのデバッグやコードのステップ実行が可能です。\n・Performance: ページのレンダリングパフォーマンスを分析できます。\n・Application: Web StorageやCookie、セッション情報を確認できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p08.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "Webシステムの概要 - Webシステムの仕組み（開発者ツールの開き方）",
+      "text": "画面上で右クリックし、「開発者ツールで調査する」を押下すると開発者ツールが開きます。\nショートカットキー「Ctrl + Shift + I」または「F12」の押下でも表示できます。\n\n[図解] 「https://sie.co.jp/のソース(一部抜粋)」として、開発者ツールの「要素（Elements）」タブでHTMLソース（<!DOCTYPE html>、<html ...>、<head>、<body>、<div id=\"header-sticky-wrapper\" ...>、<section id=\"home\" ...> など）が表示されているスクリーンショット。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p09.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "テキストエディタと開発者ツール - 開発者ツールとは",
+      "text": "「Ctr+Shift+C」（Ctrl+Shift+C）でページ上の検査対象要素を選択できます。\n\n[図解] ブラウザ画面の要素検査モードのスクリーンショット。右上の要素選択アイコン（赤枠）を有効にし、ページ上部のヘッダー要素にカーソルを合わせることで、左側に要素のサイズ・Color・Font・Margin・Paddingなどのポップアップが表示され、右側の開発者ツール上で該当する `<div class=\"container\">` がハイライトされている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p10.png"
+    },
+    {
+      "pageNumber": 23,
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n・テキストエディタとは、テキストデータを作成、編集するためのソフトウェアのことです。\n・Visual Studio Code（VSCode）は機能が充実しており、人気のテキストエディタです。ニーズに合わせて拡張機能のカスタマイズが可能です。\n・開発者ツールは、ブラウザ内で動作するウェブページの解析やデバッグを行うツールです。\n・開発者ツールは、ブラウザによって機能や表示が異なります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p11.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "1-1. Webシステムの概要",
+      "pageCount": 12,
+      "slides": [
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p01.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p02.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p03.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p04.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p05.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p06.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p07.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p08.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p09.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p10.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p11.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-01-1-1-web-p12.png"
+      ]
+    },
+    {
+      "sectionTitle": "1-2. テキストエディタと開発者ツール",
+      "pageCount": 11,
+      "slides": [
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p01.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p02.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p03.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p04.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p05.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p06.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p07.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p08.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p09.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p10.png",
+        "raw/html-css-basics/slides/01-web-system-overview-and-setup/01-02-1-2-p11.png"
+      ]
+    }
+  ],
+  "slideCount": 23,
+  "fullText": "今回の内容\n・HTML/CSSを学ぶメリット\n・Webシステムの仕組み\n\nWebシステムの概要\n・HTML/CSSを学ぶメリット（今回のトピック）\n・Webシステムの仕組み\n\nWebシステムの概要 - HTML/CSSを学ぶメリット\n1. Web開発の基礎\nHTMLは、Webブラウザが表示する内容（テキスト・画像・リンクなど）と構造を定義します。\nWeb制作の基礎をしっかりと固めることができます。\n2. デザインとレイアウトの制御\nCSSは、Webページの見た目やレイアウトを自在にコントロールできます。\nこれにより、ユーザーにとって魅力的で使いやすいWebページが作成できるようになります。\n3. フロントエンド開発のスキル向上\nHTML/CSSのスキルは、JavaScriptなどの他のフロントエンド技術を学ぶ際に大いに役立ちます。\n4. SEOの理解と実装\nHTMLは、検索エンジン最適化（SEO）のための基本的な構造を提供します。\n適切なタグやメタデータを使うことで、Webサイトの検索エンジンランキングを向上させることができます。\n\nWebシステムの概要\n・HTML/CSSを学ぶメリット\n・Webシステムの仕組み（今回のトピック）\n\nWebシステムの概要 - Webシステムの仕組み\nWebサイトは、目的に応じて様々な種類分けがされます。\n\n【Webサイトの種類と説明】\n・業務支援サイト：企業の運営をサポートするWebサイト。業務効率化・データの一元管理など目的は企業ごとに異なります。\n・コーポレートサイト：企業や組織の情報を提供するWebサイト。企業の情報を伝え、ブランドイメージを形成することが主な目的です。\n・ECサイト：商品やサービスをオンラインで販売するためのWebサイト。\n・メディアサイト：ニュース・記事・リポートなどを提供するWebサイト。\n・コミュニティサイト：ユーザー同士が交流し、情報を共有するためのWebサイト。\n・ブログサイト：個人や企業が定期的にコンテンツを発信するためのWebサイト。\n\n[CHECK]\nこの講座では、基本的な業務支援サイトのページデザイン・作成を目標としています。\n\nWebシステムの概要 - Webシステムの仕組み\nWebサイトは、様々な素材を基に構成されています。\n\n【Webサイトの構成要素と拡張子】\n・HTML：HTML（.html）\n・CSS：CSS(.css)\n・動的処理：JavaScript(.js)\n・画像：PNG(.png)、JPEG(.jpegまたは.jpg)、GIF(.gif)など\n・音声：MP3(.mp3)、WAV(.wav)、AIFF(.aif)など\n・動画：MP4(.mp4)、AVI(.avi)、mov(.mov)など\n\nWebサイトはこれらの素材が組み合わさって構成され、ユーザーに対してコンテンツを提供し、機能を実現します。これらの素材を適切に選定することで、Webサイトのパフォーマンス・ユーザーエクスペリエンス・検索エンジンでの評価が向上します。\n\n[CHECK]\nWebサイトは、様々な構成要素から成り立っています。\n\nWebシステムの概要 - Webシステムの仕組み\nWebページはどのように閲覧できているのでしょうか？\n（例）「https://sie.co.jp/」にアクセスしたとき\n\n[図解] 左側に「表示上の変化」としてブラウザにWebページが表示されている画面スクリーンショット、右側に「実際に行われている通信」のフロー図が示されている。クライアントはまずDNSサーバへ「名前解決」のやり取りを行い、次にWebサーバへ「リクエスト」を送り、Webサーバから「レスポンス」を受け取る。\n\n[CHECK]\nクライアントとWebサーバー間で、HTTPリクエストとHTTPレスポンスがやり取りされている。\n\nWebシステムの概要 - Webシステムの仕組み\nクライアントがサーバーに対してリソースを要求する際、リクエストメッセージが送信されます。\nリクエストメッセージの構造は以下のようになっています。\n1. リクエストライン\nメソッド、リクエストURI、HTTPバージョンから構成される。\n2. ヘッダー\nリクエストに関する追加情報が含まれます。\n3. 空行\nヘッダーとリクエストボディを区切るための空行です。\n4. リクエストボディ\nPOSTやPUTリクエストなどでサーバーに送信するデータを含みます。\nGETリクエストでは通常、ボディは含まれません。\n\n[図解] クライアントからWebサーバへ向かう「リクエスト」（赤字強調）と、Webサーバからクライアントへ返る「レスポンス」の矢印図。\n\nWebシステムの概要 - Webシステムの仕組み\nリクエストメッセージの冒頭である、リクエストラインは3つの部分で構成されます。\n1. メソッド：クライアントが行いたい操作を指定します。\n・GET：リソースを取得する。\n・POST：リソースを送信して作成または処理する。\n・PUT：リソースを完全に更新または置き換えする。\n・DELETE：リソースを削除する。\n\n2. URL：特定のWebリソースを指し示すためのアドレスです。\n例：https://www.example.com/path/to/resource?query=param#fragment\n・https://：プロトコル\n・www.example.com：ドメイン名\n・/path/to/resource：サーバー内の特定のリソースへのパス\n・?query=param：クエリパラメータ（オプション）\n・#fragment：フラグメント識別子（ページ内の特定の位置を指す）\n\n3. プロトコルバージョン：使用するHTTPのバージョンを指定します（例: HTTP/1.1）。\n\nhttps://www.example.com/path/to/resource?query=param#fragment\n\nWebシステムの概要 - Webシステムの仕組み\nサーバーがクライアントからのリクエストに応答する際、レスポンスメッセージが送信されます。\nレスポンスメッセージの構造は以下のようになっています。\n1. ステータスライン\nHTTPバージョン、ステータスコード、ステータスメッセージから構成される。\n2. ヘッダー\nレスポンスに関する追加情報が含まれます。\n3. 空行\nヘッダーとレスポンスボディを区切るための空行です。\n4. レスポンスボディ\nクライアントに返される実際のデータが含まれます。\nHTML・画像・JSONデータなどのリクエストされたリソースがここに含まれます。\n\n[図解] クライアントからWebサーバへの「リクエスト」と、Webサーバからクライアントへ返る「レスポンス」（赤字強調）の矢印図。\n\nWebシステムの概要 - Webシステムの仕組み\nレスポンスメッセージの冒頭である、ステータスラインは3つの部分で構成されます。\n1. プロトコルバージョン：使用しているHTTPのバージョンを指定します（例: HTTP/1.1）。\n2. ステータスコード：リクエストの処理結果を示す3桁の数字\n3. ステータスメッセージ\n\n【主なステータスコード一覧】\n・1xx（処理が継続中）：100 Continue（サーバーがリクエストの処理を継続中）\n・2xx（正常終了）：200 OK（リクエストが正常処理され、レスポンスが返された。）、201 Created（リクエスト成功し、リソースが作成された）\n・3xx（リダイレクト）：301 Moved Permanently（リソースが恒久的に別の場所に移動された。）、302 Found（リソースが一時的に別の場所に移動された。）\n・4xx（クライアントエラー）：401 Unauthorized（認証が必要なリソースに対して、認証情報がない。）、403 Forbidden（アクセス権限がないため、リクエストが拒否された。）、404 Not Found（リクエストしたリソースがサーバー上に存在しないことを示しています。）\n・5xx（サーバエラー）：500 Internal Server Error（サーバー内部でエラーが発生した。）\n\n今回のまとめ\n今回のまとめです。以下のポイントを押さえておきましょう。\n・HTML/CSSを学ぶことで、Web開発の基礎が学べます。\n・Webサイトは、業務支援サイト・コーポレートサイトなど目的に応じて分類されます。\n・リクエストメッセージは、リクエストライン・ヘッダー・空行・リクエストボディから構成されます。\n・リクエストラインは、メソッド・リクエストURI・HTTPバージョンから構成されます。\n・レスポンスメッセージは、ステータスライン・ヘッダー・空行・レスポンスボディから構成されます。\n・ステータスラインはHTTPバージョン・ステータスコード・ステータスメッセージから構成されます。\n\n今回の内容\n・テキストエディタとは\n・開発者ツールとは\n\nテキストエディタと開発者ツール\n・テキストエディタとは（今回のトピック）\n・開発者ツールとは\n\nテキストエディタと開発者ツール - テキストエディタとは\nテキストエディタとは、テキストデータを作成、編集するためのソフトウェアのことです。\n\n主な機能は、以下の通りです。\n・プレーンテキスト編集\n・シンタックスハイライト\n・自動補完\n・プラグインと拡張機能\n\n代表的なテキストエディタとして、\nVisual Studio Code・サクラエディタ・Atom・Brackets・Notepad++・Sublime Text・Vim\nなどが挙げられます。\n\n[CHECK]\nテキストエディタにより、効率的でエラーの少ないコーディングが実現します。\n\nテキストエディタと開発者ツール - テキストエディタとは\nVisual Studio Codeをインストールし、使用してみましょう。\n① Visual Studio Codeのインストールサイトにアクセス。\n自身のOSに対応するインストーラーをダウンロードします。\n② インストーラを実行。\n\n[図解] Visual Studio Code公式ダウンロードページ（Windows / Linux / Mac 用のダウンロードボタン）と、ダウンロードしたインストーラファイル「VSCodeUserSetup-x64-1.91.1.exe」のスクリーンショット。\n\nテキストエディタと開発者ツール - テキストエディタとは\n[図解] Visual Studio Codeの画面構成図。\n・アクティビティバー（左端のアイコン列）\n・サイドバー（左側のエクスプローラー等）\n・エディタ（中央上のコード編集領域。2-1.html のコードが表示されている）\n・パネル（中央下の問題・出力・デバッグコンソール等）\n・ステータスバー（最下部の行・列・UTF-8・HTML・Go Live・Prettier等の表示バー）\n\n<!DOCTYPE html>\n<html lang=\"ja\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>HTML基本書式</title>\n  </head>\n  <body>\n    <h1>HTMLの基本書式</h1>\n    <p>これはHTMLの基本書式の例です。</p>\n  </body>\n</html>\n\nテキストエディタと開発者ツール - テキストエディタとは\nVisual Studio Code（VS Code）には、HTML/CSSを記述する際に役立つ拡張機能が数多くあります。\n以下に、HTML/CSSの開発において重宝される拡張機能をいくつか紹介します。\n\n【おすすめの拡張機能】\n・Live Sever（Live Server）：開発中のHTMLファイルをローカルのWebサーバーでホットリロード（自動リロード）しながらプレビューできる拡張機能です。\n・Prettier：コードのフォーマットを自動で整えてくれる拡張機能です。HTML・CSS・JavaScriptなど、さまざまな言語に対応しています。\n・HTML CSS Support：HTMLファイル内で使用しているクラスやIDに対して、リアルタイムでCSSファイル内のスタイルを補完してくれる拡張機能です。\n・Emmet：VS Codeに標準搭載されている機能で、HTMLやCSSのコードを高速に書くためのショートカット集です。\n・Auto Rename Tag：HTMLタグを編集する際、開始タグと終了タグの両方を自動的に変更する拡張機能です。\n\nテキストエディタと開発者ツール\n・テキストエディタとは\n・開発者ツールとは（今回のトピック）\n\nテキストエディタと開発者ツール - 開発者ツールとは\n開発者ツールは、ブラウザ内で動作するウェブページの解析やデバッグを行うツールです。\n主要なブラウザ（Google Chrome・Firefox・Microsoft Edge・Safari）には開発者ツールが内蔵されています。\n\n■ 開発者ツールの主なタブ\n・Elements: HTMLやCSSの構造を確認、編集できます。\n・Console: JavaScriptのエラーやログを確認できます。直接JavaScriptを実行することも可能です。\n・Network: ページのリソース（画像、スクリプト、CSSなど）のロード状況を確認し、分析できます。\n・Sources: JavaScriptファイルのデバッグやコードのステップ実行が可能です。\n・Performance: ページのレンダリングパフォーマンスを分析できます。\n・Application: Web StorageやCookie、セッション情報を確認できます。\n\nWebシステムの概要 - Webシステムの仕組み（開発者ツールの開き方）\n画面上で右クリックし、「開発者ツールで調査する」を押下すると開発者ツールが開きます。\nショートカットキー「Ctrl + Shift + I」または「F12」の押下でも表示できます。\n\n[図解] 「https://sie.co.jp/のソース(一部抜粋)」として、開発者ツールの「要素（Elements）」タブでHTMLソース（<!DOCTYPE html>、<html ...>、<head>、<body>、<div id=\"header-sticky-wrapper\" ...>、<section id=\"home\" ...> など）が表示されているスクリーンショット。\n\nテキストエディタと開発者ツール - 開発者ツールとは\n「Ctr+Shift+C」（Ctrl+Shift+C）でページ上の検査対象要素を選択できます。\n\n[図解] ブラウザ画面の要素検査モードのスクリーンショット。右上の要素選択アイコン（赤枠）を有効にし、ページ上部のヘッダー要素にカーソルを合わせることで、左側に要素のサイズ・Color・Font・Margin・Paddingなどのポップアップが表示され、右側の開発者ツール上で該当する `<div class=\"container\">` がハイライトされている。\n\n今回のまとめ\n今回のまとめです。以下のポイントを押さえておきましょう。\n・テキストエディタとは、テキストデータを作成、編集するためのソフトウェアのことです。\n・Visual Studio Code（VSCode）は機能が充実しており、人気のテキストエディタです。ニーズに合わせて拡張機能のカスタマイズが可能です。\n・開発者ツールは、ブラウザ内で動作するウェブページの解析やデバッグを行うツールです。\n・開発者ツールは、ブラウザによって機能や表示が異なります。",
+  "studyMeta": {
+    "summary": "HTML/CSSを学ぶメリットやWebサイトの種類・構成要素、クライアントとWebサーバー間のHTTP通信（リクエスト・レスポンスの構造やステータスコード）といったWebシステムの基本仕組みを解説する単元。後半では、開発環境としてVisual Studio Code（VS Code）の導入・画面構成・おすすめ拡張機能、およびブラウザ内蔵の開発者ツールの使い方を学ぶ。",
+    "keyPoints": [
+      "HTMLはWebページの内容と構造を定義し、CSSは見た目やレイアウトを制御する（SEOやJavaScript学習の基礎にもなる）",
+      "Webサイトは業務支援・コーポレート・EC・メディア・コミュニティ・ブログなどの種類があり、HTML/CSS/JS/画像/音声/動画などで構成される",
+      "Webページ閲覧時はDNSによる名前解決後、クライアントとWebサーバー間でHTTPリクエストとHTTPレスポンスをやり取りする",
+      "HTTPリクエストは「リクエストライン（メソッド・URI・HTTPバージョン）」「ヘッダー」「空行」「リクエストボディ」で構成される",
+      "HTTPレスポンスは「ステータスライン（HTTPバージョン・ステータスコード・ステータスメッセージ）」「ヘッダー」「空行」「レスポンスボディ」で構成される",
+      "VS Codeはアクティビティバー・サイドバー・エディタ・パネル・ステータスバーで構成され、Live ServerやPrettierなどの拡張機能で開発効率を高められる",
+      "ブラウザの開発者ツール（F12 / Ctrl+Shift+I）を使うと、ElementsやNetworkなどのタブでHTML/CSSの解析やデバッグができる"
+    ],
+    "terms": [
+      {
+        "term": "HTTPリクエスト",
+        "meaning": "クライアントからWebサーバーへリソースを要求する際に送るメッセージ。リクエストライン・ヘッダー・空行・リクエストボディで構成される。"
+      },
+      {
+        "term": "HTTPレスポンス",
+        "meaning": "Webサーバーがクライアントのリクエストに応答して返すメッセージ。ステータスライン・ヘッダー・空行・レスポンスボディで構成される。"
+      },
+      {
+        "term": "HTTPメソッド",
+        "meaning": "クライアントが行いたい操作を指定するもの。GET（取得）、POST（送信・作成）、PUT（更新・置換）、DELETE（削除）などがある。"
+      },
+      {
+        "term": "URL",
+        "meaning": "特定のWebリソースを指し示すアドレス。プロトコル・ドメイン名・パス・クエリパラメータ・フラグメント識別子で構成される。"
+      },
+      {
+        "term": "HTTPステータスコード",
+        "meaning": "リクエストの処理結果を示す3桁の数字。2xxは正常終了（200 OK等）、3xxはリダイレクト、4xxはクライアントエラー（404 Not Found等）、5xxはサーバーエラー（500等）。"
+      },
+      {
+        "term": "DNSサーバ",
+        "meaning": "ドメイン名とIPアドレスを対応づける「名前解決」を行うサーバー。"
+      },
+      {
+        "term": "SEO",
+        "meaning": "検索エンジン最適化（Search Engine Optimization）。適切なHTMLタグやメタデータで検索ランキングを向上させる取り組み。"
+      },
+      {
+        "term": "テキストエディタ",
+        "meaning": "テキストデータを作成・編集するソフトウェア。シンタックスハイライトや自動補完などの機能を持つ。"
+      },
+      {
+        "term": "Visual Studio Code (VS Code)",
+        "meaning": "高機能で拡張機能によるカスタマイズが可能な人気のテキストエディタ。"
+      },
+      {
+        "term": "Live Server",
+        "meaning": "開発中のHTMLファイルをローカルサーバーで自動リロード（ホットリロード）しながらプレビューできるVS Code拡張機能。"
+      },
+      {
+        "term": "Prettier",
+        "meaning": "HTML・CSS・JavaScriptなどのコードフォーマットを自動で整形してくれるVS Code拡張機能。"
+      },
+      {
+        "term": "Emmet",
+        "meaning": "VS Codeに標準搭載されている、HTMLやCSSのコードを高速に記述するためのショートカット機能。"
+      },
+      {
+        "term": "開発者ツール",
+        "meaning": "ブラウザに内蔵されたWebページの解析・デバッグ用ツール。F12またはCtrl+Shift+Iで開く。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "HTTPリクエストメッセージの冒頭にある「リクエストライン」を構成する3つの要素の組み合わせとして正しいものはどれか？",
+        "choices": [
+          "A. メソッド・リクエストURI・HTTPバージョン",
+          "B. HTTPバージョン・ステータスコード・ステータスメッセージ",
+          "C. ヘッダー・空行・リクエストボディ",
+          "D. プロトコル・ドメイン名・クエリパラメータ"
+        ],
+        "answer": "A. メソッド・リクエストURI・HTTPバージョン",
+        "explanation": "リクエストラインはメソッド（GET/POST等）、リクエストURI、HTTPバージョンで構成されます。Bはレスポンスのステータスラインの構成です。"
+      },
+      {
+        "type": "選択",
+        "question": "HTTPステータスコードのうち、「リクエストしたリソースがサーバー上に存在しない」ことを示すものはどれか？",
+        "choices": [
+          "A. 200 OK",
+          "B. 301 Moved Permanently",
+          "C. 403 Forbidden",
+          "D. 404 Not Found"
+        ],
+        "answer": "D. 404 Not Found",
+        "explanation": "404 Not Foundはクライアントエラー（4xx）の一種で、指定されたリソースがサーバー上に存在しないことを表します。403はアクセス権限なしです。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "URL `https://www.example.com/path/to/resource?query=param#fragment` のうち、`#fragment` の部分はページ内の特定の位置を指す [ ____ ] と呼ばれる。",
+        "answer": "フラグメント識別子",
+        "explanation": "`#` から始まる部分はフラグメント識別子と呼ばれ、ページ内の特定の位置を指し示します。"
+      },
+      {
+        "type": "選択",
+        "question": "VS Codeの拡張機能のうち、HTMLタグを編集する際に開始タグと終了タグの両方を自動的に変更してくれるものはどれか？",
+        "choices": [
+          "A. Live Server",
+          "B. Prettier",
+          "C. Auto Rename Tag",
+          "D. Emmet"
+        ],
+        "answer": "C. Auto Rename Tag",
+        "explanation": "Auto Rename Tagは開始タグ・終了タグの片方を編集するともう片方も自動で書き換えてくれる拡張機能です。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "ブラウザの開発者ツールで、HTMLやCSSの構造を確認・編集できるタブは [ ____ ] である。",
+        "answer": "Elements",
+        "explanation": "Elements（要素）タブではHTMLやCSSの構造を確認・編集できます。ConsoleはJSログ、Networkはリソース読み込み状況を確認します。"
+      }
+    ]
+  }
+}

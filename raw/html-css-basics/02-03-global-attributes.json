@@ -1,0 +1,325 @@
+{
+  "book": "HTML/CSS講座 基礎",
+  "bookSlug": "html-css-basics",
+  "syllabusRef": "HTML/CSS基礎講座",
+  "lessonNumbers": [
+    2
+  ],
+  "unitId": "2-3",
+  "unitTitle": "2-3. グローバル属性",
+  "unitSlug": "02-03-global-attributes",
+  "fetchedAt": "2026-12-08T08:08:55.333Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "今回の内容",
+      "text": "・グローバル属性とは\n・代表的なグローバル属性",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性",
+      "text": "・グローバル属性とは（今回のトピック）\n・代表的なグローバル属性",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - グローバル属性とは",
+      "text": "HTMLのすべての要素に適用できる属性をグローバル属性と言います。\n特定の要素に限定されず、HTML全体で一貫して使うことができるため、非常に便利です。\n\nグローバル属性は、以下のような点において重要です。\n・一貫性の向上\nページ全体で一貫したスタイルや動作を適用するのに役立ちます。\n・アクセシビリティの向上\nツールチップ（title）・言語（lang）などを指定することで、アクセシビリティが向上します。\n・柔軟性の提供\nJavaScriptでデータの操作や表示/非表示の切り替えを行うためのカスタムデータ属性（data-*）や非表示属性（hidden）を使用することで、インタラクティブな機能を実現します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性",
+      "text": "・グローバル属性とは\n・代表的なグローバル属性（今回のトピック）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性",
+      "text": "代表的なグローバル属性として、以下の7つの属性を確認します。\n\n【代表的なグローバル属性一覧】\n・class：複数の要素に共通のスタイルや動作を適用します。複数のクラス名を指定することができ、スペースで区切ります。\n・id：要素を一意に識別します。特定の要素をCSSやJavaScriptで操作する際に便利です。\n・style：要素に直接スタイルを適用します。メンテナンスが難しいため、使用は最小限にするのが望ましいです。\n・title：要素に追加情報を提供します。ユーザーが要素上にマウスをホバーするとツールチップが表示されます。\n・hidden：要素を非表示にします。CSSやJavaScriptを使って表示することも可能です。\n・dir：テキストの表示方向を指定します。「ltr」（左から右）または「rtl」（右から左）を設定できます。\n・lang：要素内のテキストの言語を指定します。SEOやアクセシビリティの向上に役立ちます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（class属性）",
+      "text": "① class属性\nHTML要素に対して、CSSスタイルを適用するためのクラス名を指定する属性です。\n同じクラス名を持つ複数の要素に同じスタイルを適用することができます。（ファイル名: class_attr.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n  <head>\n    <style>.highlight {background-color: yellow;font-weight: bold;}</style>\n  </head>\n  <body>\n    <p class=\"highlight\">この段落はハイライトされています。</p>\n    <p>この段落は通常のテキストです。</p>\n    <p class=\"highlight\">こちらの段落もハイライトされています。</p>\n  </body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（class属性 実行結果）",
+      "text": "実行結果：\n[図解] ブラウザで `class_attr.html` を開いた画面。1つ目と3つ目の段落が黄色の背景・太字で表示され、2つ目の段落は通常のテキストで表示されている。\n\nページに3つの段落を表示しますが、そのうち2つには黄色の背景と太字を適用しています。\nスタイルは、class属性とCSSのクラスセレクタ (.highlight) を使って設定されています。\nこれにより、class=\"highlight\"が指定されたすべての要素に同じスタイルが適用されます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（id属性）",
+      "text": "② id属性\nHTML要素に一意の識別子を付与する属性です。\nCSSやJavaScriptで特定の要素を直接操作する際に使います。（ファイル名: id_attr.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <style>#special {background-color:lightblue;}</style>\n</head>\n<body>\n  <p id=\"special\">この段落は特別なスタイルが適用されています</p>\n  <p>これは通常の段落です。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（id属性 実行結果）",
+      "text": "実行結果：\n[図解] ブラウザで `id_attribute.html` を開いた画面。1つ目の段落のみ水色の背景が適用され、2つ目は通常の段落として表示されている。\n\nid属性を使って一意に特定される段落にスタイルを適用しています。\nid=\"special\"の段落に対して、CSSで定義されたスタイル（背景色：水色）が適用しています。\nid属性はページ内の特定の要素にスタイルやJavaScriptの操作を適用するための便利な手段です。\n\n[CHECK]\nclass属性は、複数の要素に共通のスタイルや動作を適用するために使用されます。\nid属性は、要素を一意に識別するために使用されます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（style属性）",
+      "text": "③ style属性\n要素に対して、直接スタイルを適用する属性です。\n保守性が低いため、使用は最小限にするのが望ましいです。（ファイル名: style_attr.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>style属性の使用例</title>\n</head>\n<body>\n  <div style=\"text-align: center;\">\n    <p>このテキストは中央揃えで表示されます。</p>\n  </div>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（style属性 実行結果）",
+      "text": "実行結果：\n[図解] ブラウザで `style_attribute.html` を開いた画面スクリーンショット。\n\nstyle属性を使用して<div>要素のテキストを中央揃えにしています。\nstyle=\"text-align: center;\"が<div>に適用されているため、<div>内の全ての要素（今回は<p>タグ）が中央揃えで表示されます。\nこの方法は、簡単なスタイルを特定の要素に直接適用したいときに便利です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（title属性）",
+      "text": "④ title属性\n要素に追加情報を提供する属性です。\nユーザーが要素上にマウスをホバーするとツールチップが表示されます。（ファイル名: title_attr.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>title属性の使用例</title>\n</head>\n<body>\n  <a href=\"https://www.example.com\" title=\"Example.comに移動\">Example.com</a>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（title属性 実行結果）",
+      "text": "実行結果：\n[図解] ブラウザで `title_attribute.html` を開いた画面。「Example.com」のリンクにマウスを重ねると「Example.comに移動」というツールチップが表示されている。\n\nリンクにtitle属性を使用して、ユーザーに追加の情報を提供しています。\nユーザーが「Example.com」のリンク上にマウスをホバーすると、「Example.comに移動」というツールチップが表示されます。\ntitle属性は、リンクの目的や内容を補足的に説明し、ユーザーの利便性を向上させます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（hidden属性）",
+      "text": "⑤ hidden属性\n要素を非表示にする属性です。\nCSSやJavaScriptを使うと表示することも可能です。（ファイル名: hidden_attr.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>hidden属性の使用例</title>\n</head>\n<body>\n  <p>このテキストは表示され、スクリーンリーダーで読み上げられます。</p>\n  <p hidden>このテキストは非表示で、スクリーンリーダーにも無視されます。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p14.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（hidden属性 実行結果）",
+      "text": "実行結果：\n[図解] ブラウザで `hidden_attribute.html` を開いた画面。1つ目の段落「このテキストは表示され、スクリーンリーダーで読み上げられます。」のみが表示され、2つ目の段落は非表示になっている。\n\nhidden属性を使用して2つ目の段落を非表示にしています。\n2つ目の段落はブラウザに表示されず、スクリーンリーダーでも読み上げられません。\nhidden属性のない1つ目の段落は、通常通り表示され、アクセシビリティツールでも認識されます。\nhidden属性は、要素を一時的に隠したりユーザーに見せたくないコンテンツを処理する際に便利です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p15.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（dir属性）",
+      "text": "⑥ dir属性\nテキストの表示方向を指定する属性です。\n「ltr」（左から右）または「rtl」（右から左）を設定できます。（ファイル名: dir_attr.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>dir属性の使用例</title>\n</head>\n<body>\n  <p dir=\"rtl\">これは右から左に表示されるテキストです。</p>\n  <p>これは左から右に表示される通常のテキストです。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p16.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（dir属性 実行結果）",
+      "text": "実行結果：\n[図解] ブラウザで `dir_attribute.html` を開いた画面。1行目の `dir=\"rtl\"` のテキストは右寄せ（右から左方向）に表示され、2行目の通常のテキストは左から右に表示されている。\n\ndir属性を使用して、テキストが異なる方向に表示される様子を示しています。\n右から左に記述するテキストには、dir=\"rtl\"を指定します。\n特に指定がなければデフォルトで左から右に表示されます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p17.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（lang属性）",
+      "text": "⑦ lang属性\n要素内のテキストの言語を指定する属性です。\nSEOやアクセシビリティの向上に役立ちます。（ファイル名: lang_attr.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>lang属性の使用例</title>\n</head>\n<body>\n  <p>This document is in English.</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p18.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "グローバル属性 - 代表的なグローバル属性（lang属性 実行結果）",
+      "text": "実行結果：\n[図解] ブラウザで `lang_attribute.html` を開いた画面。「This document is in English.」と表示されている。\n\nlang属性は、ドキュメントの主要な言語を指定します。\nここでは、lang=\"en-US\"と指定しており、ドキュメントがアメリカ英語（en-US）で書かれていることを示しています。\nこれは、検索エンジン・翻訳ツール・スクリーンリーダーなどにとって重要な情報です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p19.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "2-3. グローバル属性",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n・グローバル属性とは、HTMLのすべての要素に共通して使える属性のことです。スタイルの適用や要素の識別・イベント処理に使用されます。\n・class属性は、要素にCSSクラスを適用する属性です。複数の要素に共通のスタイルを指定する際に便利です。\n・id属性は、要素に一意の識別子を付与する属性です。一意に特定した要素にスタイルを指定する際に便利です。\n・style属性は、要素にインラインスタイルを適用する属性です。\n・title属性は、要素にツールチップとして表示される追加情報を提供する属性です。\n・その他にも、要素を非表示にするhidden属性、テキストの表示方向を指定するdir属性、要素内のテキストの言語を指定するlang属性などのグローバル属性があります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p20.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "2-3. グローバル属性",
+      "pageCount": 20,
+      "slides": [
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p01.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p02.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p03.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p04.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p05.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p06.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p07.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p08.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p09.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p10.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p11.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p12.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p13.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p14.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p15.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p16.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p17.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p18.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p19.png",
+        "raw/html-css-basics/slides/02-03-global-attributes/02-03-2-3-p20.png"
+      ]
+    }
+  ],
+  "slideCount": 20,
+  "fullText": "今回の内容\n・グローバル属性とは\n・代表的なグローバル属性\n\nグローバル属性\n・グローバル属性とは（今回のトピック）\n・代表的なグローバル属性\n\nグローバル属性 - グローバル属性とは\nHTMLのすべての要素に適用できる属性をグローバル属性と言います。\n特定の要素に限定されず、HTML全体で一貫して使うことができるため、非常に便利です。\n\nグローバル属性は、以下のような点において重要です。\n・一貫性の向上\nページ全体で一貫したスタイルや動作を適用するのに役立ちます。\n・アクセシビリティの向上\nツールチップ（title）・言語（lang）などを指定することで、アクセシビリティが向上します。\n・柔軟性の提供\nJavaScriptでデータの操作や表示/非表示の切り替えを行うためのカスタムデータ属性（data-*）や非表示属性（hidden）を使用することで、インタラクティブな機能を実現します。\n\nグローバル属性\n・グローバル属性とは\n・代表的なグローバル属性（今回のトピック）\n\nグローバル属性 - 代表的なグローバル属性\n代表的なグローバル属性として、以下の7つの属性を確認します。\n\n【代表的なグローバル属性一覧】\n・class：複数の要素に共通のスタイルや動作を適用します。複数のクラス名を指定することができ、スペースで区切ります。\n・id：要素を一意に識別します。特定の要素をCSSやJavaScriptで操作する際に便利です。\n・style：要素に直接スタイルを適用します。メンテナンスが難しいため、使用は最小限にするのが望ましいです。\n・title：要素に追加情報を提供します。ユーザーが要素上にマウスをホバーするとツールチップが表示されます。\n・hidden：要素を非表示にします。CSSやJavaScriptを使って表示することも可能です。\n・dir：テキストの表示方向を指定します。「ltr」（左から右）または「rtl」（右から左）を設定できます。\n・lang：要素内のテキストの言語を指定します。SEOやアクセシビリティの向上に役立ちます。\n\nグローバル属性 - 代表的なグローバル属性（class属性）\n① class属性\nHTML要素に対して、CSSスタイルを適用するためのクラス名を指定する属性です。\n同じクラス名を持つ複数の要素に同じスタイルを適用することができます。（ファイル名: class_attr.html）\n\n<!DOCTYPE html>\n<html>\n  <head>\n    <style>.highlight {background-color: yellow;font-weight: bold;}</style>\n  </head>\n  <body>\n    <p class=\"highlight\">この段落はハイライトされています。</p>\n    <p>この段落は通常のテキストです。</p>\n    <p class=\"highlight\">こちらの段落もハイライトされています。</p>\n  </body>\n</html>\n\nグローバル属性 - 代表的なグローバル属性（class属性 実行結果）\n実行結果：\n[図解] ブラウザで `class_attr.html` を開いた画面。1つ目と3つ目の段落が黄色の背景・太字で表示され、2つ目の段落は通常のテキストで表示されている。\n\nページに3つの段落を表示しますが、そのうち2つには黄色の背景と太字を適用しています。\nスタイルは、class属性とCSSのクラスセレクタ (.highlight) を使って設定されています。\nこれにより、class=\"highlight\"が指定されたすべての要素に同じスタイルが適用されます。\n\nグローバル属性 - 代表的なグローバル属性（id属性）\n② id属性\nHTML要素に一意の識別子を付与する属性です。\nCSSやJavaScriptで特定の要素を直接操作する際に使います。（ファイル名: id_attr.html）\n\n<!DOCTYPE html>\n<html>\n<head>\n  <style>#special {background-color:lightblue;}</style>\n</head>\n<body>\n  <p id=\"special\">この段落は特別なスタイルが適用されています</p>\n  <p>これは通常の段落です。</p>\n</body>\n</html>\n\nグローバル属性 - 代表的なグローバル属性（id属性 実行結果）\n実行結果：\n[図解] ブラウザで `id_attribute.html` を開いた画面。1つ目の段落のみ水色の背景が適用され、2つ目は通常の段落として表示されている。\n\nid属性を使って一意に特定される段落にスタイルを適用しています。\nid=\"special\"の段落に対して、CSSで定義されたスタイル（背景色：水色）が適用しています。\nid属性はページ内の特定の要素にスタイルやJavaScriptの操作を適用するための便利な手段です。\n\n[CHECK]\nclass属性は、複数の要素に共通のスタイルや動作を適用するために使用されます。\nid属性は、要素を一意に識別するために使用されます。\n\nグローバル属性 - 代表的なグローバル属性（style属性）\n③ style属性\n要素に対して、直接スタイルを適用する属性です。\n保守性が低いため、使用は最小限にするのが望ましいです。（ファイル名: style_attr.html）\n\n<!DOCTYPE html>\n<html>\n<head>\n  <title>style属性の使用例</title>\n</head>\n<body>\n  <div style=\"text-align: center;\">\n    <p>このテキストは中央揃えで表示されます。</p>\n  </div>\n</body>\n</html>\n\nグローバル属性 - 代表的なグローバル属性（style属性 実行結果）\n実行結果：\n[図解] ブラウザで `style_attribute.html` を開いた画面スクリーンショット。\n\nstyle属性を使用して<div>要素のテキストを中央揃えにしています。\nstyle=\"text-align: center;\"が<div>に適用されているため、<div>内の全ての要素（今回は<p>タグ）が中央揃えで表示されます。\nこの方法は、簡単なスタイルを特定の要素に直接適用したいときに便利です。\n\nグローバル属性 - 代表的なグローバル属性（title属性）\n④ title属性\n要素に追加情報を提供する属性です。\nユーザーが要素上にマウスをホバーするとツールチップが表示されます。（ファイル名: title_attr.html）\n\n<!DOCTYPE html>\n<html>\n<head>\n  <title>title属性の使用例</title>\n</head>\n<body>\n  <a href=\"https://www.example.com\" title=\"Example.comに移動\">Example.com</a>\n</body>\n</html>\n\nグローバル属性 - 代表的なグローバル属性（title属性 実行結果）\n実行結果：\n[図解] ブラウザで `title_attribute.html` を開いた画面。「Example.com」のリンクにマウスを重ねると「Example.comに移動」というツールチップが表示されている。\n\nリンクにtitle属性を使用して、ユーザーに追加の情報を提供しています。\nユーザーが「Example.com」のリンク上にマウスをホバーすると、「Example.comに移動」というツールチップが表示されます。\ntitle属性は、リンクの目的や内容を補足的に説明し、ユーザーの利便性を向上させます。\n\nグローバル属性 - 代表的なグローバル属性（hidden属性）\n⑤ hidden属性\n要素を非表示にする属性です。\nCSSやJavaScriptを使うと表示することも可能です。（ファイル名: hidden_attr.html）\n\n<!DOCTYPE html>\n<html>\n<head>\n  <title>hidden属性の使用例</title>\n</head>\n<body>\n  <p>このテキストは表示され、スクリーンリーダーで読み上げられます。</p>\n  <p hidden>このテキストは非表示で、スクリーンリーダーにも無視されます。</p>\n</body>\n</html>\n\nグローバル属性 - 代表的なグローバル属性（hidden属性 実行結果）\n実行結果：\n[図解] ブラウザで `hidden_attribute.html` を開いた画面。1つ目の段落「このテキストは表示され、スクリーンリーダーで読み上げられます。」のみが表示され、2つ目の段落は非表示になっている。\n\nhidden属性を使用して2つ目の段落を非表示にしています。\n2つ目の段落はブラウザに表示されず、スクリーンリーダーでも読み上げられません。\nhidden属性のない1つ目の段落は、通常通り表示され、アクセシビリティツールでも認識されます。\nhidden属性は、要素を一時的に隠したりユーザーに見せたくないコンテンツを処理する際に便利です。\n\nグローバル属性 - 代表的なグローバル属性（dir属性）\n⑥ dir属性\nテキストの表示方向を指定する属性です。\n「ltr」（左から右）または「rtl」（右から左）を設定できます。（ファイル名: dir_attr.html）\n\n<!DOCTYPE html>\n<html>\n<head>\n  <title>dir属性の使用例</title>\n</head>\n<body>\n  <p dir=\"rtl\">これは右から左に表示されるテキストです。</p>\n  <p>これは左から右に表示される通常のテキストです。</p>\n</body>\n</html>\n\nグローバル属性 - 代表的なグローバル属性（dir属性 実行結果）\n実行結果：\n[図解] ブラウザで `dir_attribute.html` を開いた画面。1行目の `dir=\"rtl\"` のテキストは右寄せ（右から左方向）に表示され、2行目の通常のテキストは左から右に表示されている。\n\ndir属性を使用して、テキストが異なる方向に表示される様子を示しています。\n右から左に記述するテキストには、dir=\"rtl\"を指定します。\n特に指定がなければデフォルトで左から右に表示されます。\n\nグローバル属性 - 代表的なグローバル属性（lang属性）\n⑦ lang属性\n要素内のテキストの言語を指定する属性です。\nSEOやアクセシビリティの向上に役立ちます。（ファイル名: lang_attr.html）\n\n<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>lang属性の使用例</title>\n</head>\n<body>\n  <p>This document is in English.</p>\n</body>\n</html>\n\nグローバル属性 - 代表的なグローバル属性（lang属性 実行結果）\n実行結果：\n[図解] ブラウザで `lang_attribute.html` を開いた画面。「This document is in English.」と表示されている。\n\nlang属性は、ドキュメントの主要な言語を指定します。\nここでは、lang=\"en-US\"と指定しており、ドキュメントがアメリカ英語（en-US）で書かれていることを示しています。\nこれは、検索エンジン・翻訳ツール・スクリーンリーダーなどにとって重要な情報です。\n\n今回のまとめ\n今回のまとめです。以下のポイントを押さえておきましょう。\n・グローバル属性とは、HTMLのすべての要素に共通して使える属性のことです。スタイルの適用や要素の識別・イベント処理に使用されます。\n・class属性は、要素にCSSクラスを適用する属性です。複数の要素に共通のスタイルを指定する際に便利です。\n・id属性は、要素に一意の識別子を付与する属性です。一意に特定した要素にスタイルを指定する際に便利です。\n・style属性は、要素にインラインスタイルを適用する属性です。\n・title属性は、要素にツールチップとして表示される追加情報を提供する属性です。\n・その他にも、要素を非表示にするhidden属性、テキストの表示方向を指定するdir属性、要素内のテキストの言語を指定するlang属性などのグローバル属性があります。",
+  "studyMeta": {
+    "summary": "HTMLのすべての要素に共通して使える「グローバル属性」の役割と重要性を学ぶ単元。代表的な7つのグローバル属性（class, id, style, title, hidden, dir, lang）について、それぞれの用途・コード例・ブラウザでの実行結果を具体的に解説する。",
+    "keyPoints": [
+      "グローバル属性はHTMLのすべての要素に共通して適用でき、一貫性・アクセシビリティ・柔軟性の向上に役立つ",
+      "class属性は複数の要素に共通のスタイルや動作を適用するために使い、スペース区切りで複数指定できる",
+      "id属性は要素を一意に識別するために使い、CSS（#id名）やJavaScriptから特定の要素を直接操作できる",
+      "style属性は要素に直接インラインスタイルを適用するが、保守性が低いため使用は最小限にする",
+      "title属性は要素にマウスホバーした際にツールチップとして表示される追加情報を提供する",
+      "hidden属性は要素を画面・スクリーンリーダーの両方から非表示にする",
+      "dir属性はテキストの表示方向（ltr / rtl）、lang属性はテキストの言語（SEO・翻訳・読み上げに重要）を指定する"
+    ],
+    "terms": [
+      {
+        "term": "グローバル属性",
+        "meaning": "HTMLのすべての要素に共通して適用できる属性。"
+      },
+      {
+        "term": "class属性",
+        "meaning": "複数の要素に共通のCSSスタイルや動作を適用するためのクラス名を指定する属性（スペース区切りで複数可）。"
+      },
+      {
+        "term": "id属性",
+        "meaning": "ページ内で要素を一意に識別するための識別子を付与する属性。CSSでは `#id名` で指定する。"
+      },
+      {
+        "term": "style属性",
+        "meaning": "要素に直接インラインスタイルを適用する属性。保守性が低いため最小限の使用が望ましい。"
+      },
+      {
+        "term": "title属性",
+        "meaning": "マウスホバー時にツールチップとして表示される追加情報を要素に提供する属性。"
+      },
+      {
+        "term": "hidden属性",
+        "meaning": "要素を非表示にし、スクリーンリーダーからも無視させる属性。CSSやJSで表示切替も可能。"
+      },
+      {
+        "term": "dir属性",
+        "meaning": "テキストの表示方向を指定する属性。`ltr`（左から右）または `rtl`（右から左）を指定する。"
+      },
+      {
+        "term": "lang属性",
+        "meaning": "要素内のテキストの言語（例: `ja`, `en-US`）を指定する属性。SEOやアクセシビリティに重要。"
+      },
+      {
+        "term": "data-*属性",
+        "meaning": "JavaScriptでのデータ操作などに使えるカスタムデータ属性。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "複数のHTML要素に共通のスタイルや動作を適用したい場合に使用するグローバル属性はどれか？",
+        "choices": [
+          "A. id",
+          "B. class",
+          "C. title",
+          "D. lang"
+        ],
+        "answer": "B. class",
+        "explanation": "class属性は複数の要素に共通のスタイルや動作を適用するために使用します。id属性は一意の識別用です。"
+      },
+      {
+        "type": "選択",
+        "question": "要素にマウスをホバーした際、ツールチップとして補足情報を表示させるグローバル属性はどれか？",
+        "choices": [
+          "A. style",
+          "B. dir",
+          "C. title",
+          "D. hidden"
+        ],
+        "answer": "C. title",
+        "explanation": "title属性を指定すると、ユーザーが要素にマウスカーソルを合わせたときにツールチップが表示されます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "テキストの表示方向を「右から左」に指定する場合、`dir` 属性の値には [ ____ ] を設定する。",
+        "answer": "rtl",
+        "explanation": "`dir=\"rtl\"`（right-to-left）で右から左、`dir=\"ltr\"`（left-to-right）で左から右を指定します。"
+      },
+      {
+        "type": "選択",
+        "question": "`hidden` 属性を付与した要素の挙動として正しいものはどれか？",
+        "choices": [
+          "A. 画面上は非表示だが、スクリーンリーダーでは読み上げられる",
+          "B. 画面上は非表示になり、スクリーンリーダーにも無視される",
+          "C. JavaScriptを使っても再表示できない",
+          "D. `<div>` 要素にしか使用できない"
+        ],
+        "answer": "B. 画面上は非表示になり、スクリーンリーダーにも無視される",
+        "explanation": "hidden属性を付けた要素はブラウザに表示されず、スクリーンリーダーでも読み上げられません（CSSやJSで表示可能）。"
+      },
+      {
+        "type": "選択",
+        "question": "`style` 属性の使用を最小限にするのが望ましい理由として、スライドで挙げられているものはどれか？",
+        "choices": [
+          "A. 古いブラウザで動作しないため",
+          "B. メンテナンス（保守性）が低くなるため",
+          "C. 1つのページに1回しか使えないため",
+          "D. 文字色しか変更できないため"
+        ],
+        "answer": "B. メンテナンス（保守性）が低くなるため",
+        "explanation": "style属性は要素に直接スタイルを記述するため、後からまとめて変更するなどの保守性が低くなります。"
+      }
+    ]
+  }
+}

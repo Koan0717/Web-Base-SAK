@@ -1,0 +1,187 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "12-9",
+  "unitTitle": "12-9. その他の関数",
+  "unitSlug": "12-09-other-functions",
+  "fetchedAt": "2026-12-08T08:03:31.086Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "12-9. その他の関数",
+      "heading": "12. PHPプログラミング (2)",
+      "text": "12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "12-9. その他の関数",
+      "heading": "12. 9. その他の関数",
+      "text": "■isset関数\nisset関数は、変数に値が設定されているかどうか（NULLでない事）を調べる関数です。\n\n・構文\nisset( var [, ... ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| var | 調べたい変数 |\n| ... | 別の変数 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | var が存在して NULL 以外の値をとれば TRUE、そうでなければ FALSE を返します。引数が複数の場合は、全てセットされている時だけTRUEとなります。 |",
+      "codeBlocks": [
+        "isset( var [, ... ])"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "12-9. その他の関数",
+      "heading": "12. 9. その他の関数",
+      "text": "■isset関数の例\nSample84.php\n[図解] テキストボックスに「てすてす」と入力して送信ボタンを押すと、下部に区切り線を挟んで「送信したメッセージは【てすてす】」と表示される。\n\n$_GET[\"message\"]がセットされている事、すなわちボタンがクリックされてGETリクエストが送られたことをチェックしています。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<head>\n    <meta charset=\"UTF-8\">\n    <title>サンプル</title>\n</head>\n<body>\n    <form action=\"\" method=\"GET\">\n        <input type=\"text\" name=\"message\"><br>\n        <input type=\"submit\">\n    </form>\n\n    <?php\n    if (isset($_GET[\"message\"])) {\n        $message = $_GET[\"message\"];\n        echo \"<hr>\";\n        echo \"送信したメッセージは【{$message}】\";\n    }\n    ?>\n\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "12-9. その他の関数",
+      "heading": "12. 9. その他の関数",
+      "text": "■header関数\nheader関数は、HTTP ヘッダを送信する関数です。\n\n・構文\nheader( header, [, replace [, http_response_code ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| header | ヘッダ文字列 |\n| replace | 前回送信された類似のヘッダが指定された場合に、値を置換するかどうか。（デフォルトはTRUEで置換する。） |\n| http_response_code | HTTP レスポンスコードを強制的に指定の値にします。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | void |\n| 値の説明 | 値を返しません |",
+      "codeBlocks": [
+        "header( header, [, replace [, http_response_code ] ])"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "12-9. その他の関数",
+      "heading": "12. 9. その他の関数",
+      "text": "■header関数の例（リダイレクト）\ntoppage.html\n[図解] 「1 + 1 = [入力欄]」と「送信」ボタンのフォーム画面が表示されている。\n\nまずはこのhtmlファイルを作成してください。\n送信ボタンをクリックすると、Sample85.phpを開くようにします。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<head>\n    <meta charset=\"UTF-8\">\n    <title>トップページ</title>\n</head>\n<body>\n    <form action=\"Sample85.php\" method=\"POST\">\n        1 + 1 = <input type=\"text\" name=\"val\"><br>\n        <input type=\"submit\">\n    </form>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "12-9. その他の関数",
+      "heading": "12. 9. その他の関数",
+      "text": "■header関数の例（リダイレクト）\nSample85.php\n[図解] toppage.html で、正解（2）を入力して送信した場合、「正解です！」と表示される。\n\nLocationレスポンスヘッダは、リダイレクト先のURLを指定するヘッダ情報です。\nこの例では、不正解の時とPOST以外のリクエストの時（URLを直で叩いたとき等）に、トップページにリダイレクトするようにしています。",
+      "codeBlocks": [
+        "<?php\nif (isset($_POST[\"val\"])) {\n    if ($_POST[\"val\"] == 2) {\n        echo \"正解です！\";\n    } else {\n        // 不正解ならTOPページにリダイレクト\n        header(\"Location: ./toppage.html\");\n    }\n} else {\n    // POST以外はTOPページにリダイレクト\n    header(\"Location: ./toppage.html\");\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "12-9. その他の関数",
+      "heading": "12. 9. その他の関数",
+      "text": "■htmlspecialchars関数\nhtmlspecialchars関数は、HTML特殊文字をエスケープする関数です。\n\n・構文\nhtmlspecialchars( string, [, flags [, encoding [, double_encode ] ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| string | 変換される文字列 |\n| flags | エスケープの種類 |\n| encoding | 文字を変換するときに使うエンコーディング |\n| double_encode | 2重エンコードをするかどうかの設定。デフォルトはオン。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 変換後の文字列を返します。 |",
+      "codeBlocks": [
+        "htmlspecialchars( string, [, flags [, encoding [, double_encode ] ] ])"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "12-9. その他の関数",
+      "heading": "12. 9. その他の関数",
+      "text": "■htmlspecialchars関数の例（XSS攻撃対策）\nxss.html / Sample86.php\n\nこれらのファイルを用意して、以下の文字列を入力して送信すると、下図のような結果となります。\n`<script>alert(123)</script>`\n\n[図解] 入力欄に `<script>alert(123)</script>` と入力して送信すると、Sample86.php がそのまま `echo $_POST[\"message\"];` してしまうため、ブラウザ上で JavaScript のアラートダイアログ（「localhost の内容 123」）が実行されてしまう。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<head>\n    <meta charset=\"UTF-8\">\n    <title>トップページ</title>\n</head>\n<body>\n    <form action=\"Sample86.php\" method=\"POST\">\n        <input type=\"text\" name=\"message\"><br>\n        <input type=\"submit\">\n    </form>\n</body>\n</html>",
+        "<?php\n// XSS攻撃の対象となる\necho $_POST[\"message\"];\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "12-9. その他の関数",
+      "heading": "12. 9. その他の関数",
+      "text": "■htmlspecialchars関数の例（XSS攻撃対策）\n前ページで送信した文字列は、Javascriptで記述されたプログラムで、表示されたメッセージはプログラムが実行された結果となっています。\n任意のプログラムを実行できるため、悪意のあるユーザが使用すれば簡単に攻撃ができてしまう状態となっています。\n\nhtmlspecialchars関数を使って、入力された文字列を意味のあるプログラムから単なる文字列に変換することで、これを回避することができます。\n\nSample86.php（修正）\n[図解] 入力欄に `<script>alert(123)</script>` を送信しても、エスケープされているためスクリプトは実行されず、画面にそのまま `<script>alert(123)</script>` という文字列として安全に表示される。",
+      "codeBlocks": [
+        "<?php\n// エスケープすることでXSS攻撃を回避\necho htmlspecialchars($_POST[\"message\"]);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p09.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "12-9. その他の関数",
+      "pageCount": 9,
+      "slides": [
+        "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p01.png",
+        "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p02.png",
+        "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p03.png",
+        "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p04.png",
+        "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p05.png",
+        "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p06.png",
+        "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p07.png",
+        "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p08.png",
+        "raw/lamp-basics/slides/12-09-other-functions/12-09-12-9-p09.png"
+      ]
+    }
+  ],
+  "slideCount": 9,
+  "fullText": "12. PHPプログラミング (2)\n12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。\n\n12. 9. その他の関数\n■isset関数\nisset関数は、変数に値が設定されているかどうか（NULLでない事）を調べる関数です。\n\n・構文\nisset( var [, ... ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| var | 調べたい変数 |\n| ... | 別の変数 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | var が存在して NULL 以外の値をとれば TRUE、そうでなければ FALSE を返します。引数が複数の場合は、全てセットされている時だけTRUEとなります。 |\nisset( var [, ... ])\n\n12. 9. その他の関数\n■isset関数の例\nSample84.php\n[図解] テキストボックスに「てすてす」と入力して送信ボタンを押すと、下部に区切り線を挟んで「送信したメッセージは【てすてす】」と表示される。\n\n$_GET[\"message\"]がセットされている事、すなわちボタンがクリックされてGETリクエストが送られたことをチェックしています。\n<!DOCTYPE html>\n<head>\n    <meta charset=\"UTF-8\">\n    <title>サンプル</title>\n</head>\n<body>\n    <form action=\"\" method=\"GET\">\n        <input type=\"text\" name=\"message\"><br>\n        <input type=\"submit\">\n    </form>\n\n    <?php\n    if (isset($_GET[\"message\"])) {\n        $message = $_GET[\"message\"];\n        echo \"<hr>\";\n        echo \"送信したメッセージは【{$message}】\";\n    }\n    ?>\n\n</body>\n</html>\n\n12. 9. その他の関数\n■header関数\nheader関数は、HTTP ヘッダを送信する関数です。\n\n・構文\nheader( header, [, replace [, http_response_code ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| header | ヘッダ文字列 |\n| replace | 前回送信された類似のヘッダが指定された場合に、値を置換するかどうか。（デフォルトはTRUEで置換する。） |\n| http_response_code | HTTP レスポンスコードを強制的に指定の値にします。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | void |\n| 値の説明 | 値を返しません |\nheader( header, [, replace [, http_response_code ] ])\n\n12. 9. その他の関数\n■header関数の例（リダイレクト）\ntoppage.html\n[図解] 「1 + 1 = [入力欄]」と「送信」ボタンのフォーム画面が表示されている。\n\nまずはこのhtmlファイルを作成してください。\n送信ボタンをクリックすると、Sample85.phpを開くようにします。\n<!DOCTYPE html>\n<head>\n    <meta charset=\"UTF-8\">\n    <title>トップページ</title>\n</head>\n<body>\n    <form action=\"Sample85.php\" method=\"POST\">\n        1 + 1 = <input type=\"text\" name=\"val\"><br>\n        <input type=\"submit\">\n    </form>\n</body>\n</html>\n\n12. 9. その他の関数\n■header関数の例（リダイレクト）\nSample85.php\n[図解] toppage.html で、正解（2）を入力して送信した場合、「正解です！」と表示される。\n\nLocationレスポンスヘッダは、リダイレクト先のURLを指定するヘッダ情報です。\nこの例では、不正解の時とPOST以外のリクエストの時（URLを直で叩いたとき等）に、トップページにリダイレクトするようにしています。\n<?php\nif (isset($_POST[\"val\"])) {\n    if ($_POST[\"val\"] == 2) {\n        echo \"正解です！\";\n    } else {\n        // 不正解ならTOPページにリダイレクト\n        header(\"Location: ./toppage.html\");\n    }\n} else {\n    // POST以外はTOPページにリダイレクト\n    header(\"Location: ./toppage.html\");\n}\n?>\n\n12. 9. その他の関数\n■htmlspecialchars関数\nhtmlspecialchars関数は、HTML特殊文字をエスケープする関数です。\n\n・構文\nhtmlspecialchars( string, [, flags [, encoding [, double_encode ] ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| string | 変換される文字列 |\n| flags | エスケープの種類 |\n| encoding | 文字を変換するときに使うエンコーディング |\n| double_encode | 2重エンコードをするかどうかの設定。デフォルトはオン。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 変換後の文字列を返します。 |\nhtmlspecialchars( string, [, flags [, encoding [, double_encode ] ] ])\n\n12. 9. その他の関数\n■htmlspecialchars関数の例（XSS攻撃対策）\nxss.html / Sample86.php\n\nこれらのファイルを用意して、以下の文字列を入力して送信すると、下図のような結果となります。\n`<script>alert(123)</script>`\n\n[図解] 入力欄に `<script>alert(123)</script>` と入力して送信すると、Sample86.php がそのまま `echo $_POST[\"message\"];` してしまうため、ブラウザ上で JavaScript のアラートダイアログ（「localhost の内容 123」）が実行されてしまう。\n<!DOCTYPE html>\n<head>\n    <meta charset=\"UTF-8\">\n    <title>トップページ</title>\n</head>\n<body>\n    <form action=\"Sample86.php\" method=\"POST\">\n        <input type=\"text\" name=\"message\"><br>\n        <input type=\"submit\">\n    </form>\n</body>\n</html>\n<?php\n// XSS攻撃の対象となる\necho $_POST[\"message\"];\n?>\n\n12. 9. その他の関数\n■htmlspecialchars関数の例（XSS攻撃対策）\n前ページで送信した文字列は、Javascriptで記述されたプログラムで、表示されたメッセージはプログラムが実行された結果となっています。\n任意のプログラムを実行できるため、悪意のあるユーザが使用すれば簡単に攻撃ができてしまう状態となっています。\n\nhtmlspecialchars関数を使って、入力された文字列を意味のあるプログラムから単なる文字列に変換することで、これを回避することができます。\n\nSample86.php（修正）\n[図解] 入力欄に `<script>alert(123)</script>` を送信しても、エスケープされているためスクリプトは実行されず、画面にそのまま `<script>alert(123)</script>` という文字列として安全に表示される。\n<?php\n// エスケープすることでXSS攻撃を回避\necho htmlspecialchars($_POST[\"message\"]);\n?>",
+  "studyMeta": {
+    "summary": "Webアプリケーション開発で欠かせない重要な3つのPHP関数（isset, header, htmlspecialchars）を学ぶ単元です。フォーム送信の有無を判定する isset()、Locationヘッダで別ページへリダイレクトする header()、そしてユーザー入力のHTML特殊文字をエスケープしてXSS（クロスサイトスクリプティング）攻撃を防ぐ htmlspecialchars() の役割と実例を習得します。",
+    "keyPoints": [
+      "isset() は変数が存在し NULL 以外の値を持つかを判定し、GET/POSTパラメータの送信チェックによく使われる",
+      "header() はHTTPレスポンスヘッダを送信する関数で、戻り値は無い（void）",
+      "`header(\"Location: URL\")` を使うことで、条件に応じて別ページへリダイレクトできる",
+      "ユーザーからの入力値をそのまま echo すると、`<script>` タグ等が実行される XSS（クロスサイトスクリプティング）攻撃の危険がある",
+      "htmlspecialchars() でHTML特殊文字をエスケープして単なる文字列に変換することで、XSS攻撃を回避できる"
+    ],
+    "terms": [
+      {
+        "term": "isset()",
+        "meaning": "変数が存在して NULL 以外の値が設定されているかを調べ、TRUE / FALSE を返す関数。"
+      },
+      {
+        "term": "header()",
+        "meaning": "生のHTTPレスポンスヘッダを送信する関数（戻り値は void）。リダイレクトなどに使う。"
+      },
+      {
+        "term": "Locationヘッダ",
+        "meaning": "リダイレクト先のURLを指定するHTTPレスポンスヘッダ。`header(\"Location: ./toppage.html\");` のように使う。"
+      },
+      {
+        "term": "htmlspecialchars()",
+        "meaning": "HTMLの特殊文字（<, >, & など）をエスケープし、単なる文字列に変換してXSS攻撃を防ぐ関数。"
+      },
+      {
+        "term": "XSS攻撃（クロスサイトスクリプティング）",
+        "meaning": "フォーム等から悪意のあるJavaScriptコードを入力・埋め込み、閲覧者のブラウザ上で任意のプログラムを実行させる攻撃。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "PHPで別のページ（`./toppage.html`）へリダイレクトするための正しい記述はどれか？",
+        "choices": [
+          "A. header(\"Location: ./toppage.html\");",
+          "B. redirect(\"./toppage.html\");",
+          "C. isset(\"./toppage.html\");",
+          "D. htmlspecialchars(\"./toppage.html\");"
+        ],
+        "answer": "A. header(\"Location: ./toppage.html\");",
+        "explanation": "header() 関数で `Location:` レスポンスヘッダを送信することで指定URLへリダイレクトできます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "ユーザー入力をそのまま画面出力すると `<script>` タグが実行されるXSS攻撃の危険があるため、[ ____ ] 関数でHTML特殊文字をエスケープする。",
+        "answer": "htmlspecialchars",
+        "explanation": "htmlspecialchars() は `<` や `>` などのHTML特殊文字を安全な文字実体参照へ変換し、スクリプト実行を防ぎます。"
+      },
+      {
+        "type": "選択",
+        "question": "`isset($a, $b)` が TRUE を返す条件として正しいものはどれか？",
+        "choices": [
+          "A. $a と $b の両方が存在し、どちらも NULL でないとき",
+          "B. $a と $b のどちらか一方が NULL でないとき",
+          "C. $a と $b がどちらも空文字列でないとき",
+          "D. $a と $b が等しいとき"
+        ],
+        "answer": "A. $a と $b の両方が存在し、どちらも NULL でないとき",
+        "explanation": "isset() に複数の引数を渡した場合、全ての変数が存在し NULL 以外の値を持つときだけ TRUE を返します。"
+      }
+    ]
+  }
+}

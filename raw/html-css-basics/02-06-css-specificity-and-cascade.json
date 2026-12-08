@@ -1,0 +1,252 @@
+{
+  "book": "HTML/CSS講座 基礎",
+  "bookSlug": "html-css-basics",
+  "syllabusRef": "HTML/CSS基礎講座",
+  "lessonNumbers": [
+    3
+  ],
+  "unitId": "2-6",
+  "unitTitle": "2-6. CSSの優先度とカスケード",
+  "unitSlug": "02-06-css-specificity-and-cascade",
+  "fetchedAt": "2026-12-08T08:20:36.690Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "今回の内容",
+      "text": "・カスケードとは\n・CSSの継承",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "CSSのカスケードと継承 - カスケードとは",
+      "text": "章扉：カスケードとは（本セクションのトピック）\n・カスケードとは（現在位置）\n・CSSの継承",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "カスケードとは",
+      "text": "CSSのカスケードは、複数のCSSルールが競合する場合に、どのスタイルが適用されるかを決定するルールです。\nカスケードは、以下の3つの要素が関与します。\n\n1. !important\n!important が付けられたスタイルは、他のどのスタイルより優先されます。\n\n2. セレクタの詳細度\nセレクタが詳細で具体的であるほど、そのセレクタによるスタイルの優先度は高くなります。\n\n3. 読み込み順\n同じ詳細度のセレクタが複数ある場合、後から読み込まれたスタイルシートや、スタイルシート内で後に記述されたスタイルが優先されます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "カスケードとは（!importantによるスタイルの優先）",
+      "text": "■ !importantによるスタイルの優先\n!important が付けられたスタイルは、他のどのスタイルより優先されます。",
+      "codeBlocks": [
+        "<!-- important.html -->\n<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .example {color: red !important;}\n    .example {color: blue;}\n  </style>\n</head>\n<body>\n  <p class=\"example\">この段落は、exampleクラスです。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "カスケードとは（!importantの実行結果）",
+      "text": "■ 実行結果\n[図解] ブラウザで important.html を開いた画面。「この段落は、exampleクラスです。」が赤文字で表示されている。\n\n.example { color: red !important; }には、!important が付いています。\nしたがって、.example {color: blue;}よりも.example { color: red !important; }が優先され、example要素は赤色になります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "カスケードとは（セレクタの詳細度）",
+      "text": "■ セレクタの詳細度\nセレクタが詳細で具体的であるほど、そのセレクタによるスタイルの優先度は高くなります。\n\n詳細度は、以下の4つの要素によって、(a,b,c,d)の4つの数値で表されます。\na. インラインスタイルの数 (style=\"color: red;\")\nb. IDセレクタの数 (#header)\nc. クラスセレクタ・属性セレクタ・擬似クラスの数 (.menu, [type=\"text\"], :hover)\nd. タグセレクタ、擬似要素の数 (p, ::before)\n\n詳細度がより高いセレクタのスタイルが優先されます。\n\n例えば、#header（IDセレクタ）1つのセレクタと.menu（クラスセレクタ）1つのセレクタでは、前者の詳細度は(0,1,0,0)・後者の詳細度は(0,0,1,0)となり、前者が優先されます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "カスケードとは（セレクタの詳細度によるスタイルの優先）",
+      "text": "■ セレクタの詳細度によるスタイルの優先",
+      "codeBlocks": [
+        "<!-- specificity.html -->\n<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .example {color: blue; /* クラスセレクタ */}\n    #example {color: green; /* IDセレクタ */}\n    p.example {color: orange; /* タグセレクタ＋クラスセレクタ */}\n    p#example {color: orange; /* タグセレクタ＋クラスセレクタ */}\n  </style>\n</head>\n<body>\n  <p class=\"example\" id=\"example\">この段落は、exampleクラスです。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "カスケードとは（セレクタの詳細度の実行結果）",
+      "text": "■ 実行結果\n[図解] ブラウザで specificity.html を開いた画面。「この段落は、exampleクラスです。」がオレンジ色で表示されている。\n\nスタイルの優先順序は以下の通りです。\n1. p#example { color: orange; }　詳細度 0,1,0,1 で最優先。\n2. #example { color: green; }　詳細度 0,1,0,0\n3. p.example { color: orange; }　詳細度 0,0,1,1\n4. .example { color: blue; }　詳細度 0,0,1,0\n結論として、<p class=\"example\" id=\"example\"> 要素の文字色は orange になります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "カスケードとは（読み込み順）",
+      "text": "■ 読み込み順\n同じ詳細度のセレクタが複数ある場合、後から読み込まれたスタイルシートや、スタイルシート内で後に記述されたスタイルが優先されます。",
+      "codeBlocks": [
+        "<!-- cascadeorder.html -->\n<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .example {color: red;}\n    .example {color: blue;}\n  </style>\n</head>\n<body>\n  <p class=\"example\">この段落は、exampleクラスです。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "カスケードとは（読み込み順の実行結果）",
+      "text": "■ 実行結果\n[図解] ブラウザで cascadeorder.html を開いた画面。「この段落は、exampleクラスです。」が青文字で表示されている。\n\nCSSは同じ詳細度のルールが複数ある場合、後に読み込まれたスタイルが優先されます。\nしたがって、.example {color: blue;}が優先され、example要素は青色になります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "CSSのカスケードと継承 - CSSの継承",
+      "text": "章扉：CSSの継承（本セクションのトピック）\n・カスケードとは\n・CSSの継承（現在位置）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "継承とは",
+      "text": "CSSの継承とは、親要素のスタイルがその子要素に引き継がれるプロセスです。\n大半のプロパティは継承されますが継承されないプロパティ（margin・padding・borderなど）もあります。\n\n[図解] 継承の流れ：\n1. `* { font-size: 20px; }` → 「20pxの文字」\n2. ↓ `body { text-align: center; border:solid; }` → 「20pxの文字」「文字を中央に指定」\n3. ↓ `p { color: red; }` → 「20pxの文字」「文字を中央に指定」「文字を赤に指定」（※ `border:solid;` は継承されない。）",
+      "codeBlocks": [
+        "* {\n  font-size: 20px;\n}\nbody {\n  text-align: center;\n  border:solid;\n}\np {\n  color: red;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "継承とは（継承の例）",
+      "text": "■ 継承の例",
+      "codeBlocks": [
+        "<!-- inheritance.html -->\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>継承の例</title>\n  <style>\n    * {font-size: 20px;}\n    body {text-align: center; border:solid;}\n    p {color: red;}\n    .test{color:green;}</style>\n</head>\n<body>\n  <h1>テスト</h1><p>テスト</p><p class=\"test\">テスト</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "継承とは（継承の実行結果）",
+      "text": "■ 実行結果\n[図解] ブラウザで inheritance.html を開いた画面。body全体を囲む黒の実線枠（border:solid）の中に、中央揃え・20pxの「テスト」が上から黒（h1）、赤（p）、緑（p.test）の順に3行表示されている。各要素個別に枠線は引かれていない。\n\nh1要素のテキストは中央に揃えられ、フォントサイズが20ピクセルになりますが、色は指定されていないため、デフォルトの色で表示されます。\n最初の p要素のテキストは中央揃えで、フォントサイズは20ピクセル、赤色で表示されます。\n2番目の p要素は class=\"test\" を持つため、中央揃えでフォントサイズは20ピクセル、テキストカラーは緑色になります。\nフォントサイズや中央揃えは継承されますが、ボーダーは継承されずbody要素のみに適用されます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p14.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n・カスケードとは、複数のCSSルールが競合する際に、適用されるスタイルを決定するルールです。\n・!important・セレクタの詳細度・読み込み順を基準に、カスケードプロセスは進行します。\n・CSSの継承とは、親要素のスタイルがその子要素に引き継がれるプロセスです。\n・大半のプロパティは継承されますが継承されないプロパティもあります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p15.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "2-6. CSSの優先度とカスケード",
+      "pageCount": 15,
+      "slides": [
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p01.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p02.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p03.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p04.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p05.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p06.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p07.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p08.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p09.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p10.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p11.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p12.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p13.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p14.png",
+        "raw/html-css-basics/slides/02-06-css-specificity-and-cascade/02-06-2-6-css-p15.png"
+      ]
+    }
+  ],
+  "slideCount": 15,
+  "fullText": "【今回の内容】\n・カスケードとは\n・CSSの継承\n\n【CSSのカスケードと継承 - カスケードとは】\n章扉：カスケードとは（本セクションのトピック）\n・カスケードとは（現在位置）\n・CSSの継承\n\n【カスケードとは】\nCSSのカスケードは、複数のCSSルールが競合する場合に、どのスタイルが適用されるかを決定するルールです。\nカスケードは、以下の3つの要素が関与します。\n\n1. !important\n!important が付けられたスタイルは、他のどのスタイルより優先されます。\n\n2. セレクタの詳細度\nセレクタが詳細で具体的であるほど、そのセレクタによるスタイルの優先度は高くなります。\n\n3. 読み込み順\n同じ詳細度のセレクタが複数ある場合、後から読み込まれたスタイルシートや、スタイルシート内で後に記述されたスタイルが優先されます。\n\n【カスケードとは（!importantによるスタイルの優先）】\n■ !importantによるスタイルの優先\n!important が付けられたスタイルは、他のどのスタイルより優先されます。\n\n<!-- important.html -->\n<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .example {color: red !important;}\n    .example {color: blue;}\n  </style>\n</head>\n<body>\n  <p class=\"example\">この段落は、exampleクラスです。</p>\n</body>\n</html>\n\n【カスケードとは（!importantの実行結果）】\n■ 実行結果\n[図解] ブラウザで important.html を開いた画面。「この段落は、exampleクラスです。」が赤文字で表示されている。\n\n.example { color: red !important; }には、!important が付いています。\nしたがって、.example {color: blue;}よりも.example { color: red !important; }が優先され、example要素は赤色になります。\n\n【カスケードとは（セレクタの詳細度）】\n■ セレクタの詳細度\nセレクタが詳細で具体的であるほど、そのセレクタによるスタイルの優先度は高くなります。\n\n詳細度は、以下の4つの要素によって、(a,b,c,d)の4つの数値で表されます。\na. インラインスタイルの数 (style=\"color: red;\")\nb. IDセレクタの数 (#header)\nc. クラスセレクタ・属性セレクタ・擬似クラスの数 (.menu, [type=\"text\"], :hover)\nd. タグセレクタ、擬似要素の数 (p, ::before)\n\n詳細度がより高いセレクタのスタイルが優先されます。\n\n例えば、#header（IDセレクタ）1つのセレクタと.menu（クラスセレクタ）1つのセレクタでは、前者の詳細度は(0,1,0,0)・後者の詳細度は(0,0,1,0)となり、前者が優先されます。\n\n【カスケードとは（セレクタの詳細度によるスタイルの優先）】\n■ セレクタの詳細度によるスタイルの優先\n\n<!-- specificity.html -->\n<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .example {color: blue; /* クラスセレクタ */}\n    #example {color: green; /* IDセレクタ */}\n    p.example {color: orange; /* タグセレクタ＋クラスセレクタ */}\n    p#example {color: orange; /* タグセレクタ＋クラスセレクタ */}\n  </style>\n</head>\n<body>\n  <p class=\"example\" id=\"example\">この段落は、exampleクラスです。</p>\n</body>\n</html>\n\n【カスケードとは（セレクタの詳細度の実行結果）】\n■ 実行結果\n[図解] ブラウザで specificity.html を開いた画面。「この段落は、exampleクラスです。」がオレンジ色で表示されている。\n\nスタイルの優先順序は以下の通りです。\n1. p#example { color: orange; }　詳細度 0,1,0,1 で最優先。\n2. #example { color: green; }　詳細度 0,1,0,0\n3. p.example { color: orange; }　詳細度 0,0,1,1\n4. .example { color: blue; }　詳細度 0,0,1,0\n結論として、<p class=\"example\" id=\"example\"> 要素の文字色は orange になります。\n\n【カスケードとは（読み込み順）】\n■ 読み込み順\n同じ詳細度のセレクタが複数ある場合、後から読み込まれたスタイルシートや、スタイルシート内で後に記述されたスタイルが優先されます。\n\n<!-- cascadeorder.html -->\n<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .example {color: red;}\n    .example {color: blue;}\n  </style>\n</head>\n<body>\n  <p class=\"example\">この段落は、exampleクラスです。</p>\n</body>\n</html>\n\n【カスケードとは（読み込み順の実行結果）】\n■ 実行結果\n[図解] ブラウザで cascadeorder.html を開いた画面。「この段落は、exampleクラスです。」が青文字で表示されている。\n\nCSSは同じ詳細度のルールが複数ある場合、後に読み込まれたスタイルが優先されます。\nしたがって、.example {color: blue;}が優先され、example要素は青色になります。\n\n【CSSのカスケードと継承 - CSSの継承】\n章扉：CSSの継承（本セクションのトピック）\n・カスケードとは\n・CSSの継承（現在位置）\n\n【継承とは】\nCSSの継承とは、親要素のスタイルがその子要素に引き継がれるプロセスです。\n大半のプロパティは継承されますが継承されないプロパティ（margin・padding・borderなど）もあります。\n\n[図解] 継承の流れ：\n1. `* { font-size: 20px; }` → 「20pxの文字」\n2. ↓ `body { text-align: center; border:solid; }` → 「20pxの文字」「文字を中央に指定」\n3. ↓ `p { color: red; }` → 「20pxの文字」「文字を中央に指定」「文字を赤に指定」（※ `border:solid;` は継承されない。）\n\n* {\n  font-size: 20px;\n}\nbody {\n  text-align: center;\n  border:solid;\n}\np {\n  color: red;\n}\n\n【継承とは（継承の例）】\n■ 継承の例\n\n<!-- inheritance.html -->\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>継承の例</title>\n  <style>\n    * {font-size: 20px;}\n    body {text-align: center; border:solid;}\n    p {color: red;}\n    .test{color:green;}</style>\n</head>\n<body>\n  <h1>テスト</h1><p>テスト</p><p class=\"test\">テスト</p>\n</body>\n</html>\n\n【継承とは（継承の実行結果）】\n■ 実行結果\n[図解] ブラウザで inheritance.html を開いた画面。body全体を囲む黒の実線枠（border:solid）の中に、中央揃え・20pxの「テスト」が上から黒（h1）、赤（p）、緑（p.test）の順に3行表示されている。各要素個別に枠線は引かれていない。\n\nh1要素のテキストは中央に揃えられ、フォントサイズが20ピクセルになりますが、色は指定されていないため、デフォルトの色で表示されます。\n最初の p要素のテキストは中央揃えで、フォントサイズは20ピクセル、赤色で表示されます。\n2番目の p要素は class=\"test\" を持つため、中央揃えでフォントサイズは20ピクセル、テキストカラーは緑色になります。\nフォントサイズや中央揃えは継承されますが、ボーダーは継承されずbody要素のみに適用されます。\n\n【今回のまとめ】\n今回のまとめです。以下のポイントを押さえておきましょう。\n・カスケードとは、複数のCSSルールが競合する際に、適用されるスタイルを決定するルールです。\n・!important・セレクタの詳細度・読み込み順を基準に、カスケードプロセスは進行します。\n・CSSの継承とは、親要素のスタイルがその子要素に引き継がれるプロセスです。\n・大半のプロパティは継承されますが継承されないプロパティもあります。",
+  "studyMeta": {
+    "summary": "CSSのカスケードは、複数のスタイルルールが競合した際にどれを適用するかを決める仕組みです。優先順位は「!important」→「セレクタの詳細度 (a,b,c,d)」→「読み込み順（後勝ち）」の基準で決定されます。また、親要素のスタイルが子要素に引き継がれる「継承」の仕組みと、border・margin・paddingのように継承されないプロパティの違いを学びます。",
+    "keyPoints": [
+      "カスケードとは、複数のCSSルールが競合したときに適用されるスタイルを決定する仕組み",
+      "カスケードの判断基準は「!important」「セレクタの詳細度」「読み込み順」の3つ",
+      "!important が付いたスタイルは他のどのスタイルよりも最優先される",
+      "セレクタの詳細度は (a: インライン, b: ID, c: クラス/属性/擬似クラス, d: タグ/擬似要素) の4つの数値で表される",
+      "詳細度が同じ場合は、後から読み込まれた（後に記述された）スタイルが優先される",
+      "CSSの継承とは、親要素のスタイル（font-size, text-align, colorなど）が子要素に引き継がれる仕組み",
+      "margin・padding・border などのレイアウト系プロパティは子要素に継承されない"
+    ],
+    "terms": [
+      {
+        "term": "カスケード (Cascade)",
+        "meaning": "複数のCSSルールが同じ要素に対して競合したとき、どのスタイルを適用するかを決定するルール。"
+      },
+      {
+        "term": "!important",
+        "meaning": "プロパティ値の末尾に付けることで、他のどのスタイルよりも最優先で適用させる指定。"
+      },
+      {
+        "term": "セレクタの詳細度 (Specificity)",
+        "meaning": "セレクタの具体性を (a,b,c,d) の4つの数値で評価し、優先順位を決める指標。"
+      },
+      {
+        "term": "読み込み順（後勝ち）",
+        "meaning": "同じ詳細度のルールが複数ある場合、後から読み込まれた・後に記述されたスタイルが優先される原則。"
+      },
+      {
+        "term": "継承 (Inheritance)",
+        "meaning": "親要素に指定したスタイルが、その子要素にも自動的に引き継がれるCSSの仕組み。"
+      },
+      {
+        "term": "非継承プロパティ",
+        "meaning": "margin・padding・border など、親要素に指定しても子要素には引き継がれないプロパティ。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "次のセレクタのうち、最も詳細度（優先度）が高いものはどれか？",
+        "choices": [
+          "A. p#example",
+          "B. #example",
+          "C. p.example",
+          "D. .example"
+        ],
+        "answer": "A. p#example",
+        "explanation": "詳細度は p#example が (0,1,0,1)、#example が (0,1,0,0)、p.example が (0,0,1,1)、.example が (0,0,1,0) となり、p#example が最優先です。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "複数のCSSルールが競合する場合、他のどのスタイルよりも最優先させるには値の末尾に [ ____ ] を付ける。",
+        "answer": "!important",
+        "explanation": "color: red !important; のように記述すると、詳細度や記述順に関わらず最優先で適用されます。"
+      },
+      {
+        "type": "選択",
+        "question": "親要素から子要素へ「継承されない」プロパティの組み合わせはどれか？",
+        "choices": [
+          "A. margin, padding, border",
+          "B. font-size, color, text-align",
+          "C. color, font-size, border",
+          "D. text-align, margin, color"
+        ],
+        "answer": "A. margin, padding, border",
+        "explanation": "font-size や text-align、color などは継承されますが、margin・padding・border などのボックス関連プロパティは継承されません。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "同じ詳細度のセレクタが複数ある場合、[ ____ ] に記述された（読み込まれた）スタイルが優先される。",
+        "answer": "後",
+        "explanation": "同じ詳細度であれば後勝ち（後から読み込まれた・後に記述されたルールが上書き）になります。"
+      },
+      {
+        "type": "記述",
+        "question": "セレクタの詳細度 (a, b, c, d) の各要素が何の数を表しているか説明せよ。",
+        "answer": "aはインラインスタイルの数、bはIDセレクタの数、cはクラスセレクタ・属性セレクタ・擬似クラスの数、dはタグセレクタ・擬似要素の数を表す。",
+        "explanation": "左側の数値が大きいほど優先度が高くなります（例：ID1つ (0,1,0,0) はクラス1つ (0,0,1,0) より強い）。"
+      }
+    ]
+  }
+}

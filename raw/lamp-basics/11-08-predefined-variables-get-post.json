@@ -1,0 +1,153 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    5
+  ],
+  "unitId": "11-8",
+  "unitTitle": "11-8. 定義済み変数とGET・POST",
+  "unitSlug": "11-08-predefined-variables-get-post",
+  "fetchedAt": "2026-12-08T07:54:45.586Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "11-8. 定義済み変数とGET・POST",
+      "heading": "11. PHPプログラミング（1）",
+      "text": "11.1. PHPの基本文法\n11.2. 変数と演算子①\n11.3. データ型とデバッグ関数\n11.4. 変数と配列\n11.5. 変数と演算子②\n11.6. 制御構造\n11.7. その他の演算子\n11.8. 定義済み変数とGET・POST\n11.9. 定数\n11.10. 外部ファイルの読み込み\n\n【学習内容】\nPHPの基本的な記述・構造について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "11-8. 定義済み変数とGET・POST",
+      "heading": "11.8. 定義済み変数と GET・POST - PHPでの定義済み変数",
+      "text": "■PHPでの定義済み変数\nPHPは、実行する全てのスクリプトに定義済みの多くの変数を用意しています。実行するサーバの種類、サーバのバージョンおよび設定などの情報が取得できます。\n以下は、定義済み変数の主な一覧となります。\n\n- $_GET：GETリクエストで送信された情報が格納された変数。\n- $_POST：POSTリクエストで送信された情報が格納された変数。\n- $_COOKIE：COOKIE情報が格納された変数。\n- $_FILES：POSTリクエストでアップロードされたファイルの情報が格納された変数。\n- $_ENV：PHP実行環境が参照している情報が格納された変数。\n- $_REQUEST：$_GET、$_POST、$_COOKIE、$_FILESの情報が格納された変数。\n- $_SESSION：現在有効なセッション情報が格納された変数。\n- $GLOBALS：グローバルスコープの中で現在利用可能な全ての変数が格納された変数。\n- $_SERVER：実行環境で設定された変数が格納された変数。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "11-8. 定義済み変数とGET・POST",
+      "heading": "11.8. 定義済み変数と GET・POST - $_GETの例（コード）",
+      "text": "■$_GETの例\n$_GETにはGETリクエストで送られたデータが、連想配列として格納されます。\n例えば以下のサンプルを見てみましょう。\nForm_Get.html の <input> によって、GETリクエストの num1, num2 に値が設定され、Sample36.php で $_GET[\"num1\"], $_GET[\"num2\"] として取り出します（連想配列として扱う）。",
+      "codeBlocks": [
+        "<!-- Form_Get.html -->\n<html>\n<header>\n  <meta charset=\"UTF-8\">\n</header>\n<body>\n  <form method=\"GET\" action=\"Sample31.php\">\n    num1:<input type=\"text\" name=\"num1\"><br>\n    num2:<input type=\"text\" name=\"num2\"><br>\n    <input type=\"submit\">\n  </form>\n</body>\n</html>",
+        "<?php\n// Sample36.php\necho \"num1 => \".$_GET[\"num1\"].\"<br>\\n\";\necho \"num2 => \".$_GET[\"num2\"].\"<br>\\n\";\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "11-8. 定義済み変数とGET・POST",
+      "heading": "11.8. 定義済み変数と GET・POST - $_GETの例（実行結果）",
+      "text": "■$_GETの例\n前ページのサンプルの実行例です。\n[図解] Form_Get.html で num1 に「111」、num2 に「222」を設定して送信すると、URLが「localhost/php_sample/Sample31.php?num1=111&num2=222」となり、画面に「num1 => 111」「num2 => 222」と表示される。\n\n【補足】\nGETリクエストの場合は、URLの末尾で、「?パラメータ1=値1&パラメータ2=値2&・・・」のように指定することでデータが送られます。\nこれを利用すると、Form_Get.html を用意しなくても確認は可能です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "11-8. 定義済み変数とGET・POST",
+      "heading": "11.8. 定義済み変数と GET・POST - $_POSTの例（コード）",
+      "text": "■$_POSTの例\n$_POSTにはPOSTリクエストで送られたデータが、連想配列として格納されます。\nGETの時と同様に、以下のサンプルで確認できます。\nForm_Post.html の <input> によってPOSTリクエストの num1, num2 に値が設定され、Sample37.php で $_POST[\"num1\"], $_POST[\"num2\"] として取り出します（連想配列として扱う）。",
+      "codeBlocks": [
+        "<!-- Form_Post.html -->\n<html>\n<header>\n  <meta charset=\"UTF-8\">\n</header>\n<body>\n  <form method=\"POST\" action=\"Sample32.php\">\n    num1:<input type=\"text\" name=\"num1\"><br>\n    num2:<input type=\"text\" name=\"num2\"><br>\n    <input type=\"submit\">\n  </form>\n</body>\n</html>",
+        "<?php\n// Sample37.php\necho \"num1 => \".$_POST[\"num1\"].\"<br>\\n\";\necho \"num2 => \".$_POST[\"num2\"].\"<br>\\n\";\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "11-8. 定義済み変数とGET・POST",
+      "heading": "11.8. 定義済み変数と GET・POST - $_POSTの例（実行結果）",
+      "text": "■$_POSTの例\n前ページのサンプルの実行例です。\n[図解] Form_Post.html で num1 に「100」、num2 に「200」を設定して送信すると、URLは「localhost/php_sample/Sample32.php」のまま（末尾にパラメータが付かない）で、画面に「num1 => 100」「num2 => 200」と表示される。\n\n【補足】\nPOSTリクエストの場合は、GETの時と違ってURLの末尾にパラメータは付きません。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "11-8. 定義済み変数とGET・POST",
+      "heading": "11.8. 定義済み変数と GET・POST - フォームから配列を送信する例",
+      "text": "■フォームから配列を送信する例\nHTMLのチェックボックス等で、配列データを送信したい場合のサンプルです。\nname属性に「fruits[]」のように [] を付けることで複数選択された値が配列として送信される。\nSample38.php では isset($_GET[\"fruits\"]) で存在確認してから var_dump している。\nisset関数は、変数がセットされている事（NULLでないこと）を調べる関数です。",
+      "codeBlocks": [
+        "<!-- Form_Checkbox.html -->\n<html>\n<header>\n  <meta charset=\"UTF-8\">\n</header>\n<body>\n  <form method=\"GET\" action=\"Sample33.php\">\n    りんご:<input type=\"checkbox\" name=\"fruits[]\" value=\"apple\"><br>\n    バナナ:<input type=\"checkbox\" name=\"fruits[]\" value=\"banana\"><br>\n    みかん:<input type=\"checkbox\" name=\"fruits[]\" value=\"orange\"><br>\n    <input type=\"submit\">\n  </form>\n</body>\n</html>",
+        "<?php\n// Sample38.php\nif (isset($_GET[\"fruits\"])) {\n    var_dump($_GET[\"fruits\"]);\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "11-8. 定義済み変数とGET・POST",
+      "heading": "11.8. 定義済み変数と GET・POST - 【参考】リクエストヘッダの確認",
+      "text": "■【参考】リクエストヘッダの確認\nブラウザの開発者ツールを使うと、GETやPOSTで送られたデータ（ヘッダ情報）を確認できます。\n以下はGoogle Chromeの場合の例です。（開発者ツールは「F12」で起動）\n[図解] Chrome開発者ツールの操作手順：①Networkタブ選択 → ②ファイル（Sample32.php）を選択 → ③Headersタブ選択 → ④Form Data欄でパラメータ（num1: 100, num2: 200）を確認。\n図はPOSTの場合の例です。GETの場合には、「Form Data」ではなく、「Query String Parameters」となります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p08.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "11-8. 定義済み変数とGET・POST",
+      "pageCount": 8,
+      "slides": [
+        "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p01.png",
+        "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p02.png",
+        "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p03.png",
+        "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p04.png",
+        "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p05.png",
+        "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p06.png",
+        "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p07.png",
+        "raw/lamp-basics/slides/11-08-predefined-variables-get-post/11-08-11-8-get-post-p08.png"
+      ]
+    }
+  ],
+  "slideCount": 8,
+  "fullText": "11.8. 定義済み変数とGET・POST\n\n■PHPでの定義済み変数\n$_GET、$_POST、$_COOKIE、$_FILES、$_ENV、$_REQUEST、$_SESSION、$GLOBALS、$_SERVER などの定義済み変数（スーパーグローバル変数）が用意されている。\n\n■$_GET と $_POST\nどちらもフォームから送信されたデータが連想配列として格納される。GETはURLの末尾に「?キー=値&キー2=値2」としてパラメータが付与されるが、POSTはURL末尾に付かない。\n\n■フォームから配列を送信する例\nチェックボックス等で name=\"fruits[]\" のように [] を付けると配列として受信できる。isset() で変数がセットされている（NULLでない）か確認する。\n\n■リクエストヘッダの確認\nChrome開発者ツール（F12）のNetworkタブ→Headersタブで確認でき、POSTはForm Data、GETはQuery String Parametersに表示される。",
+  "studyMeta": {
+    "summary": "PHPがあらかじめ用意している定義済み変数（$_GET、$_POST、$_COOKIE、$_FILES、$_SESSION、$_SERVERなど）の役割と、HTMLフォームからGET・POSTリクエストで送信されたデータを連想配列として受け取る方法、チェックボックスによる配列送信とisset()による存在確認、開発者ツールでのリクエスト確認手順を学びます。",
+    "keyPoints": [
+      "PHPには $_GET、$_POST、$_COOKIE、$_FILES、$_SESSION、$_SERVER などの定義済み変数が用意されている。",
+      "$_GET と $_POST には、フォームから送信されたデータが連想配列として格納される。",
+      "GETリクエストはURL末尾に「?パラメータ1=値1&パラメータ2=値2」が付与されるが、POSTリクエストはURLに付かない。",
+      "チェックボックスなどで複数値を配列として送信するには、HTMLの name 属性を「fruits[]」のように指定する。",
+      "isset() 関数を使うと、変数がセットされているか（NULLでないか）を安全に調べられる。",
+      "Chrome開発者ツール（F12）のNetwork→Headersタブで、POSTはForm Data、GETはQuery String Parametersを確認できる。"
+    ],
+    "terms": [
+      { "term": "$_GET", "meaning": "GETリクエストで送信されたパラメータが連想配列として格納される定義済み変数。" },
+      { "term": "$_POST", "meaning": "POSTリクエストで送信されたデータが連想配列として格納される定義済み変数。" },
+      { "term": "$_FILES", "meaning": "POSTリクエストでアップロードされたファイルの情報が格納される定義済み変数。" },
+      { "term": "$_SESSION", "meaning": "現在有効なセッション情報が格納される定義済み変数。" },
+      { "term": "$_COOKIE", "meaning": "クライアントから送信されたCOOKIE情報が格納される定義済み変数。" },
+      { "term": "$_SERVER", "meaning": "サーバの種類やリクエスト情報など、実行環境で設定された変数が格納される定義済み変数。" },
+      { "term": "isset()", "meaning": "変数がセットされており、かつ NULL でないことを調べるPHP関数。" }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "GETリクエストとPOSTリクエストの違いとして正しいものはどれか。",
+        "choices": [
+          "A. GETはURLの末尾にパラメータが付くが、POSTは付かない",
+          "B. POSTはURLの末尾にパラメータが付くが、GETは付かない",
+          "C. GETは連想配列にならないが、POSTは連想配列になる",
+          "D. POSTは数値しか送信できない"
+        ],
+        "answer": "A. GETはURLの末尾にパラメータが付くが、POSTは付かない",
+        "explanation": "GETリクエストではURL末尾に「?num1=111&num2=222」のように付与されますが、POSTリクエストではURL末尾には付きません。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "HTMLのチェックボックスで複数の値をPHPへ配列として送信するには、name属性を [ ____ ] のように末尾に角括弧を付けて指定する。",
+        "answer": "fruits[]",
+        "explanation": "name=\"fruits[]\" のように末尾に [] を付けることで、選択された複数の値が配列として $_GET[\"fruits\"] などに格納されます。"
+      },
+      {
+        "type": "選択",
+        "question": "POSTリクエストでアップロードされたファイルの情報が格納されるPHPの定義済み変数はどれか。",
+        "choices": ["A. $_POST", "B. $_FILES", "C. $_SERVER", "D. $_ENV"],
+        "answer": "B. $_FILES",
+        "explanation": "$_FILES はPOSTリクエストでアップロードされたファイルの情報が格納される定義済み変数です。"
+      }
+    ]
+  }
+}

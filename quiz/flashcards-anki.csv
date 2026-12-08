@@ -1,0 +1,342 @@
+﻿LAMP,Linux、Apache HTTP Server、MySQL、PHP（またはPerl/Python）を組み合わせたオープンソースのWebアプリ開発環境。,lamp-basics lesson-01 第1回 01-lamp-overview
+Apache HTTP Server,LAMPの「A」にあたるWeb（HTTP）サーバ。ブラウザからのリクエストを受けてファイルを実行させ結果を表示する。 ／ Apacheソフトウェア財団が管理するオープンソースのWebサーバ。モジュール拡張とクロスプラットフォーム性が特徴。,lamp-basics web-app-basics lesson-01 lesson-09 第1回 第9回 01-lamp-overview 03-web-server-and-apache-overview
+MySQL,LAMPの「M」にあたるデータベースサーバ。データを保持し、PHPなどを介してWebサーバ側へデータを受け渡す。,lamp-basics lesson-01 第1回 01-lamp-overview
+PHP,LAMPの「P」にあたるプログラミング言語（言語エンジン）。MySQLや他プログラムとApacheを連携させる。,lamp-basics lesson-01 第1回 01-lamp-overview
+WAMP / LAPP / LAMR / WISA,LAMPの派生・対抗用語。WAMPはOSがWindows、LAPPはDBがPostgreSQL、LAMRは言語がRuby、WISAはMicrosoft製品群。,lamp-basics lesson-01 第1回 01-lamp-overview
+アーキテクチャー,情報システムの設計方法・設計思想、およびそれに基づいて構築されたシステム構造。IT分野ではIBM System/360から広まった。,lamp-basics lesson-01 第1回 01-lamp-overview
+カーネル,OSの中核（核）としてCPUやメモリなどのハードウェアを直接コントロールするソフトウェアの総称。,lamp-basics lesson-01 第1回 01-lamp-overview
+シェル,OSのカーネルの外側（殻）で、ユーザーの操作に応じてアプリケーションを起動・切り替えするソフトウェア。,lamp-basics lesson-01 第1回 01-lamp-overview
+プラットフォーム,ソフトウェアが動作するための土台（基盤）。アプリにとってはOS、OSにとってはCPU等のハードウェアアーキテクチャを指す。,lamp-basics lesson-01 第1回 01-lamp-overview
+ディストリビューション,Linuxカーネルと各種パッケージ群をOSとして簡単にインストールできるようまとめた配布物（Debian、Ubuntu、Fedora、CentOSなど）。,lamp-basics lesson-01 第1回 01-lamp-overview
+cat / head / tail,ファイル内容を表示するコマンド。catは全行出力・連結、headは先頭10行、tailは末尾10行（-fで追記監視）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+pwd / cd / ls,カレントディレクトリの絶対パス表示（pwd）、移動（cd）、ファイル一覧表示（ls -alなど）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+mkdir / rmdir / rm,ディレクトリ作成（mkdir -p）、空ディレクトリ削除（rmdir -p）、ファイル・ディレクトリ削除（rm -rf）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+mv / cp / touch,移動・名前変更（mv）、コピー（cp -r/-p）、空ファイル作成・タイムスタンプ更新（touch）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+chmod / chown,アクセス権変更（chmod u/g/o/a +/-/= r/w/x または数字表記）と、所有者変更（chown、rootのみ実行可）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+find,指定ディレクトリ以下を再帰的に検索するコマンド（-name、-type、-mtime、-perm、-user 等）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+grep,ファイルや標準入力から正規表現パターンに一致する行を検索するコマンド（-i/-c/-n/-v/-E）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+ps,現在実行中のプロセスを表示するコマンド（ps aux、ps -ef など）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+useradd / userdel / passwd,ユーザー作成（useradd -G/-e等）、削除（userdel -rでホームも削除）、パスワード変更・ロック（passwd -l/-u）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+groupadd / groupdel,新規グループ作成（groupadd -g）と既存グループ削除（groupdel、プライマリグループ利用中は不可）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+su / exit,別ユーザーへの一時切替（su - で環境も初期化、省略時はroot）と、ログイン中シェルからのログアウト（exit）。,lamp-basics lesson-01 第1回 02-03-linux-commands
+tar,アーカイブの作成（c）・展開（x）・一覧（t）を行うコマンド。fでファイル指定、zでgzip、jでbzip2圧縮解凍。,lamp-basics lesson-01 第1回 02-03-linux-commands
+wget,Web/FTPのURLを指定してファイルをダウンロードするコマンド。途中再開や再帰ダウンロードにも対応。,lamp-basics lesson-01 第1回 02-03-linux-commands
+vi,Linux/Unix系OS全般で動作する標準スクリーンエディタ。コマンドモードと入力モードの2つのモードを持つ。,lamp-basics lesson-01 第1回 02-06-linux-standard-editor
+i / a / o,viで入力モードへ切り替えるコマンド。iはカーソル前、aはカーソル後、oはカレント行の下に空行を挿入して入力開始。,lamp-basics lesson-01 第1回 02-06-linux-standard-editor
+h / j / k / l,viのカーソル移動コマンド。それぞれ左（←）・下（↓）・上（↑）・右（→）に1文字移動する。,lamp-basics lesson-01 第1回 02-06-linux-standard-editor
+dd / yy / p,viの行編集コマンド。ddはカレント行を削除、yyはカレント行をバッファにコピー、pはカーソル位置の後に貼り付け。,lamp-basics lesson-01 第1回 02-06-linux-standard-editor
+:wq / ZZ / :q!,viの保存・終了コマンド。:wqとZZは保存して終了、:q!は編集内容を保存せずに強制終了する。,lamp-basics lesson-01 第1回 02-06-linux-standard-editor
+/<パターン> / :%s/A/B/g,viの検索・置換コマンド。/<パターン>は後方検索、:%s/A/B/gはファイル内の文字列AをBにすべて置換する。,lamp-basics lesson-01 第1回 02-06-linux-standard-editor
+:set number,viで行番号を表示するコマンド。非表示は :set nonumber。,lamp-basics lesson-01 第1回 02-06-linux-standard-editor
+.exrc,ホームディレクトリ内に置くviの設定ファイル。setオプションを「:」を除いて記述すると常に有効になる。,lamp-basics lesson-01 第1回 02-06-linux-standard-editor
+<?php ... ?>,PHPスクリプトの開始と終了を示すタグ。HTMLファイル内に混在させて記述できる。,lamp-basics lesson-04 第4回 11-01-php-basic-syntax
+echo,文字列などをブラウザへ出力するためのPHP命令。括弧は省略できる。 ／ 文字列を出力する命令。カンマ区切りで複数の引数を指定でき、戻り値は void。,lamp-basics lesson-04 第4回 11-01-php-basic-syntax 11-03-data-types-and-debug-functions
+セミコロン (;),PHPで1つの文（処理）の終わりを明示する記号。付け忘れると構文エラーになる。,lamp-basics lesson-04 第4回 11-01-php-basic-syntax
+<br>タグ,ブラウザの表示上で改行を行うためのHTMLタグ。PHPでは文字列としてecho出力する。,lamp-basics lesson-04 第4回 11-01-php-basic-syntax
+\n,出力されるHTMLソースコード上で改行を行うための改行コード（エスケープシーケンス）。,lamp-basics lesson-04 第4回 11-01-php-basic-syntax
+"コメント (//, #, /* */)",プログラムの動作に影響しない説明文。// と # は行末まで、/* */ は複数行をコメント化できる。,lamp-basics lesson-04 第4回 11-01-php-basic-syntax
+"ダブルクォーテーション ("")",文字列を囲む重引用符。内部の変数やエスケープシーケンスが展開される。,lamp-basics lesson-04 第4回 11-01-php-basic-syntax
+シングルクォーテーション ('),文字列を囲む引用符。内部の変数は展開されず、そのままの文字列として扱われる。,lamp-basics lesson-04 第4回 11-01-php-basic-syntax
+ヒアドキュメント (<<<ID),<<<に続く任意のIDから、行頭に同じIDが現れるまでを複数行の文字列として扱う構文。,lamp-basics lesson-04 第4回 11-01-php-basic-syntax
+エスケープ文字 (\),"改行(\n)や引用符(\'、\"")など、特別な意味を持つ文字を文字列内で表現するための記号。",lamp-basics lesson-04 第4回 11-01-php-basic-syntax
+変数 ($変数名),一時的に値を保存しておくための箱。先頭に「$」を付け、大文字と小文字が区別される。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+キャメルケース,単語の先頭を大文字にする命名規則。先頭のみ小文字のローワーキャメルケース（$camelCase）が変数で一般的。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+スネークケース,単語の間をアンダースコア「_」で繋ぐ命名規則（例：$snake_case）。DBのテーブル名・カラム名などで多用される。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+代入演算子 (=),右辺の値を左辺の変数へ保存（代入）する演算子。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+文字列演算子 (.),2つの文字列や変数を連結する演算子。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+変数展開,ダブルクォーテーション内の変数をその値に置き換える機能。{$var} のように波括弧で囲むと安全。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+"算術演算子 (+, -, *, /, %, **)",四則演算、剰余（%）、累乗（**）などの数値計算を行う演算子。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+インクリメント (++),変数の値に1を加える演算（加算子）。前置（++$a）と後置（$a++）がある。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+デクリメント (--),変数の値から1を減らす演算（減算子）。前置（--$a）と後置（$a--）がある。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+"複合演算子 (+=, -=, *=, /=, .=)",算術演算子や文字列演算子と代入演算子を組み合わせた演算子。,lamp-basics lesson-04 第4回 11-02-variable-operators-1
+スカラー型,単一の値を持つデータ型の総称。integer、float(double)、string、boolean の4種類。,lamp-basics lesson-04 第4回 11-03-data-types-and-debug-functions
+複合型,複数の値や構造をまとめて扱うデータ型。object（オブジェクト型）と array（配列型）。,lamp-basics lesson-04 第4回 11-03-data-types-and-debug-functions
+boolean (論理型),真（TRUE）または偽（FALSE）を表すデータ型。大文字小文字を区別しない。,lamp-basics lesson-04 第4回 11-03-data-types-and-debug-functions
+print,文字列を出力する命令。引数は1つのみで、戻り値として常に 1 (int) を返す。,lamp-basics lesson-04 第4回 11-03-data-types-and-debug-functions
+var_dump(),変数の値・構造に加えてデータ型やサイズ（バイト数・要素数）、クラス名まで詳細に表示するデバッグ関数。 ／ 変数の型と値をデバッグ表示するPHPの関数。,lamp-basics lesson-04 lesson-07 第4回 第7回 11-03-data-types-and-debug-functions 12-01-what-are-functions
+print_r(),配列やオブジェクトの構造と値を読みやすく出力するデバッグ関数。,lamp-basics lesson-04 第4回 11-03-data-types-and-debug-functions
+単純変数（スカラー型変数）,1つの変数に1つの文字列や数値を格納する基本的な変数。,lamp-basics lesson-04 第4回 11-04-variables-and-arrays
+配列,1つの変数の中に複数の値を格納できるデータ構造。array() または [] で定義する。,lamp-basics lesson-04 第4回 11-04-variables-and-arrays
+インデックス番号,"配列の各要素（部屋）に先頭から 0, 1, 2... と自動で割り振られる番号。",lamp-basics lesson-04 第4回 11-04-variables-and-arrays
+連想配列,数字の代わりに任意の文字列など（キー・ラベル）を使って各要素を管理する配列。,lamp-basics lesson-04 第4回 11-04-variables-and-arrays
+=> (ダブルアロー演算子),"連想配列の定義でキーと値を紐づける記号（例：""りんご"" => ""100円""）。",lamp-basics lesson-04 第4回 11-04-variables-and-arrays
+"比較演算子 (==, ===, !=, !==)",左辺と右辺の値を比較して TRUE / FALSE を返す演算子。=== と !== はデータ型まで厳密に比較する。,lamp-basics lesson-04 第4回 11-05-variables-and-operators-2
+宇宙船演算子 (<=>),PHP7で追加された比較演算子。$a <=> $b は、$a>$b なら 1、$a==$b なら 0、$a<$b なら -1 を返す。,lamp-basics lesson-04 第4回 11-05-variables-and-operators-2
+論理積 (&& / and),両辺がともに TRUE の場合のみ TRUE になる論理演算子。,lamp-basics lesson-04 第4回 11-05-variables-and-operators-2
+論理和 (|| / or),左右のどちらか一方でも TRUE であれば TRUE になる論理演算子。,lamp-basics lesson-04 第4回 11-05-variables-and-operators-2
+排他的論理和 (xor),左右の真偽が異なるときだけ TRUE、同じとき（両方TRUEまたは両方FALSE）は FALSE になる論理演算子。,lamp-basics lesson-04 第4回 11-05-variables-and-operators-2
+否定 (!),TRUE を FALSE に、FALSE を TRUE に反転させる論理演算子。,lamp-basics lesson-04 第4回 11-05-variables-and-operators-2
+if / elseif / else,条件式の真偽によって処理を分岐させる基本制御構文。,lamp-basics lesson-05 第5回 11-06-control-structures
+switch / case / default,1つの式の値と一致する case に分岐する多重判定構文。各 case の末尾に break; を書く。,lamp-basics lesson-05 第5回 11-06-control-structures
+for文,初期値・条件式・増減式を指定して、決められた回数だけ処理を繰り返す構文。,lamp-basics lesson-05 第5回 11-06-control-structures
+while文,条件式が true の間、処理を繰り返す前判定ループ構文。,lamp-basics lesson-05 第5回 11-06-control-structures
+do..while文,処理を先に実行してから末尾で条件判定を行う後判定ループ構文。最低1回は実行される。,lamp-basics lesson-05 第5回 11-06-control-structures
+foreach文,配列や連想配列の要素を先頭から1つずつ取り出して処理する反復構文。,lamp-basics lesson-05 第5回 11-06-control-structures
+exit,PHPスクリプト（<?php ～ ?>）全体の実行を即座に終了する命令。,lamp-basics lesson-05 第5回 11-06-control-structures
+return,現在の関数処理を終了して呼び出し元に戻る命令。 ／ 関数の処理を終了し、呼び出し元へ戻り値を返すための文。,lamp-basics lesson-05 lesson-07 第5回 第7回 11-06-control-structures 12-06-user-defined-functions
+break,最も近いループ（for/while/foreach）や switch 文を無条件に中断して抜ける命令。,lamp-basics lesson-05 第5回 11-06-control-structures
+continue,現在のループ回の残りの処理をスキップし、次の繰り返し回へ進む命令。,lamp-basics lesson-05 第5回 11-06-control-structures
+is_numeric(),値が数値または数値形式の文字列かどうかを判定する関数。 ／ 変数が数値または数値形式の文字列かどうかを判定し、TRUE / FALSE を返す関数。,lamp-basics lesson-05 lesson-07 第5回 第7回 11-06-control-structures 12-03-numeric-functions
+3項演算子 (? :),条件式がTRUEなら式1、FALSEなら式2を返す簡潔な条件分岐演算子。,lamp-basics lesson-05 第5回 11-07-other-operators
+エラー制御演算子 (@),式の先頭に付けることで、その式から発生するエラーメッセージの出力を抑制する演算子。,lamp-basics lesson-05 第5回 11-07-other-operators
+実行演算子 (` `),バッククォートで囲んだ文字列をOSのシェルコマンドとして実行する演算子。shell_exec() と等価。,lamp-basics lesson-05 第5回 11-07-other-operators
+配列結合演算子 (+),2つの配列を結合する演算子。キーが重複した場合は左辺の要素が優先される。,lamp-basics lesson-05 第5回 11-07-other-operators
+配列の同一比較 (===),2つの配列のキー/値のペアだけでなく、要素の並び順とデータ型まですべて一致するときに TRUE を返す比較。,lamp-basics lesson-05 第5回 11-07-other-operators
+$_GET,GETリクエストで送信されたパラメータが連想配列として格納される定義済み変数。,lamp-basics lesson-05 第5回 11-08-predefined-variables-get-post
+$_POST,POSTリクエストで送信されたデータが連想配列として格納される定義済み変数。,lamp-basics lesson-05 第5回 11-08-predefined-variables-get-post
+$_FILES,POSTリクエストでアップロードされたファイルの情報が格納される定義済み変数。,lamp-basics lesson-05 第5回 11-08-predefined-variables-get-post
+$_SESSION,現在有効なセッション情報が格納される定義済み変数。,lamp-basics lesson-05 第5回 11-08-predefined-variables-get-post
+$_COOKIE,クライアントから送信されたCOOKIE情報が格納される定義済み変数。,lamp-basics lesson-05 第5回 11-08-predefined-variables-get-post
+$_SERVER,サーバの種類やリクエスト情報など、実行環境で設定された変数が格納される定義済み変数。,lamp-basics lesson-05 第5回 11-08-predefined-variables-get-post
+isset(),変数がセットされており、かつ NULL でないことを調べるPHP関数。 ／ 変数が存在して NULL 以外の値が設定されているかを調べ、TRUE / FALSE を返す関数。,lamp-basics lesson-05 lesson-08 第5回 第8回 11-08-predefined-variables-get-post 12-09-other-functions
+定数,一度定義すると値を変更できない識別子。変数と違い先頭に「$」を付けない。,lamp-basics lesson-05 第5回 11-09-constants
+define(),"PHPで定数を宣言するための関数。構文は define(""定数名"", 値);。",lamp-basics lesson-05 第5回 11-09-constants
+定義済み定数,PHPにあらかじめ用意されている定数（PHP_OS、PHP_VERSION、TRUE、FALSE、E_ALLなど）。,lamp-basics lesson-05 第5回 11-09-constants
+マジック定数,記述されたファイル・行・関数など使われ方によって値が変化する特殊な定義済み定数。大文字小文字を区別しない。,lamp-basics lesson-05 第5回 11-09-constants
+__FILE__ / __DIR__ / __LINE__,処理中のファイル名、そのファイルが存在するディレクトリ、処理中の行番号を表すマジック定数。,lamp-basics lesson-05 第5回 11-09-constants
+require,指定した外部ファイルを読み込み実行する文。読み込み失敗時は Fatal Error で処理が停止する。,lamp-basics lesson-05 第5回 11-10-external-file-loading
+include,指定した外部ファイルを読み込み実行する文。読み込み失敗時は Warning を出力し処理は続行する。,lamp-basics lesson-05 第5回 11-10-external-file-loading
+require_once,すでに読み込まれていない場合のみ1回だけ require する文。関数の再定義エラーなどを防ぐ。,lamp-basics lesson-05 第5回 11-10-external-file-loading
+include_once,すでに読み込まれていない場合のみ1回だけ include する文。,lamp-basics lesson-05 第5回 11-10-external-file-loading
+Fatal Error / Warning,Fatal Error は処理を即座に停止する致命的エラー、Warning は警告を出しつつ処理を続行するエラーレベル。,lamp-basics lesson-05 第5回 11-10-external-file-loading
+関数,与えられた条件（引数）に基づいて何らかの処理を行い、結果（戻り値）を返す仕組み。,lamp-basics lesson-07 第7回 12-01-what-are-functions
+引数（ひきすう）,関数に与える条件やデータのこと。値によって処理や結果が変わる（引数が無いこともある）。,lamp-basics lesson-07 第7回 12-01-what-are-functions
+戻り値,関数を実行した結果、呼び出し元に返される値のこと。戻り値が無い場合（void）もある。,lamp-basics lesson-07 第7回 12-01-what-are-functions
+void,関数に戻り値が無いことを表す型表記。,lamp-basics lesson-07 第7回 12-01-what-are-functions
+strlen(),引数に指定した文字列の長さを返すPHPの関数。 ／ 文字列の長さをバイト数で返す関数。文字数で数える場合は mb_strlen() を使用する。,lamp-basics lesson-07 第7回 12-01-what-are-functions 12-02-string-functions
+print(),文字列を出力する関数。戻り値として常に int型の 1 を返す。,lamp-basics lesson-07 第7回 12-01-what-are-functions
+mb_strlen(),マルチバイト文字列（日本語など）の文字数を調べる関数。,lamp-basics lesson-07 第7回 12-02-string-functions
+strstr(),文字列の中で指定文字列が最初に現れる位置以降を返す関数。見つからない場合は false。,lamp-basics lesson-07 第7回 12-02-string-functions
+substr(),文字列の開始位置（0始まり）と長さから一部を切り出して返す関数。マルチバイト対応は mb_substr()。,lamp-basics lesson-07 第7回 12-02-string-functions
+str_replace(),対象文字列（または配列）内の検索文字列を指定の文字列に置換する関数。,lamp-basics lesson-07 第7回 12-02-string-functions
+explode(),文字列を指定の区切り文字列（delimiter）で分割し、配列として返す関数。,lamp-basics lesson-07 第7回 12-02-string-functions
+implode(),配列の各要素を指定の連結文字列（glue）で連結し、1つの文字列として返す関数。,lamp-basics lesson-07 第7回 12-02-string-functions
+floor(),小数の端数を切り捨て、引数以下の最大の整数を float 型で返す関数。,lamp-basics lesson-07 第7回 12-03-numeric-functions
+round(),浮動小数点数を指定の桁数・丸めモードで丸めた値を返す関数。,lamp-basics lesson-07 第7回 12-03-numeric-functions
+PHP_ROUND_HALF_EVEN,round() の第3引数に指定する定数で、端数がちょうど0.5のときに最も近い偶数へ丸める（偶数丸め）。,lamp-basics lesson-07 第7回 12-03-numeric-functions
+max(),配列または複数の引数の中から最大の値を返す関数。,lamp-basics lesson-07 第7回 12-03-numeric-functions
+min(),配列または複数の引数の中から最小の値を返す関数。,lamp-basics lesson-07 第7回 12-03-numeric-functions
+rand(),指定した最小値（min）以上、最大値（max）以下の整数乱数を生成する関数。,lamp-basics lesson-07 第7回 12-03-numeric-functions
+array_sum(),配列の中の値の合計を計算して返す関数。,lamp-basics lesson-07 第7回 12-04-array-functions
+array_search(),指定した値を配列から検索し、見つかった場合は対応する最初のキー、見つからない場合は FALSE を返す関数。,lamp-basics lesson-07 第7回 12-04-array-functions
+count(),配列の要素数を数える関数。COUNT_RECURSIVE を指定すると再帰的にカウントする。,lamp-basics lesson-07 第7回 12-04-array-functions
+sort(),配列の中身を昇順にソートする関数。成功時 TRUE、失敗時 FALSE を返す。,lamp-basics lesson-07 第7回 12-04-array-functions
+rsort(),配列の中身を降順（逆順）にソートする関数。,lamp-basics lesson-07 第7回 12-04-array-functions
+array_unique(),配列から重複する値を削除して、新規の配列を返す関数。初めの要素のキーが保持される。,lamp-basics lesson-07 第7回 12-04-array-functions
+shuffle(),配列の要素の順序をランダムにシャッフルする関数。,lamp-basics lesson-07 第7回 12-04-array-functions
+Unixタイムスタンプ,1970年1月1日 0時0分0秒からの経過秒数を整数で表した日時表現。,lamp-basics lesson-07 第7回 12-05-date-time-functions
+date(),指定したUnixタイムスタンプ（省略時は現在時刻）を書式文字列に従って日付文字列にフォーマットする関数。,lamp-basics lesson-07 第7回 12-05-date-time-functions
+date.timezone,php.ini でタイムゾーンを指定する設定項目。日本時間の場合は `Asia/Tokyo` を指定する。,lamp-basics lesson-07 第7回 12-05-date-time-functions
+mktime(),時・分・秒・月・日・年を指定してUnixタイムスタンプを取得する関数。,lamp-basics lesson-07 第7回 12-05-date-time-functions
+time(),現在のUnixタイムスタンプを int 型で返す関数。,lamp-basics lesson-07 第7回 12-05-date-time-functions
+strtotime(),"""now"" や ""+5 day"" などの英文形式の日付文字列をUnixタイムスタンプに変換する関数。",lamp-basics lesson-07 第7回 12-05-date-time-functions
+ユーザー定義関数,PHPに標準で用意されている関数とは別に、開発者が独自に定義して再利用できる関数。,lamp-basics lesson-07 第7回 12-06-user-defined-functions
+function,ユーザー定義関数を宣言するためのPHPキーワード。,lamp-basics lesson-07 第7回 12-06-user-defined-functions
+変数のスコープ（有効範囲）,変数が参照・アクセスできる範囲のこと。PHPでは関数の内側と外側でスコープが分離されている。,lamp-basics lesson-07 第7回 12-06-user-defined-functions
+mysqli_connect(),ホスト名・ユーザー名・パスワード・DB名を指定してMySQLサーバへ接続し、接続リソースを返す関数。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+mysqli_close(),オープンしているMySQLデータベース接続を閉じる関数。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+mysqli_select_db(),接続後に使用するデータベースを選択・変更する関数。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+mysqli_set_charset(),現在のDB接続におけるデフォルトの文字セット（例: utf8）を設定する関数。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+mysqli_query(),MySQL上でSQL文を実行する関数。SELECT等では結果セット、それ以外は TRUE / FALSE を返す。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+mysqli_error(),直近のMySQL操作で発生したエラー内容を文字列で返す関数。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+mysqli_fetch_assoc(),結果セットから次の1行をカラム名がキーの連想配列として取得する関数。行が無ければ Null を返す。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+mysqli_fetch_row(),結果セットから次の1行を数値添字の配列として取得する関数。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+mysqli_num_rows(),SELECT等の結果セットに含まれる行数を int 型で返す関数。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+die() / exit(),引数のメッセージを表示してPHPスクリプトの実行を終了する関数。,lamp-basics lesson-08 第8回 12-07-mysqli-functions
+fopen(),"指定したファイル名とモード（r, w, a など）でファイルを開き、ファイルポインタリソースを返す関数。",lamp-basics lesson-08 第8回 12-08-filesystem-functions
+fclose(),fopen() 等で開いたファイルを閉じる関数。,lamp-basics lesson-08 第8回 12-08-filesystem-functions
+fgets(),開いたファイルから1行ずつ文字列を読み込む関数。終端に達すると FALSE を返す。,lamp-basics lesson-08 第8回 12-08-filesystem-functions
+fwrite(),開いたファイルへ文字列を書き込む関数。書き込んだバイト数（失敗時は FALSE）を返す。,lamp-basics lesson-08 第8回 12-08-filesystem-functions
+fgetcsv(),CSVファイルから1行を読み込み、区切り文字（デフォルトはカンマ）で分割した配列を返す関数。,lamp-basics lesson-08 第8回 12-08-filesystem-functions
+fputcsv(),配列をCSV形式にフォーマットしてファイルに1行書き込む関数。,lamp-basics lesson-08 第8回 12-08-filesystem-functions
+5C問題,文字コード環境により「村」などの日本語文字が直後の文字をエスケープしてしまい、CSVの区切りがズレる問題。,lamp-basics lesson-08 第8回 12-08-filesystem-functions
+header(),生のHTTPレスポンスヘッダを送信する関数（戻り値は void）。リダイレクトなどに使う。,lamp-basics lesson-08 第8回 12-09-other-functions
+Locationヘッダ,"リダイレクト先のURLを指定するHTTPレスポンスヘッダ。`header(""Location: ./toppage.html"");` のように使う。",lamp-basics lesson-08 第8回 12-09-other-functions
+htmlspecialchars(),"HTMLの特殊文字（<, >, & など）をエスケープし、単なる文字列に変換してXSS攻撃を防ぐ関数。",lamp-basics lesson-08 第8回 12-09-other-functions
+XSS攻撃（クロスサイトスクリプティング）,フォーム等から悪意のあるJavaScriptコードを入力・埋め込み、閲覧者のブラウザ上で任意のプログラムを実行させる攻撃。,lamp-basics lesson-08 第8回 12-09-other-functions
+HTTPリクエスト,クライアントからWebサーバーへリソースを要求する際に送るメッセージ。リクエストライン・ヘッダー・空行・リクエストボディで構成される。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+HTTPレスポンス,Webサーバーがクライアントのリクエストに応答して返すメッセージ。ステータスライン・ヘッダー・空行・レスポンスボディで構成される。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+HTTPメソッド,クライアントが行いたい操作を指定するもの。GET（取得）、POST（送信・作成）、PUT（更新・置換）、DELETE（削除）などがある。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+URL,特定のWebリソースを指し示すアドレス。プロトコル・ドメイン名・パス・クエリパラメータ・フラグメント識別子で構成される。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+HTTPステータスコード,リクエストの処理結果を示す3桁の数字。2xxは正常終了（200 OK等）、3xxはリダイレクト、4xxはクライアントエラー（404 Not Found等）、5xxはサーバーエラー（500等）。 ／ リクエストの処理結果を示す3桁の数値。2xxは成功、3xxはリダイレクト、4xxはクライアントエラー、5xxはサーバエラー。,html-css-basics web-app-basics lesson-02 lesson-09 第2回 第9回 01-web-system-overview-and-setup 02-http-basics
+DNSサーバ,ドメイン名とIPアドレスを対応づける「名前解決」を行うサーバー。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+SEO,検索エンジン最適化（Search Engine Optimization）。適切なHTMLタグやメタデータで検索ランキングを向上させる取り組み。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+テキストエディタ,テキストデータを作成・編集するソフトウェア。シンタックスハイライトや自動補完などの機能を持つ。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+Visual Studio Code (VS Code),高機能で拡張機能によるカスタマイズが可能な人気のテキストエディタ。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+Live Server,開発中のHTMLファイルをローカルサーバーで自動リロード（ホットリロード）しながらプレビューできるVS Code拡張機能。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+Prettier,HTML・CSS・JavaScriptなどのコードフォーマットを自動で整形してくれるVS Code拡張機能。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+Emmet,VS Codeに標準搭載されている、HTMLやCSSのコードを高速に記述するためのショートカット機能。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+開発者ツール,ブラウザに内蔵されたWebページの解析・デバッグ用ツール。F12またはCtrl+Shift+Iで開く。,html-css-basics lesson-02 第2回 01-web-system-overview-and-setup
+HTML,HyperText Markup Language。Webページのコンテンツを構造化し枠組みを定義するマークアップ言語。,html-css-basics lesson-02 第2回 02-01-what-is-html
+マークアップ,テキストにタグや記号を追加して、構造・意味・表示形式を定義する手法。,html-css-basics lesson-02 第2回 02-01-what-is-html
+HTML Living Standard,2019年以降、WHATWGによって管理され継続的に更新されている最新のHTML標準。,html-css-basics lesson-02 第2回 02-01-what-is-html
+<!DOCTYPE html>,HTML5で書かれた文書であることを示すドキュメントタイプ宣言。文書の先頭に記述する。,html-css-basics lesson-02 第2回 02-01-what-is-html
+html要素,ページの全てのコンテンツを囲むルート要素。,html-css-basics lesson-02 第2回 02-01-what-is-html
+head要素,ページのタイトル、文字コード宣言、CSS、SEO向けキーワードなどメタ情報を記述する要素。,html-css-basics lesson-02 第2回 02-01-what-is-html
+meta要素,文字エンコーディング（UTF-8等）などのメタデータを指定する要素。,html-css-basics lesson-02 第2回 02-01-what-is-html
+title要素,ページのタイトルを設定する要素。ブラウザのタブに表示される。,html-css-basics lesson-02 第2回 02-01-what-is-html
+body要素,テキスト・画像・リンクなど、画面に表示される主なコンテンツを含める要素。,html-css-basics lesson-02 第2回 02-01-what-is-html
+HTMLコメント,`<!--` と `-->` で囲んだ記述。ブラウザには表示されず、メモや説明に使う。,html-css-basics lesson-02 第2回 02-01-what-is-html
+構文エラー / 論理エラー,構文エラーはスペルミス等の文法違反、論理エラーは構文は正しいが意図通り動かないエラー。,html-css-basics lesson-02 第2回 02-01-what-is-html
+Markup Validation Service,W3Cが管理する、HTMLが正しい構文で記述されているかを検証するサービス（Nu Html Checker）。,html-css-basics lesson-02 第2回 02-01-what-is-html
+要素（HTML要素）,開始タグ・コンテンツ・終了タグから成る、Webページの構造や内容を定義する基本構成単位。,html-css-basics lesson-02 第2回 02-02-html-elements-and-attributes
+ネスト（入れ子）,要素の中に他の要素を入れる構造。内側の要素は外側の要素の中で開始・終了しなければならない。,html-css-basics lesson-02 第2回 02-02-html-elements-and-attributes
+空要素,"内部にコンテンツや終了タグを持たない要素。例：img, br, hr, input, link, meta, source。",html-css-basics lesson-02 第2回 02-02-html-elements-and-attributes
+属性,開始タグ内に記述して要素に追加情報（動作・識別情報・スタイルなど）を提供する仕組み。,html-css-basics lesson-02 第2回 02-02-html-elements-and-attributes
+<br> / <hr>,空要素の例。`<br>` は改行を挿入し、`<hr>` はセクションの区切りとなる水平線を挿入する。 ／ brはテキスト途中で改行を挿入する要素。hrはコンテンツの区切りを示す水平線を挿入する要素。,html-css-basics lesson-02 第2回 02-02-html-elements-and-attributes 03-various-html-elements
+<link>,"外部リソース（主にCSSファイル）へのリンクを定義する空要素。 ／ 外部CSSスタイルシート（rel=""stylesheet""）やファビコン（rel=""icon""）など外部リソースへのリンクを指定する要素。",html-css-basics lesson-02 第2回 02-02-html-elements-and-attributes 03-various-html-elements
+グローバル属性,HTMLのすべての要素に共通して適用できる属性。,html-css-basics lesson-02 第2回 02-03-global-attributes
+class属性,複数の要素に共通のCSSスタイルや動作を適用するためのクラス名を指定する属性（スペース区切りで複数可）。,html-css-basics lesson-02 第2回 02-03-global-attributes
+id属性,ページ内で要素を一意に識別するための識別子を付与する属性。CSSでは `#id名` で指定する。,html-css-basics lesson-02 第2回 02-03-global-attributes
+style属性,要素に直接インラインスタイルを適用する属性。保守性が低いため最小限の使用が望ましい。,html-css-basics lesson-02 第2回 02-03-global-attributes
+title属性,マウスホバー時にツールチップとして表示される追加情報を要素に提供する属性。,html-css-basics lesson-02 第2回 02-03-global-attributes
+hidden属性,要素を非表示にし、スクリーンリーダーからも無視させる属性。CSSやJSで表示切替も可能。,html-css-basics lesson-02 第2回 02-03-global-attributes
+dir属性,テキストの表示方向を指定する属性。`ltr`（左から右）または `rtl`（右から左）を指定する。,html-css-basics lesson-02 第2回 02-03-global-attributes
+lang属性,"要素内のテキストの言語（例: `ja`, `en-US`）を指定する属性。SEOやアクセシビリティに重要。",html-css-basics lesson-02 第2回 02-03-global-attributes
+data-*属性,JavaScriptでのデータ操作などに使えるカスタムデータ属性。,html-css-basics lesson-02 第2回 02-03-global-attributes
+セマンティックHTML,HTML要素を意味や役割に応じて適切に使用し、Webページを論理的かつ明確に表現する記述方法。可読性・アクセシビリティ・SEOが向上する。,html-css-basics lesson-02 第2回 03-various-html-elements
+セクショニング要素,header・nav・main・section・article・aside・footerなど、HTML文書内のセクションやアウトラインを定義する要素群。,html-css-basics lesson-02 第2回 03-various-html-elements
+<header> / <footer>,ページやセクションのヘッダー（上部領域）およびフッター（下部領域）を定義する要素。,html-css-basics lesson-02 第2回 03-various-html-elements
+<main> / <aside>,mainは文書の主要なコンテンツ、asideはサイドバーや引用などの補足情報を表す要素。,html-css-basics lesson-02 第2回 03-various-html-elements
+<article> / <section>,articleはブログやニュースなど独立したコンテンツ、sectionは論理的に関連する内容をまとめるセクションを表す。,html-css-basics lesson-02 第2回 03-various-html-elements
+<figure> / <figcaption>,figureは画像や図表とキャプションをグループ化し、figcaptionはその説明文を記載する要素。,html-css-basics lesson-02 第2回 03-various-html-elements
+<meta>,"文字エンコーディング（charset）、ページ説明（name=""description""）、表示領域（viewport）、リダイレクト（http-equiv=""refresh""）などのメタデータを定義する。",html-css-basics lesson-02 第2回 03-various-html-elements
+<title>,ブラウザのタブや検索エンジンの結果ページに表示される文書タイトルを指定する要素。,html-css-basics lesson-02 第2回 03-various-html-elements
+<style>,HTML文書内にインライン（内部スタイルシート）でCSSを直接記述するための要素。,html-css-basics lesson-02 第2回 03-various-html-elements
+<script>,JavaScriptコードの定義や外部JavaScriptファイルの読み込み（src属性、async属性など）を行う要素。,html-css-basics lesson-02 第2回 03-various-html-elements
+<base>,`<head>`内で1回だけ使用でき、ページ内のすべての相対URLの基準となるURL（href属性）を指定する要素。,html-css-basics lesson-02 第2回 03-various-html-elements
+<p> / <a>,pは段落を表すブロック要素。aはアンカータグ（リンク）を表し、href属性でリンク先URLを指定する。,html-css-basics lesson-02 第2回 03-various-html-elements
+<strong> / <em>,テキストを意味的に強調する要素。strongは太字、emは斜体で表示される（視覚的強調のb・i要素とは区別される）。,html-css-basics lesson-02 第2回 03-various-html-elements
+<u>,テキストに下線を引く要素。HTML5では外国語・スペルミス・新用語など特定の用語を示す用途でも使われる。,html-css-basics lesson-02 第2回 03-various-html-elements
+<div> / <span>,divはブロックを作成するブロック要素、spanはテキストの一部を囲むインライン要素。スタイルやスクリプト適用に使う。,html-css-basics lesson-02 第2回 03-various-html-elements
+<ul> / <ol> / <li>,ulは順序なしリスト（箇条書き）、olは順序付きリスト（番号付き、start・reversed属性対応）、liは各項目（ol内でvalue属性により番号指定可）。,html-css-basics lesson-02 第2回 03-various-html-elements
+<dl> / <dt> / <dd>,用語の説明リスト（dl）を構成する要素。dtが用語、ddがその説明を表し、用語集やFAQに適する。,html-css-basics lesson-02 第2回 03-various-html-elements
+<table> / <tr> / <th> / <td>,テーブル全体（table）、行（tr）、ヘッダーセル（th）、データセル（td）を定義する要素群。,html-css-basics lesson-02 第2回 03-various-html-elements
+colspan / rowspan,テーブルのセルを結合する属性。colspanは水平方向（列）、rowspanは垂直方向（行）に指定数分のセルを結合する。,html-css-basics lesson-02 第2回 03-various-html-elements
+<thead> / <tbody> / <tfoot>,テーブルをヘッダー・ボディ（データ）・フッターの3つに論理的に分割し、意味付けやアクセシビリティを高める要素。,html-css-basics lesson-02 第2回 03-various-html-elements
+<form>,フォーム全体を囲む要素。action属性で送信先URL、method属性で送信方法（GET/POST）、enctype属性でデータ形式を指定する。,html-css-basics lesson-02 第2回 03-various-html-elements
+<label>,フォーム入力要素にラベルを提供する要素。for属性に入力要素のidを指定することで、ラベルクリック時に入力要素へフォーカスできる。,html-css-basics lesson-02 第2回 03-various-html-elements
+<input>,ユーザー入力を受け付ける基本要素。type属性（text・password・email・radio・checkbox・hidden・submit等）で種類を指定する。,html-css-basics lesson-02 第2回 03-various-html-elements
+<select> / <option>,selectはドロップダウンリストを作成し、optionで各選択肢を定義する。selected属性で初期選択、multiple属性で複数選択を指定できる。,html-css-basics lesson-02 第2回 03-various-html-elements
+<textarea> / <button>,"textareaは複数行テキスト入力欄（rows・cols属性でサイズ指定）。buttonはボタンを作成（type=""submit""で送信、""reset""でクリア）。",html-css-basics lesson-02 第2回 03-various-html-elements
+<img> / <video> / <audio>,それぞれ画像・動画・音声を埋め込む要素。imgはalt属性で代替テキスト、video・audioはcontrols・autoplay・loop・muted属性などを使用する。,html-css-basics lesson-02 第2回 03-various-html-elements
+CSS (Cascading Style Sheets),HTMLの見た目やレイアウトを定義するスタイルシート言語。,html-css-basics lesson-03 第3回 02-04-what-is-css
+セレクタ,CSSでスタイルを適用する対象のHTML要素を指定する部分。,html-css-basics lesson-03 第3回 02-04-what-is-css
+プロパティ,どのスタイル（色、文字サイズなど）を変更するかを指定する項目。,html-css-basics lesson-03 第3回 02-04-what-is-css
+インラインスタイル,HTML要素のstyle属性に直接スタイルを記述する指定方法。,html-css-basics lesson-03 第3回 02-04-what-is-css
+内部スタイルシート,HTMLのhead要素内にstyle要素を記述してページごとにスタイルを指定する方法。,html-css-basics lesson-03 第3回 02-04-what-is-css
+外部スタイルシート,別ファイル（.css）にスタイルを記述し、head要素内のlink要素で読み込む方法。複数ページで共有できる。,html-css-basics lesson-03 第3回 02-04-what-is-css
+@charset,CSSファイルの文字エンコーディング（文字コード）を指定するディレクティブ。ファイルの先頭に記述する。,html-css-basics lesson-03 第3回 02-04-what-is-css
+@import,別ファイルの外部スタイルシートを取り込むためのディレクティブ。,html-css-basics lesson-03 第3回 02-04-what-is-css
+相対単位 (em / ex / %),基準となる要素のフォントサイズや親要素の値などに対する相対的な大きさで指定する単位。,html-css-basics lesson-03 第3回 02-04-what-is-css
+絶対単位 (px / pt / cm など),ピクセルや物理的な長さなど、固定の基準で大きさを指定する単位。,html-css-basics lesson-03 第3回 02-04-what-is-css
+16進数カラーコード (Hex),#RRGGBB形式で赤・緑・青の値を16進数で指定する色の表現方法。,html-css-basics lesson-03 第3回 02-04-what-is-css
+rgba() / hsla(),色に加えて透明度（アルファ値：0〜1）を指定できるCSSの色関数。,html-css-basics lesson-03 第3回 02-04-what-is-css
+要素型セレクタ,"HTMLの要素名（p, h1など）を指定して該当するすべての要素にスタイルを適用するセレクタ。",html-css-basics lesson-03 第3回 02-05-selector-types
+全称セレクタ (*),ページ内のすべての要素を対象とするセレクタ。,html-css-basics lesson-03 第3回 02-05-selector-types
+classセレクタ (.クラス名),class属性を持つ要素にスタイルを適用するセレクタ。複数要素で共有できる。,html-css-basics lesson-03 第3回 02-05-selector-types
+idセレクタ (#id名),id属性を持つ一意の要素にスタイルを適用するセレクタ。,html-css-basics lesson-03 第3回 02-05-selector-types
+属性セレクタ ([属性名]),"特定の属性や属性値を持つ要素（例: a[target=""_blank""]）を対象とするセレクタ。",html-css-basics lesson-03 第3回 02-05-selector-types
+子孫セレクタ (A B),要素Aの下の階層にあるすべての子孫要素Bにスタイルを適用するセレクタ。,html-css-basics lesson-03 第3回 02-05-selector-types
+子セレクタ (A > B),要素Aの直下の階層にある子要素Bのみにスタイルを適用するセレクタ。,html-css-basics lesson-03 第3回 02-05-selector-types
+隣接セレクタ (A + B),要素Aの直後に隣接している兄弟要素Bにスタイルを適用するセレクタ。,html-css-basics lesson-03 第3回 02-05-selector-types
+擬似クラス (:hover など),要素の特定の状態（カーソルが乗っている、訪問済み、フォーカス中など）や条件に基づいてスタイルを適用するセレクタ。,html-css-basics lesson-03 第3回 02-05-selector-types
+擬似要素 (::before など),要素の特定の部分（最初の一行、最初の一文字、要素の直前・直後など）にスタイルを適用するセレクタ。,html-css-basics lesson-03 第3回 02-05-selector-types
+カスケード (Cascade),複数のCSSルールが同じ要素に対して競合したとき、どのスタイルを適用するかを決定するルール。,html-css-basics lesson-03 第3回 02-06-css-specificity-and-cascade
+!important,プロパティ値の末尾に付けることで、他のどのスタイルよりも最優先で適用させる指定。,html-css-basics lesson-03 第3回 02-06-css-specificity-and-cascade
+セレクタの詳細度 (Specificity),"セレクタの具体性を (a,b,c,d) の4つの数値で評価し、優先順位を決める指標。",html-css-basics lesson-03 第3回 02-06-css-specificity-and-cascade
+読み込み順（後勝ち）,同じ詳細度のルールが複数ある場合、後から読み込まれた・後に記述されたスタイルが優先される原則。,html-css-basics lesson-03 第3回 02-06-css-specificity-and-cascade
+継承 (Inheritance),親要素に指定したスタイルが、その子要素にも自動的に引き継がれるCSSの仕組み。,html-css-basics lesson-03 第3回 02-06-css-specificity-and-cascade
+非継承プロパティ,margin・padding・border など、親要素に指定しても子要素には引き継がれないプロパティ。,html-css-basics lesson-03 第3回 02-06-css-specificity-and-cascade
+コンテンツカテゴリ,HTML5で要素のタイプや役割、含められる子要素を定義する7つの分類グループ。,html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model
+フローコンテンツ,"文書の本文に含まれるほとんどの要素（<p>, <div>, <header> など）。",html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model
+フレージングコンテンツ,"段落内のテキストやインライン要素（<span>, <a>, <strong> など）。",html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model
+セクショニングコンテンツ,"文書をセクションに分ける要素（<section>, <article>, <nav> など）。",html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model
+インライン要素,テキストと同じ行内に並んで表示される要素。他のインライン要素を含むことができる。,html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model
+ブロック要素,新しい行から独立したブロックとして表示される要素。他のブロック要素やインライン要素を含むことができる。,html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model
+ボックスモデル,HTMLの各要素を矩形のボックスとして扱い、レイアウトやサイズを管理するCSSの基本概念。 ／ HTML要素を内側から「コンテンツ・パディング・ボーダー・マージン」の4層構造の矩形ボックスとして扱う概念。,html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model 04-various-css-properties
+パディング (padding),コンテンツ領域とボーダー（境界線）の間にある内側の余白。,html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model
+ボーダー (border),パディングとマージンの間にある要素の境界線。,html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model
+マージン (margin),ボーダーと他の要素やページ端との間にある外側の余白。,html-css-basics lesson-03 第3回 02-07-content-categories-and-box-model
+text-align,行の文字揃えを指定するプロパティ。left（デフォルト）/ right / center / justify / start / end がある。,html-css-basics lesson-03 第3回 04-various-css-properties
+line-height / text-indent,line-heightは行の高さを指定し、text-indentは段落の最初の行のインデント（字下げ）を指定する。,html-css-basics lesson-03 第3回 04-various-css-properties
+color,文字色を指定するプロパティ。キーワード（red等）、16進数（#ff0000）、関数（rgb/rgba/hsl/hsla）で指定可能。,html-css-basics lesson-03 第3回 04-various-css-properties
+font-style / font-weight,"font-styleは斜体（italic/oblique）、font-weightは文字の太さ（normal=400, bold=700など）を指定する。",html-css-basics lesson-03 第3回 04-various-css-properties
+font-size / font-family / font,font-sizeは文字サイズ、font-familyは優先順付きフォント名を指定。fontは関連プロパティを1行でまとめるショートハンド。,html-css-basics lesson-03 第3回 04-various-css-properties
+background-color / background-image,要素の背景色および背景画像（url('パス')）を指定するプロパティ。,html-css-basics lesson-03 第3回 04-various-css-properties
+background-size,背景画像のサイズを指定。auto（元サイズ）、cover（領域全体を覆う）、contain（領域内に収める）がある。,html-css-basics lesson-03 第3回 04-various-css-properties
+background-position / background-repeat,"背景画像の表示位置（top/center/bottom, left/center/right, px, %）と繰り返し（repeat/repeat-x/repeat-y/no-repeat）を指定。",html-css-basics lesson-03 第3回 04-various-css-properties
+background,背景に関する複数のプロパティ（画像・繰り返し・位置・サイズなど）をまとめて指定できるショートハンドプロパティ。,html-css-basics lesson-03 第3回 04-various-css-properties
+width / height / max-* / min-*,コンテンツ領域の幅・高さ、および最大サイズ（max-width/max-height）・最小サイズ（min-width/min-height）を指定する。,html-css-basics lesson-03 第3回 04-various-css-properties
+box-sizing,width/heightにどの領域まで含めるかを指定。content-box（デフォルト）はコンテンツのみ、border-boxはpaddingとborderを含む。,html-css-basics lesson-03 第3回 04-various-css-properties
+margin / padding,marginはボーダーの外側の余白、paddingはボーダーの内側（コンテンツとの間）の余白を指定する。,html-css-basics lesson-03 第3回 04-various-css-properties
+border / border-radius,borderは境界線の太さ・スタイル（solid/dashed/double/dotted/groove等）・色を指定。border-radiusは角の丸みを指定。,html-css-basics lesson-03 第3回 04-various-css-properties
+position,ボックスの配置基準を指定。static（通常）、relative（本来の位置基準）、absolute（親要素基準）、fixed（ビューポート固定）。,html-css-basics lesson-03 第3回 04-various-css-properties
+float / clear,floatはボックスを浮かせて他要素を回り込ませ、clearはその回り込みを解除するプロパティ。,html-css-basics lesson-03 第3回 04-various-css-properties
+display,ボックスの種類を制御。block（全幅・改行）、inline（横並び・幅高さ不可）、inline-block（横並び・幅高さ可）、none（非表示）など。,html-css-basics lesson-03 第3回 04-various-css-properties
+マルチデバイス対応,PC・スマートフォン・タブレットなど様々なデバイスに対応し、最適な表示と操作性を提供する設計。,html-css-basics lesson-03 第3回 05-layout-design-basics
+レスポンシブデザイン,同じURL・同じHTML/CSSを使用し、CSSメディアクエリで画面サイズ・解像度に合わせてレイアウトを動的に調整する手法。SEOに有利で管理しやすい。,html-css-basics lesson-03 第3回 05-layout-design-basics
+ダイナミックサービング,同じURLのまま、サーバー側でデバイスの種類を検出してデバイスごとに異なるHTML/CSSを返す手法。,html-css-basics lesson-03 第3回 05-layout-design-basics
+セパレートURL,デスクトップ用（example.com）とモバイル用（m.example.com）など異なるURLを用意する手法。運用コストが高くなる。,html-css-basics lesson-03 第3回 05-layout-design-basics
+meta viewport,"画面上の仮想ウィンドウのサイズを指定するHTMLタグ。例: <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">。",html-css-basics lesson-03 第3回 05-layout-design-basics
+@media（メディアクエリ）,画面幅（ブレイクポイント）などの条件に応じて異なるCSSスタイルを適用するためのルール。,html-css-basics lesson-03 第3回 05-layout-design-basics
+グリッドレイアウト（CSS Grid Layout）,行（row）と列（column）の2次元で要素を配置するCSSレイアウトシステム。親要素に display: grid / inline-grid を指定する。,html-css-basics lesson-03 第3回 05-layout-design-basics
+grid-template-columns / grid-template-rows,グリッドコンテナ内の列（columns）および行（rows）の数と幅・高さを px や % などで指定するプロパティ。,html-css-basics lesson-03 第3回 05-layout-design-basics
+justify-items / align-items,グリッド内のアイテムを水平方向（justify-items）・垂直方向（align-items）に整列するプロパティ。値は start / end / center / stretch。,html-css-basics lesson-03 第3回 05-layout-design-basics
+ライン / トラック / セル / エリア,グリッドの構成要素。ラインは区切り線、トラックは行・列、セルは最小単位の1マス、エリアは1つ以上のセルの集まり。,html-css-basics lesson-03 第3回 05-layout-design-basics
+フレキシブルレイアウト（Flexbox）,画面サイズやコンテナ幅に応じて要素のサイズ・配置を柔軟に変更するCSSレイアウトシステム。親要素に display: flex / inline-flex を指定する。,html-css-basics lesson-03 第3回 05-layout-design-basics
+主軸（main axis）/ 交差軸（cross axis）,Flexboxにおいて、アイテムが配置される方向に走る軸が主軸、それに垂直に走る軸が交差軸。,html-css-basics lesson-03 第3回 05-layout-design-basics
+flex-direction,フレックスアイテムの配置方向を設定するプロパティ。row（デフォルト）/ row-reverse / column / column-reverse がある。,html-css-basics lesson-03 第3回 05-layout-design-basics
+flex-wrap,フレックスアイテムがコンテナ幅を超えたときに折り返すかを指定するプロパティ。nowrap（デフォルト）/ wrap / wrap-reverse がある。,html-css-basics lesson-03 第3回 05-layout-design-basics
+order / flex-grow / flex-shrink,フレックスアイテムに指定するプロパティ。orderは表示順序（デフォルト0）、flex-growは余白の拡張比率（デフォルト0）、flex-shrinkは縮小比率（デフォルト1）。,html-css-basics lesson-03 第3回 05-layout-design-basics
+Webアプリケーション,Webブラウザをクライアントとし、ネットワーク越しにサーバ上のプログラムを利用して動的処理を行うソフトウェア。,web-app-basics lesson-09 第9回 01-web-app-overview
+静的コンテンツ / 動的コンテンツ,事前に用意されたHTMLをそのまま表示するのが静的、ユーザの入力や属性に応じてサーバ側で都度HTMLを生成するのが動的。,web-app-basics lesson-09 第9回 01-web-app-overview
+クライアント / サーバ,サービスを利用・要求する側（ブラウザ等）がクライアント、処理して提供する側がサーバ。,web-app-basics lesson-09 第9回 01-web-app-overview
+リクエスト / レスポンス,クライアントからサーバへの要求（リクエスト）と、サーバからクライアントへの応答（レスポンス）。,web-app-basics lesson-09 第9回 01-web-app-overview
+三層アーキテクチャ,Webシステムをプレゼンテーション層・アプリケーション層・データ層の3階層に分離して構築する設計思想。,web-app-basics lesson-09 第9回 01-web-app-overview
+プレゼンテーション層,Webブラウザ上でHTML/CSS/JavaScriptを用いて画面表示と入力を担当する層。,web-app-basics lesson-09 第9回 01-web-app-overview
+アプリケーション層,Webサーバ/APサーバ上のプログラム（PHP等）でデータの加工や認証などのビジネスロジックを実行する層。,web-app-basics lesson-09 第9回 01-web-app-overview
+データ層,MySQLやPostgreSQLなどのデータベース管理システムで情報の保管と取り出しを担当する層。,web-app-basics lesson-09 第9回 01-web-app-overview
+セッション,ログイン状態など、一連の処理の流れにおけるユーザの状態を管理する仕組み。,web-app-basics lesson-09 第9回 01-web-app-overview
+HTTP (HyperText Transfer Protocol),WebブラウザとWebサーバがHTMLなどの情報をやり取りするための通信プロトコル。,web-app-basics lesson-09 第9回 02-http-basics
+ステートレス (Stateless),1回のリクエストとレスポンスで通信が完結し、サーバが前のやり取りを記憶しない性質。,web-app-basics lesson-09 第9回 02-http-basics
+HTTPメソッド (GET / POST / PUT / PATCH / DELETE),リソースに対する操作意図を表す。GETは取得、POSTは作成、PUTは全体置換、PATCHは部分更新、DELETEは削除。,web-app-basics lesson-09 第9回 02-http-basics
+HTTPヘッダ,"「フィールド名: 値」形式で記述される通信の制御情報（メタデータ）。Host, User-Agent, Content-Type, Set-Cookie, Cache-Controlなど。",web-app-basics lesson-09 第9回 02-http-basics
+HTTPS / TLS,HTTP通信をTLSで暗号化し、盗聴防止・改ざん検知・なりすまし防止を実現する安全な通信方式。,web-app-basics lesson-09 第9回 02-http-basics
+サーバ証明書 / CA,信頼できる第三者機関（CA）が発行し、接続先が本物のサーバであることを保証する証明書。,web-app-basics lesson-09 第9回 02-http-basics
+DNS（名前解決）,ドメイン名（例: example.com）をIPアドレスに変換する仕組み。,web-app-basics lesson-09 第9回 02-http-basics
+Cache-Control / ETag,ブラウザにリソースのキャッシュ再利用や変更確認（304 Not Modified）を指示するHTTPヘッダ。,web-app-basics lesson-09 第9回 02-http-basics
+curl,コマンドラインからHTTPリクエストを送信し、ヘッダやレスポンスを詳細に検証できるデバッグツール（例: curl -v https://example.com）。,web-app-basics lesson-09 第9回 02-http-basics
+バーチャルホスト,1台のWebサーバで複数のドメイン・Webサイトを運用する機能。,web-app-basics lesson-09 第9回 03-web-server-and-apache-overview
+リバースプロキシ,クライアントからのリクエストを受け取り、背後のAPサーバ（Tomcat等）へ中継する機能。負荷分散やセキュリティ強化に用いる。,web-app-basics lesson-09 第9回 03-web-server-and-apache-overview
+Nginx,イベント駆動（非同期・ノンブロッキング）アーキテクチャを採用し、軽量かつ大量同時接続に強いWebサーバ。,web-app-basics lesson-09 第9回 03-web-server-and-apache-overview
+IIS (Internet Information Services),Microsoft製でWindows Serverに標準搭載されるOS統合型のWebサーバ。,web-app-basics lesson-09 第9回 03-web-server-and-apache-overview
+httpd.conf,Apacheの動作全体を制御するメイン設定ファイル（Debian/Ubuntu系ではapache2.conf）。,web-app-basics lesson-09 第9回 03-web-server-and-apache-overview
+DocumentRoot,Webサーバが外部に公開するルートディレクトリのパスを指定するディレクティブ。,web-app-basics lesson-09 第9回 03-web-server-and-apache-overview
+<Directory> / Require,特定ディレクトリの権限やアクセス制御を定義するセクションとディレクティブ（Apache 2.4系ではRequire all granted等を使用）。,web-app-basics lesson-09 第9回 03-web-server-and-apache-overview
+apachectl -t,Apacheの設定ファイルの構文チェックを行うコマンド。Syntax OKを確認してからリロードする。,web-app-basics lesson-09 第9回 03-web-server-and-apache-overview
+アクセスログ / エラーログ,誰がいつどのページを見たかを記録するのがアクセスログ、起動失敗やバグなど内部の問題を記録するのがエラーログ。,web-app-basics lesson-09 第9回 03-web-server-and-apache-overview
+バリデーション（入力値検証）,入力データが必須項目・数値範囲・形式などの仕様を満たしているか検証する処理。セキュリティのためサーバ側での実施が必須。,web-app-basics lesson-09 第9回 04-web-app-and-data-flow
+URLパラメータ（クエリ文字列）,URL末尾に ?キー=値&キー=値 の形式で付加するデータ。絞り込み・ページング・並び替え等のGET参照に利用。,web-app-basics lesson-09 第9回 04-web-app-and-data-flow
+Cookie（クッキー）,Webサーバがブラウザに保存させ、次回以降のリクエストで自動送信させる小さなテキストデータ。Secure / HttpOnly / SameSite属性が重要。,web-app-basics lesson-09 第9回 04-web-app-and-data-flow
+セッションID / セッションストア,クライアントに渡す識別子（セッションID）と、実際のユーザ情報を紐付けて保存するサーバ側の領域（メモリ・ファイル・DB等）。,web-app-basics lesson-09 第9回 04-web-app-and-data-flow
+セッション固定化攻撃,攻撃者が用意したセッションIDを被害者に使わせて乗っ取る攻撃。ログイン成功時にセッションIDを再発行して防ぐ。,web-app-basics lesson-09 第9回 04-web-app-and-data-flow
+トークン方式 (JWT等),署名付きデータをクライアントに持たせる状態管理手法。サーバ側の保存領域が不要でスケーラビリティに優れる。,web-app-basics lesson-09 第9回 04-web-app-and-data-flow
+冪等性（べきとうせい）,通信エラー時などに同じ操作を再試行しても結果が変わらない性質。二重決済防止などで重要。,web-app-basics lesson-09 第9回 04-web-app-and-data-flow
+トランザクション管理,銀行振込などの一連のDB処理が「すべて成功するか、すべて失敗するか」を保証する仕組み。,web-app-basics lesson-09 第9回 04-web-app-and-data-flow
+ORM / N+1問題,オブジェクトとDBテーブルを自動対応づける仕組み（ORM）と、その利用時に無駄なSQLクエリが大量発行される性能劣化現象（N+1問題）。,web-app-basics lesson-09 第9回 04-web-app-and-data-flow
+XSS（クロスサイトスクリプティング）,悪意あるスクリプトがWebページに混入しブラウザ上で実行される脆弱性。htmlspecialchars等の出力エスケープで対策する。,web-app-basics lesson-09 第9回 05-security-basics
+SQLインジェクション,ユーザ入力がSQL構文の一部として解釈され不正なDB操作が実行される攻撃。プリペアドステートメントで対策する。,web-app-basics lesson-09 第9回 05-security-basics
+CSRF（クロスサイトリクエストフォージェリ）,ログイン済みユーザに罠サイトを踏ませ、送金や退会など意図しない操作を強制させる攻撃。CSRFトークンやSameSite属性で対策する。,web-app-basics lesson-09 第9回 05-security-basics
+認証 (Authentication) / 認可 (Authorization),認証は「誰であるか」の本人確認（ログイン）、認可は「何をしてよいか」のアクセス権限管理。,web-app-basics lesson-09 第9回 05-security-basics
+ハッシュ化 (bcrypt等),パスワードを元の文字列に戻せない形式に変換してDBに保存する手法。漏洩時の被害を防ぐ。,web-app-basics lesson-09 第9回 05-security-basics
+最小権限の原則,DB接続ユーザやアカウントに業務上必要な最小限の権限のみを付与し、DROP等の危険な操作を許可しない設計原則。,web-app-basics lesson-09 第9回 05-security-basics
+プリペアドステートメント,SQL構文をプレースホルダ(?)で先に確定（Prepare）させ、後から型指定して値を割り当てる（Bind）ことでSQLインジェクションを防ぐ仕組み。,web-app-basics lesson-09 第9回 05-security-basics
+mysqli_prepare / mysqli_stmt_bind_param / mysqli_stmt_execute,"PHP手続き型mysqliでプリペアドステートメントを準備・バインド（i:整数, d:小数, s:文字列, b:バイナリ）・実行する関数群。",web-app-basics lesson-09 第9回 05-security-basics
+htmlspecialchars,PHPでHTML特殊文字を無害化（エスケープ）し、XSS攻撃を防ぐための関数。,web-app-basics lesson-09 第9回 05-security-basics
+fopen / fgetcsv / fputcsv / fclose,PHPでCSVファイルを開き（'r'読込/'w'上書/'a'追記）、1行ずつ読み書きして閉じるファイル操作関数群。,web-app-basics lesson-10 lesson-11 第10回 第11回 06-web-app-simple-sample
+header('Location: ...') + exit,HTTPレスポンスのLocationヘッダで指定URLへリダイレクトし、以降のPHP実行を終了させる定番パターン。,web-app-basics lesson-10 lesson-11 第10回 第11回 06-web-app-simple-sample
+$_SERVER['REQUEST_METHOD'],現在のHTTPリクエストのメソッド（'GET' や 'POST' など）を取得するPHPのスーパーグローバル変数。,web-app-basics lesson-10 lesson-11 第10回 第11回 06-web-app-simple-sample
+trim() / ??（Null合体演算子）,trim()は文字列前後の空白を除去し、??は左辺が未定義・nullのときに右辺のデフォルト値を返す。,web-app-basics lesson-10 lesson-11 第10回 第11回 06-web-app-simple-sample
+"<meta charset=""utf-8"">",HTMLファイルの文字エンコーディングがUTF-8であることをブラウザに伝え、文字化けを防ぐタグ。,web-app-basics lesson-10 lesson-11 第10回 第11回 06-web-app-simple-sample
+ファイル保存 vs RDB,ファイル（CSV/JSON）は手軽だが同時更新や検索に弱く、RDB（MySQL等）は構築コストがあるが同時性・検索・整合性に強い。,web-app-basics lesson-10 lesson-11 第10回 第11回 06-web-app-simple-sample

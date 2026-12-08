@@ -1,0 +1,496 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    1
+  ],
+  "unitId": "2-3",
+  "unitTitle": "2-3. Linuxコマンドの使用方法",
+  "unitSlug": "02-03-linux-commands",
+  "fetchedAt": "2026-12-08T07:48:14.838Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. オペレーティングシステム (Operating System)",
+      "text": "2. 1. オペレーティングシステムとは\n2. 2. Linuxのディレクトリ構造\n2. 3. コマンドの使用方法\n2. 4. さまざまなファイル検索\n2. 5. パッケージ管理用コマンド\n2. 6. Linux標準エディタ\n2. 7. ソースファイルによる環境構築\n\n【学習内容】\nOSとは何かを学び、ファイルシステムのOSによる違いやLinuxコマンドの使い方について学びます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ファイル出力）\nテキストファイルの内容を標準出力する場合には、「cat」コマンドを使用します。\n\ncatコマンド\n- 意味：ファイルの内容を標準出力する。複数のファイルを連結して、標準出力に出力することもできる。\n- 書式：cat [オプション] [ファイル名]\n\n| オプション | 説明 |\n|---|---|\n| -n | 全出力行に行番号を付けて出力。 |\n| -b | 空白文字でない文字を含む行に行番号をつけて出力。 |\n| -s | 連続した空白を1行の空白にする。 |\n\n例1）「sample1.txt」ファイルの中身を見る。\n例2）「sample2.txt」の全出力行に行番号を付けて、出力する。\n例3）「sample1.txt」と「sample2.txt」を結合し、「sample3.txt」に出力する。\n※▲・・・「スペース」\n\n[図解] 実行画面例：\n[root@localhost ~]# cat sample1.txt → aaabbbccc / dddeeefff\n[root@localhost ~]# cat sample2.txt → ggghhhiii / jjjkkklll",
+      "codeBlocks": [
+        "cat sample1.txt",
+        "cat -n sample2.txt",
+        "cat sample1.txt sample2.txt > sample3.txt"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ファイル出力）\nファイルの先頭を表示するには、「head」コマンドを使用します。\n\nheadコマンド\n- 意味：ファイルの先頭部分を表示する。（デフォルトでは、先頭から10行目までを表示）\n- 書式：head [オプション] [ファイル名]\n\n| オプション | 説明 |\n|---|---|\n| -c <バイト数> | 出力するバイト数を指定。 |\n| -<行数> / -n<行数> | 先頭から指定された行数分だけ表示。 |\n\n例1）「sample1.txt」ファイルの先頭部分を表示する。\n例2）「sample2.txt」ファイルの先頭から20行分だけを出力する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "head sample1.txt",
+        "head -n 20 sample2.txt"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ファイル出力）\nファイルの末尾を表示するには、「tail」コマンドを使用します。\nデフォルトでは、ファイルの末尾10行を表示します。\n\ntailコマンド\n- 意味：ファイルの末尾部分を表示する。（デフォルトでは、最終行から10行目までを表示）\n- 書式：tail [オプション] [ファイル名]\n\n| オプション | 説明 |\n|---|---|\n| -c <バイト数> | 末尾から指定されたバイト数だけ指定。 |\n| -<行数> / -n<行数> | 末尾から指定された行数分だけ表示。 |\n| -f | ファイルの末尾に追加された行を常に表示。 |\n\n例1）「sample1.txt」ファイルの末尾部分を表示する。\n例2）「sample2.txt」ファイルの末尾から20行分だけを出力する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "tail sample1.txt",
+        "tail -n 20 sample2.txt"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（カレントディレクトリの表示・移動）\nカレントディレクトリの絶対パスを表示するには、「pwd」コマンドを使用します。\n\npwdコマンド\n- 意味：カレントディレクトリの絶対パス名を表示する。\n- 書式：pwd [オプション]\n例1）カレントディレクトリ（現在自分がいるディレクトリ）のパスを表示する。\n\nカレントディレクトリを変更するには、「cd」コマンドを使用します。\n現在作業をしているディレクトリのことを、「カレントディレクトリ」といいます。\n\ncdコマンド\n- 意味：ディレクトリの移動\n- 書式：cd [オプション] [移動先ディレクトリ]\n- オプション `-`：直前に作業していたディレクトリへ移動する。\n\n※「移動先ディレクトリ」に「..」を指定すると「親ディレクトリ」へ移動します。\n「.」でカレントディレクトリ\n「~」（チルダ、スライド上表記は「^」）でユーザーのホームディレクトリを表します。",
+      "codeBlocks": [
+        "pwd",
+        "cd [オプション] [移動先ディレクトリ]"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ディレクトリ及びファイルの一覧表示）\nディレクトリやファイルを一覧表示するには、「ls」コマンドを使用します。\n\nlsコマンド\n- 意味：\n  ・ディレクトリを指定した場合、ディレクトリ内のファイルを表示する。\n  ・ファイルを指定した場合、ファイルの属性を表示する。\n  ・引数に何も指定しない場合はカレントディレクトリ内のファイルとサブディレクトリを表示する。\n- 書式：ls [オプション] [ファイル名/ディレクトリ名]\n\n| オプション | 説明 |\n|---|---|\n| -a | 隠しファイル（「.」から始まるファイル）もあわせて一覧表示する。 |\n| -A | 隠しファイル（「.」から始まるファイル）も表示するが、「.（カレントディレクトリ）」と「..（親ディレクトリ）」は表示しない。 |\n| -d | ディレクトリ自身の情報を表示する。 |\n| -F | ファイルの種類も表示する。ディレクトリは「/」、実行ファイルは「*」、シンボリックリンクは「@」 |\n| -i | iノード番号を表示する。 |\n| -l | ファイルの詳細な情報（ファイルのモード、リンク数、所有者名、グループ名、サイズ、タイムスタンプ、ファイル名）を表示する。 |\n| -t | 日付順に表示する。 |",
+      "codeBlocks": [
+        "ls [オプション] [ファイル名/ディレクトリ名]"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ディレクトリ及びファイルの一覧表示）\n例1）fileディレクトリ内の全てのファイル（隠しファイル含む）をタイムスタンプで降順に整列したものを詳細に一覧表示する。\n例2）カレント・ディレクトリのすべてのファイル情報を詳細に表示する。\n※▲・・・「スペース」\n\n[図解] 実行画面例：\n`ls -alt file` でfile配下の隠しファイルやシンボリックリンク（file002b -> file001a）を含む詳細一覧をタイムスタンプ降順に表示。\n`ls -al` でカレントディレクトリの `.bashrc` や `.bash_profile` などの隠しファイルを含む詳細一覧を表示。",
+      "codeBlocks": [
+        "ls -alt file",
+        "ls -al"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ディレクトリの作成）\nディレクトリを作成するには、「mkdir」コマンドを使用します。\n\nmkdirコマンド\n- 意味：空のディレクトリを作成する。\n- 書式：mkdir [オプション] [ディレクトリ名]\n\n| オプション | 説明 |\n|---|---|\n| -m | アクセス権を指定してディレクトリを作成する。 |\n| -p | 親ディレクトリも同時に作成する。 |\n\n例1）「japan/aichi/nagoya」というディレクトリ階層を作成する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "mkdir -p japan/aichi/nagoya"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ディレクトリ及びファイルの移動・名前変更）\nディレクトリやファイルの移動、あるいは、名前変更を行うには、「mv」コマンドを使用します。\n\nmvコマンド\n- 意味：ファイルやディレクトリを指定した場所に移動する。\n- 書式：mv [オプション] [移動元] [移動先]\n\n| オプション | 説明 |\n|---|---|\n| -f | 移動先にある同名のファイルを上書きする。 |\n| -i | 移送先にある同名のファイルを上書きするか確認する。 |\n| -u | 移動先ファイルのほうが新しい場合は上書きを中止する。 |\n| -r | （スライド記載：削除対象にディレクトリを指定した場合に、サブディレクトリも含めたディレクトリ全体を再帰的に削除する。） |\n\n例1）「japan」ディレクトリの名前を「tokyo」ディレクトリに変更する。\n例2）「tokyo/aichi」ディレクトリを親ディレクトリの「tokyo」ディレクトリ（カレントディレクトリ）に移動する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "mv japan tokyo",
+        "mv tokyo/aichi ./"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ディレクトリ及びファイルのコピー）\nディレクトリやファイルをコピーするには、「cp」コマンドを使用します。\n\ncpコマンド\n- 意味：ファイルやディレクトリをコピーする。\n- 書式：\n  ・cp [オプション] [コピー元ファイル名] [コピー先ファイル名]\n  ・cp [オプション] [コピー元ファイル名] [コピー先ディレクトリ]\n\n| オプション | 説明 |\n|---|---|\n| -f | コピー先にある同名のファイルを上書きする（強制的）。 |\n| -i | コピー先にある同名のファイルを上書きするか確認する。 |\n| -p | コピー元ファイルの属性（所有者、所有グループ、アクセス権、最終修正時刻、最終アクセス時刻）を保ったままコピーする。 |\n| -R | ディレクトリを再帰的にコピーする（指定したディレクトリ以下の階層全体がコピーされる）。 |\n| -v | コピーする前にコピー元のファイル名やディレクトリ名を表示する。 |\n\n例1）「sample3.txt」ファイルを「sample4.txt」ファイルとして、コピーする。\n例2）「tokyo」ディレクトリの内容を全て「hokkaido」ディレクトリにコピーする。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "cp sample3.txt sample4.txt",
+        "cp -r tokyo hokkaido"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ディレクトリの削除）\n空のディレクトリを削除するには、「rmdir」コマンドを使用します。\n\nrmdirコマンド\n- 意味：空のディレクトリを削除する。ディレクトリ内にファイルやサブディレクトリがある場合は削除できません。\n- 書式：rmdir [オプション] [ディレクトリ名]\n\n| オプション | 説明 |\n|---|---|\n| -p | 引数で指定した各階層のディレクトリ全てを削除する。 |\n\n例1）「japan/aichi/nagoya」というディレクトリ階層を削除する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "rmdir -p japan/aichi/nagoya"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ディレクトリ及びファイルの削除）\nディレクトリやファイルをファイルシステムから削除するには、「rm」コマンドを使用します。\n\nrmコマンド\n- 意味：ファイルやディレクトリを削除する。\n- 書式：rm [オプション] [ファイル名]\n\n| オプション | 説明 |\n|---|---|\n| -f | ユーザーへの確認なしに削除する。 |\n| -i | 削除する前にユーザーに確認する。 |\n| -r(-R) | サブディレクトリも含め、ディレクトリ全体を削除する。 |\n\n例1）「japan/aichi」というディレクトリ階層を削除する。（スライド表記は `rmdir -r japan/aichi`、正しくは `rm -r japan/aichi`）\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "rm -r japan/aichi"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（空ファイルの作成）\n空ファイルの作成やファイルのタイムスタンプ更新を行うには、「touch」コマンドを使用します。\n\ntouchコマンド\n- 意味：ファイルのタイムスタンプ（アクセス時刻と修正時刻）を現在時刻、指定した日時に変更する。指定したファイルが存在しない場合は空のファイルを作成する。\n- 書式：touch [オプション] [ファイル名]\n\n| オプション | 説明 |\n|---|---|\n| -t | タイムスタンプを変更する（デフォルトは現在時刻）。書式：`[[CC]YY]MMDDhhmm.ss`（CC:西暦の上2ケタ、YY:西暦の下2ケタ、MM:月、DD:日、hh:時(24時間表記)、mm:分、ss:秒(省略可:指定なしの場合は「00」)） |\n| -a | アクセス時刻だけ変更する。 |\n| -m | 修正時刻だけ変更する。 |\n\n例1）「anything」ファイルを作成する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "touch anything"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（アクセス権の設定）\nファイルに対してパーミッションを設定するには、「chmod」コマンドを使用します。\n\nchmodコマンド\n- 意味：アクセス権を変更する。\n- 書式：chmod [オプション] アクセス権 ファイル名\n\n- オプション：`-R`（指定したディレクトリ以下にある全ファイルのアクセス権を変更。）\n- 対象：`u`（所有者）、`g`（グループ）、`o`（その他のユーザー）、`a`（すべてのユーザー）\n- 操作：`+`（権限を追加）、`-`（権限を削除）、`=`（権限を指定）\n- 許可の種別：`r`（読み取り許可）、`w`（書き込み許可）、`x`（実行許可）",
+      "codeBlocks": [
+        "chmod [オプション] アクセス権 ファイル名"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p14.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（アクセス権の設定）\n例1）所有者、グループのメンバーに「anything」ファイルの書き込み権限を与える。\n例2）「anything」ファイルに全ての（実行）権限を与える。（スライド文面：「全ての書き込み権限を与える」、コマンド例は `chmod a+x anything`）\n例3）数字表記で「anything」ファイルに全てのユーザーに読み込み権限を与える。\n※▲・・・「スペース」\n\n[図解] 実行画面例：\n`-rw-r--r--` → `chmod ug+w anything` で `-rw-rw-r--` → `chmod a+x anything` で `-rwxrwxr-x` → `chmod 444 anything` で `-r--r--r--` に変化する様子。",
+      "codeBlocks": [
+        "chmod ug+w anything",
+        "chmod a+x anything",
+        "chmod 444 anything"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p15.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ファイルの検索）\n指定したディレクトリパス以下を再帰的に検索し、指定パターンに一致するファイルを検索するためには、「find」コマンドを使用します。\n\nfindコマンド\n- 意味：検索条件にマッチしたファイルやディレクトリを検索する。\n- 書式：find [検索ディレクトリ] [検索式]\n\n| 検索式 | 説明 |\n|---|---|\n| -name | ファイル名で検索。 |\n| -atime <日時> | 最終アクセス時刻で検索。 |\n| -mtime <日時> | 最終更新日時で検索。 |\n| -mtime +<日時> | <日時>より前に変更されたファイルを検索。 |\n| -mtime -<日時> | <日時>より後に変更されたファイルを検索。 |\n| -perm <アクセス権> | パーミッションが<アクセス権>と一致するファイルを検索。 |\n| -size <サイズ> | ファイルサイズ（ブロック単位）で検索。 |\n| -type <ファイルの種類> | ファイルの種類で検索。（f:通常ファイル d:ディレクトリ l:シンボリックリンク） |\n| -user <ユーザー名> | ファイルの所有者で検索。 |\n| -uid <UID> | ユーザIDが<UID>と一致するファイルを検索。 |\n| -print | マッチしたファイルを表示。（省略可能） |",
+      "codeBlocks": [
+        "find [検索ディレクトリ] [検索式]"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p16.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ファイルの検索）\n例1）ファイル名が「.log」で終わるファイルをカレントディレクトリ以下から検索し、そのファイル名を表示する。\n例2）「/var/log/cups/」配下の全ファイルの一覧を表示する。\n※▲・・・「スペース」\n\n[図解] 実行画面例：\n`find . -name '*.log' -print` で `./sample/sl.log`、`./install.log` 等が表示される。\n`find /var/log/cups/ -type f -print` で `/var/log/cups/error_log`、`/var/log/cups/access_log` 等が表示される。",
+      "codeBlocks": [
+        "find . -name '*.log' -print",
+        "find /var/log/cups/ -type f -print"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p17.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（正規表現によるファイルの検索）\nファイルや標準入力から、正規表現で指定したパターンに一致する行を検索するには、「grep」コマンドを使います。\n「grep」コマンドでの検索パターンは、正規表現を用いて指定します。このとき、シングル クォーテーション（'）で囲んでパターンの指定をします。\n\ngrepコマンド\n- 意味：指定した検索パターンにマッチする文字列を表示する。\n- 書式：grep [オプション] 検索パターン [ファイル名]\n\n| オプション | 説明 |\n|---|---|\n| -c | パターンがマッチした行の行数だけを表示。 |\n| -f | 検索パターンをファイルから読み取る。 |\n| -i | 大文字小文字を区別せず検索。 |\n| -n | 検索結果と合わせて行番号も表示。 |\n| -v | パターンがマッチしない行を表示。 |\n| -h | 一致した行を表示するが、複数のファイルを指定した場合には、ファイル名を表示しない。 |\n| -E | 拡張正規表現を使用。 |",
+      "codeBlocks": [
+        "grep [オプション] 検索パターン [ファイル名]"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p18.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（正規表現によるファイルの検索）\n例1）「/var/log/」配下の「messages」と名前がつくファイルから「usb」を検索する。\n例2）「/var/log/」配下の「messages」と名前がつくファイルから「usb」のある行数を表示する。\n※▲・・・「スペース」\n\n[図解] 実行画面例：\n`grep -i 'usb' /var/log/messages*` で大文字小文字を区別せず usb を含むログ行を出力。\n`grep -ci 'usb' /var/log/messages*` で各ファイルごとの一致行数（例：messages.3:11）を出力。",
+      "codeBlocks": [
+        "grep -i 'usb' /var/log/messages*",
+        "grep -ci 'usb' /var/log/messages*"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p19.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（プロセス管理）\nプロセスの稼働状況を表示するには、「ps」コマンドを使用します。\n\npsコマンド\n- 意味：現在実行されているプロセスを表示する。\n- 書式：ps [オプション]\n\n| オプション | 説明 |\n|---|---|\n| a | ほかのユーザーのプロセスも表示する。 |\n| f | 親子関係をツリー状に表示する。 |\n| u | ユーザー名も表示する。 |\n| x | 制御端末のないデーモンなどのプロセスも表示する。 |\n| w | 画面の1行に収まらない情報も切り捨てず、折り返して表示する。 |\n| -e | すべてのプロセスを表示する。 |\n| -l | 詳細な情報を表示する。 |\n| -p<PID> | 特定のPID（プロセスID）のプロセス情報のみを表示する。 |\n\n例1）現在、使用されているプロセスを確認する。\n例2）httpd（apache）が起動しているかを確認する。\n※「ps」コマンドには、「-」付きとなしのオプションがあります。",
+      "codeBlocks": [
+        "ps aux",
+        "ps aux | grep httpd"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p20.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（新規グループの作成・既存グループの削除）\n新規グループを作成するには、「groupadd」コマンドを使用します。\n\ngroupaddコマンド\n- 意味：新規グループを作成する。\n- 書式：groupadd [オプション] グループ名\n- オプション `-g <グループID>`：新規グループのグループID（GID）を指定。\n例1）bgroupを追加する。\n\n既存のグループを削除するには、「groupdel」コマンドを使用します。\n\ngroupdelコマンド\n- 意味：既存のグループを削除する。\n- 書式：groupdel [グループ名]\n※削除対象のグループを「プライマリグループ」としているユーザーが一人でもいると、グループは削除できません。\n例1）bgroupを削除する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "groupadd bgroup",
+        "groupdel bgroup"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p21.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（新規ユーザの作成）\n新規にユーザーを追加するには、「useradd」コマンドを使用します。\n\nuseraddコマンド\n- 意味：ユーザーアカウントを作成する。\n- 書式：useradd [オプション] ユーザー名\n\n| オプション | 説明 |\n|---|---|\n| -c コメント | コメントフィールドを指定。 |\n| -d パス | ホームディレクトリを指定。 |\n| -g グループ名/GID | プライマリグループを指定。 |\n| -G グループ名/GID | プライマリグループ以外の所属グループを指定。 |\n| -s パス | ログインシェルを指定。 |\n| -e | 月/日/年ユーザアカウントの有効期限を指定する。（MM/DD/YY） |\n\n例1）有効期限が2013年01月12日でグループ「cgroup」のユーザー「jerry」を作成する。\n※▲・・・「スペース」\n\n[図解] 実行画面例：\n`useradd -e 01/12/13 -G cgroup jerry` を実行し、`chage -l jerry` で Account expires が 1月 12, 2013 に設定されたことを確認。",
+      "codeBlocks": [
+        "groupadd cgroup",
+        "useradd -e 01/12/13 -G cgroup jerry",
+        "chage -l jerry"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p22.png"
+    },
+    {
+      "pageNumber": 23,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（パスワードの管理）\nユーザーアカウントのパスワードを変更するには、「passwd」コマンドを使用します。\n\npasswdコマンド\n- 意味：パスワードを変更する。スーパーユーザー以外は自分のパスワードだけ変更できる。\n- 書式：passwd [オプション] ユーザー名\n\n| オプション | 説明 |\n|---|---|\n| -l | パスワードをロックして一時的に無効化。 |\n| -u | パスワードのロックを解除。 |\n\n例1）ユーザー「jerry」のパスワードを変更する。\n`$passwd` を実行し、旧パスワード（UNIX password）、新しいパスワード（New password）、新しいパスワードの再入力（Retype new password）を入力すると `passwd: all authentication tokens updated successfully.` と表示される。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "passwd"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p23.png"
+    },
+    {
+      "pageNumber": 24,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（既存のユーザーの削除）\n既存のユーザーを削除するには、「userdel」コマンドを使用します。\n\nuserdelコマンド\n- 意味：ユーザーアカウントを削除する。\n- 書式：userdel [オプション] ユーザー名\n- オプション `-r`：ユーザー削除時に、ホームディレクトリも同時に削除。\n\n※「-r」オプションを付けないとアカウントは削除され、ホームディレクトリは残ったままとなります。\n※「rm」コマンドで後から削除することも出来ます。\n\n例1）ユーザー「jerry」をホームディレクトリごと削除する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "userdel -r jerry"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p24.png"
+    },
+    {
+      "pageNumber": 25,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ファイル所有者の管理）\nファイル、ディレクトリの所有者を変更するには、「chown」コマンドを使用します。\n使用できるのは、「root」ユーザーだけとなります。\n\nchownコマンド\n- 意味：ファイル、ディレクトリの所有者を変更する。\n- 書式：chown [オプション] ユーザー ファイル名/ディレクトリ名\n- オプション `-R`：指定したディレクトリとその中の全ファイルの所有者を変更。\n\n※ファイル、ディレクトリの所有者と所有グループを同時に変更する場合は、「.」、もしくは、「:」で指定して使用します。\n\n例1）「sample3.txt」ファイルの所有者を「apache」に変更する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "chown apache sample3.txt"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p25.png"
+    },
+    {
+      "pageNumber": 26,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ユーザーの切り替え）\nsuコマンド\n- 意味：一時的に別のユーザーに切り替える。\n- 書式：su [ - [ユーザー名]]\n\n※ユーザー名を省略するとrootユーザーに切り替えます。また、「-」があると、直接ログインしたときと同様に環境が初期化されます。\n※「-」がなければ、現在の環境をそのままにして、ユーザーだけを切り替えます。\n※「su」コマンド指定したユーザーで新たにシェルを開始するのでexitコマンドで元のシェルに戻るのを忘れないようにしましょう。\n\n・例1）スーパーユーザに切り替える。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "su -"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p26.png"
+    },
+    {
+      "pageNumber": 27,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ログアウト）\nexitコマンド\n- 意味：現在、ログインしているユーザから、ログアウトする。\n- 書式：exit\n\n・例1）ユーザー「cyberam」をログアウトする。\n`# su cyberam` → `$ whoami`（cyberam）→ `$ exit` → `# whoami`（root）",
+      "codeBlocks": [
+        "su cyberam",
+        "whoami",
+        "exit"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p27.png"
+    },
+    {
+      "pageNumber": 28,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（アーカイブの操作）\ntar形式のアーカイブを作成・展開するためには、「tar」コマンドを使用します。\n\ntarコマンド\n- 意味：tarファイルを作成・展開する。\n- 書式：tar [オプション] [ファイル名/ディレクトリ名]\n\n動作を指定するオプション：\n| オプション | 説明 |\n|---|---|\n| c | 新規にアーカイブを作成する。 |\n| t | アーカイブの内容一覧を表示する。 |\n| x | アーカイブからファイルを抽出する。 |\n| r | アーカイブにファイルを追加する。 |\n| --delete | アーカイブからファイルを削除する。 |\n\nその他のオプション：\n| オプション | 説明 |\n|---|---|\n| f | アーカイブファイル名を指定する。 |\n| v | 処理の詳細情報を表示する。 |\n| z | GZIP形式でアーカイブを圧縮・解凍する（拡張子「.tar.gz」）。 |\n| j | GZIP形式よりも圧縮率が高いBZIP2形式でアーカイブを圧縮・解凍する（拡張子「.tar.bz2」）。 |",
+      "codeBlocks": [
+        "tar [オプション] [ファイル名/ディレクトリ名]"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p28.png"
+    },
+    {
+      "pageNumber": 29,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（アーカイブの操作）\n例1）「/etc」ディレクトリ内の全てを、「etc.tar」ファイルにまとめる。\n例2）「etc.tar」ファイルを展開する。\n例3）「/etc」ディレクトリ内の全てを、gzip方式の「etc.tar.gz」ファイルで圧縮する。\n例4）「etc.tar.gz」ファイルの内容を一覧する。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "tar cvf etc.tar /etc",
+        "tar xvf etc.tar",
+        "tar cvfz etc.tar.gz /etc",
+        "tar tf etc.tar.gz"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p29.png"
+    },
+    {
+      "pageNumber": 30,
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "heading": "2. 3. Linuxコマンドの使用方法",
+      "text": "■コマンド（ファイルのダウンロード）\nダウンロードやホームページの自動巡回のできるツールです。WebサイトやFTPサイトのアドレスを指定して自分のHDDにコピーします。\n再帰的にダウンロードもでき途中で接続が切れてもその途中からファイルをダウンロードできます。\n\nwgetコマンド\n- 意味：ファイル（HTMLファイルやアーカイブファイル）をダウンロードする。\n- 書式：wget [オプション] URL\n\n例1）FTPサイトから「httpd-2.2.17.tar.gz」ファイルをダウンロードする。\n※▲・・・「スペース」",
+      "codeBlocks": [
+        "wget ftp://ftp.jaist.ac.jp/pub/apache/httpd/httpd-2.2.17.tar.gz"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p30.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "2-3. Linuxコマンドの使用方法",
+      "pageCount": 30,
+      "slides": [
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p01.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p02.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p03.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p04.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p05.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p06.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p07.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p08.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p09.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p10.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p11.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p12.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p13.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p14.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p15.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p16.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p17.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p18.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p19.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p20.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p21.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p22.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p23.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p24.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p25.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p26.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p27.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p28.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p29.png",
+        "raw/lamp-basics/slides/02-03-linux-commands/02-03-2-3-linux-p30.png"
+      ]
+    }
+  ],
+  "slideCount": 30,
+  "fullText": "2. オペレーティングシステム (Operating System)\n2. 1. オペレーティングシステムとは / 2. 2. Linuxのディレクトリ構造 / 2. 3. コマンドの使用方法 / 2. 4. さまざまなファイル検索 / 2. 5. パッケージ管理用コマンド / 2. 6. Linux標準エディタ / 2. 7. ソースファイルによる環境構築\n\n2. 3. Linuxコマンドの使用方法\n・ファイル出力：cat（-n/-b/-s）、head（-c/-n）、tail（-c/-n/-f）\n・カレントディレクトリの表示・移動：pwd、cd（- / .. / . / ~）\n・一覧表示：ls（-a/-A/-d/-F/-i/-l/-t）\n・作成・移動・コピー・削除：mkdir（-m/-p）、mv（-f/-i/-u）、cp（-f/-i/-p/-R/-v）、rmdir（-p）、rm（-f/-i/-r）、touch（-t/-a/-m）\n・権限・検索・プロセス：chmod（-R、u/g/o/a、+/-/=、r/w/x）、find（-name/-atime/-mtime/-perm/-size/-type/-user/-uid/-print）、grep（-c/-f/-i/-n/-v/-h/-E）、ps（a/f/u/x/w/-e/-l/-p）\n・ユーザー・グループ・所有者管理：groupadd（-g）、groupdel、useradd（-c/-d/-g/-G/-s/-e）、passwd（-l/-u）、userdel（-r）、chown（-R）、su（-）、exit\n・アーカイブ・ダウンロード：tar（c/t/x/r/--delete、f/v/z/j）、wget",
+  "studyMeta": {
+    "summary": "Linuxの日常運用・開発に必須となる基本コマンドを体系的に学ぶ単元です。ファイル出力（cat/head/tail）、ディレクトリ操作（pwd/cd/ls/mkdir/mv/cp/rmdir/rm/touch）、権限管理（chmod/chown）、検索（find/grep）、プロセス確認（ps）、ユーザー・グループ管理（groupadd/useradd/passwd/userdel/su/exit）、およびアーカイブ・ダウンロード（tar/wget）の書式と主要オプションを網羅します。",
+    "keyPoints": [
+      "ファイル出力には cat（全体・連結）、head（先頭10行）、tail（末尾10行、-fで追記監視）を使う",
+      "ディレクトリ・ファイル操作は pwd・cd・ls（-alで隠しファイル含む詳細）、mkdir -p、mv、cp -r、rmdir、rm -r、touch を使う",
+      "chmod は記号表記（u/g/o/a、+/-/=、r/w/x）または数字表記（444など）でパーミッションを変更し、chown はroot権限で所有者を変更する",
+      "find はディレクトリ配下を再帰的に条件検索（-name、-type f/d/l、-mtime など）、grep は正規表現でファイル内容を行検索（-i/-c/-n/-v/-E）する",
+      "ps aux で実行中プロセスを確認でき、`ps aux | grep httpd` のようにパイプと組み合わせてデーモン稼働を確認する",
+      "ユーザー・グループ管理には groupadd/groupdel、useradd/userdel -r、passwd（-l/-u）、su -（環境初期化して切替）、exit を使う",
+      "tar は c（作成）・x（展開）・t（一覧）に f（ファイル名）・v（詳細）・z（gzip）・j（bzip2）を組み合わせて使い、wget はURLからファイルをダウンロードする"
+    ],
+    "terms": [
+      {
+        "term": "cat / head / tail",
+        "meaning": "ファイル内容を表示するコマンド。catは全行出力・連結、headは先頭10行、tailは末尾10行（-fで追記監視）。"
+      },
+      {
+        "term": "pwd / cd / ls",
+        "meaning": "カレントディレクトリの絶対パス表示（pwd）、移動（cd）、ファイル一覧表示（ls -alなど）。"
+      },
+      {
+        "term": "mkdir / rmdir / rm",
+        "meaning": "ディレクトリ作成（mkdir -p）、空ディレクトリ削除（rmdir -p）、ファイル・ディレクトリ削除（rm -rf）。"
+      },
+      {
+        "term": "mv / cp / touch",
+        "meaning": "移動・名前変更（mv）、コピー（cp -r/-p）、空ファイル作成・タイムスタンプ更新（touch）。"
+      },
+      {
+        "term": "chmod / chown",
+        "meaning": "アクセス権変更（chmod u/g/o/a +/-/= r/w/x または数字表記）と、所有者変更（chown、rootのみ実行可）。"
+      },
+      {
+        "term": "find",
+        "meaning": "指定ディレクトリ以下を再帰的に検索するコマンド（-name、-type、-mtime、-perm、-user 等）。"
+      },
+      {
+        "term": "grep",
+        "meaning": "ファイルや標準入力から正規表現パターンに一致する行を検索するコマンド（-i/-c/-n/-v/-E）。"
+      },
+      {
+        "term": "ps",
+        "meaning": "現在実行中のプロセスを表示するコマンド（ps aux、ps -ef など）。"
+      },
+      {
+        "term": "useradd / userdel / passwd",
+        "meaning": "ユーザー作成（useradd -G/-e等）、削除（userdel -rでホームも削除）、パスワード変更・ロック（passwd -l/-u）。"
+      },
+      {
+        "term": "groupadd / groupdel",
+        "meaning": "新規グループ作成（groupadd -g）と既存グループ削除（groupdel、プライマリグループ利用中は不可）。"
+      },
+      {
+        "term": "su / exit",
+        "meaning": "別ユーザーへの一時切替（su - で環境も初期化、省略時はroot）と、ログイン中シェルからのログアウト（exit）。"
+      },
+      {
+        "term": "tar",
+        "meaning": "アーカイブの作成（c）・展開（x）・一覧（t）を行うコマンド。fでファイル指定、zでgzip、jでbzip2圧縮解凍。"
+      },
+      {
+        "term": "wget",
+        "meaning": "Web/FTPのURLを指定してファイルをダウンロードするコマンド。途中再開や再帰ダウンロードにも対応。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "ログファイルなどの末尾に追加された行をリアルタイムで常に表示し続けるコマンドオプションはどれか。",
+        "choices": [
+          "A. cat -n",
+          "B. head -f",
+          "C. tail -f",
+          "D. ls -t"
+        ],
+        "answer": "C. tail -f",
+        "explanation": "tail コマンドの -f オプションを使うと、ファイルの末尾に追加された行を常に表示し続けます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "親ディレクトリが存在しない場合でも「japan/aichi/nagoya」のような多階層ディレクトリを一度に作成するには `mkdir [ ____ ] japan/aichi/nagoya` と実行する。",
+        "answer": "-p",
+        "explanation": "mkdir の -p オプションは、途中の親ディレクトリも同時に作成します。"
+      },
+      {
+        "type": "選択",
+        "question": "カレントディレクトリ以下からファイル名が「.log」で終わるファイルを検索する正しいコマンドはどれか。",
+        "choices": [
+          "A. find . -name '*.log' -print",
+          "B. grep . -name '*.log'",
+          "C. ls -name '*.log'",
+          "D. find '*.log' -type d"
+        ],
+        "answer": "A. find . -name '*.log' -print",
+        "explanation": "find コマンドは `find [検索ディレクトリ] [検索式]` の書式で、-name でファイル名パターンを指定します。"
+      },
+      {
+        "type": "選択",
+        "question": "ユーザーアカウントを削除する際に、そのユーザーのホームディレクトリも同時に削除するコマンドはどれか。",
+        "choices": [
+          "A. userdel -f jerry",
+          "B. userdel -r jerry",
+          "C. groupdel -r jerry",
+          "D. rm -p jerry"
+        ],
+        "answer": "B. userdel -r jerry",
+        "explanation": "userdel に -r オプションを付けると、アカウントと同時にホームディレクトリも削除されます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "「/etc」ディレクトリ内の全てをgzip方式で圧縮して「etc.tar.gz」を作成するには `tar [ ____ ] etc.tar.gz /etc` と実行する。",
+        "answer": "cvfz",
+        "explanation": "c（作成）、v（詳細表示）、f（ファイル名指定）、z（gzip圧縮）を組み合わせて `tar cvfz` とします。"
+      },
+      {
+        "type": "記述",
+        "question": "`su` コマンドでユーザーを切り替える際、`-`（ハイフン）を付けた場合と付けない場合の違いを簡潔に答えよ。",
+        "answer": "「-」を付けると直接ログインしたときと同様に環境が初期化される。付けない場合は現在の環境をそのままにしてユーザーだけを切り替える。",
+        "explanation": "例：`su -` は環境変数やカレントディレクトリをrootログイン時と同様に初期化して切り替えます。"
+      }
+    ]
+  }
+}

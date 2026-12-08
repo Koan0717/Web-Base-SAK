@@ -1,0 +1,108 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    5
+  ],
+  "unitId": "11-10",
+  "unitTitle": "11-10. 外部ファイルの読み込み",
+  "unitSlug": "11-10-external-file-loading",
+  "fetchedAt": "2026-12-08T07:55:37.902Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "11-10. 外部ファイルの読み込み",
+      "heading": "11. PHPプログラミング（1）",
+      "text": "11.1. PHPの基本文法\n11.2. 変数と演算子①\n11.3. データ型とデバッグ関数\n11.4. 変数と配列\n11.5. 変数と演算子②\n11.6. 制御構造\n11.7. その他の演算子\n11.8. 定義済み変数とGET・POST\n11.9. 定数\n11.10. 外部ファイルの読み込み\n\n【学習内容】\nPHPの基本的な記述・構造について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-10-external-file-loading/11-10-11-10-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "11-10. 外部ファイルの読み込み",
+      "heading": "11.10. 外部ファイルの読み込み - 外部ファイルの読み込みについて",
+      "text": "■外部ファイルの読み込みについて\nPHPでは、定数や関数の定義など、使い回しができるコードを分離して保存し、色々なプログラムから呼び出して使用することができます。\n\n外部ファイルを読み込む際には、主に以下の文が使用されます。\n・require文\n・require_once文\n・include文\n・include_once文",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-10-external-file-loading/11-10-11-10-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "11-10. 外部ファイルの読み込み",
+      "heading": "11.10. 外部ファイルの読み込み - require文とinclude文・_onceの違い",
+      "text": "■require文 (include文)\nrequire文 (include文) は指定されたファイルを読み込み、評価します。\n評価するというのは、実行するということです。\nファイルに書かれている内容が、ただのHTMLならそのHTMLをブラウザに出力し、PHPスクリプトならそのスクリプトを実行します。\n\n・require と include の違い\nrequire文は、指定したファイルが無い場合などのエラー時には、Fatal Errorとして扱われます。つまり、読み込みに失敗した時などには、処理が停止してしまうという事です。\nこれに対して、include文は、Warningを出力しますが、処理は続行されます。\n\n■require_once文 (include_once文)\nrequire_once文 (include_once文) は、一度だけrequire (include) する文です。\nファイルがすでに読み込まれている場合は、再読み込みをしないという事です。\n同じファイルが何回も読み込まれると関数の再定義などが起こり、エラーの原因となって困る時があります。（関数は再定義が不可能。）\n変数が再代入されて値が変わってしまったり、という事も起こり得ます。\nそのような事が起こらないように、1回だけ読み込ませるのがrequire_once文 (include_once文) です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-10-external-file-loading/11-10-11-10-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "11-10. 外部ファイルの読み込み",
+      "heading": "11.10. 外部ファイルの読み込み - require文とinclude文の例",
+      "text": "■require文とinclude文の例\nfile.php に共通処理（「読み込ませるファイル」をecho）を記述し、Sample41.php から require(\"file.php\"); で読み込んで実行するサンプル。",
+      "codeBlocks": [
+        "<?php\n// file.php\n    echo \"読み込ませるファイル\";\n?>",
+        "<?php\n// Sample41.php\nrequire(\"file.php\");\n\necho \"<hr>\";\necho \"読み込む側のファイル\";\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-10-external-file-loading/11-10-11-10-p04.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "11-10. 外部ファイルの読み込み",
+      "pageCount": 4,
+      "slides": [
+        "raw/lamp-basics/slides/11-10-external-file-loading/11-10-11-10-p01.png",
+        "raw/lamp-basics/slides/11-10-external-file-loading/11-10-11-10-p02.png",
+        "raw/lamp-basics/slides/11-10-external-file-loading/11-10-11-10-p03.png",
+        "raw/lamp-basics/slides/11-10-external-file-loading/11-10-11-10-p04.png"
+      ]
+    }
+  ],
+  "slideCount": 4,
+  "fullText": "11.10. 外部ファイルの読み込み\n\n■外部ファイルの読み込みについて\n定数や関数定義など使い回しできるコードを別ファイルに分離し、require / require_once / include / include_once で読み込んで評価（実行）できる。\n\n■require と include の違い\n- require：ファイルが無いなどのエラー時に Fatal Error となり処理が停止する。\n- include：エラー時に Warning を出力するが処理は続行される。\n\n■require_once と include_once\nすでに読み込まれているファイルは再読み込みしない。関数の再定義エラーや変数の意図しない再代入を防ぐために使用する。",
+  "studyMeta": {
+    "summary": "定数や関数定義など共通コードを別ファイルに分離して再利用するための外部ファイル読み込み文（require / require_once / include / include_once）の役割と、読み込み失敗時の挙動の違い（Fatal Errorで停止 vs Warningで続行）および重複読み込み防止の意義を学びます。",
+    "keyPoints": [
+      "外部ファイル読み込みには require、require_once、include、include_once の4種類がある。",
+      "読み込んだファイルは評価（実行）され、HTMLなら出力、PHPスクリプトなら実行される。",
+      "require は読み込み失敗時に Fatal Error となり処理が停止する。",
+      "include は読み込み失敗時に Warning を出力するが、処理はそのまま続行される。",
+      "require_once / include_once は同じファイルを1回だけ読み込み、関数の再定義エラーや変数の再代入を防ぐ。"
+    ],
+    "terms": [
+      { "term": "require", "meaning": "指定した外部ファイルを読み込み実行する文。読み込み失敗時は Fatal Error で処理が停止する。" },
+      { "term": "include", "meaning": "指定した外部ファイルを読み込み実行する文。読み込み失敗時は Warning を出力し処理は続行する。" },
+      { "term": "require_once", "meaning": "すでに読み込まれていない場合のみ1回だけ require する文。関数の再定義エラーなどを防ぐ。" },
+      { "term": "include_once", "meaning": "すでに読み込まれていない場合のみ1回だけ include する文。" },
+      { "term": "Fatal Error / Warning", "meaning": "Fatal Error は処理を即座に停止する致命的エラー、Warning は警告を出しつつ処理を続行するエラーレベル。" }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "指定した外部ファイルが存在しない場合に Fatal Error を発生させて処理を停止させる文はどれか。",
+        "choices": ["A. include", "B. include_once", "C. require", "D. echo"],
+        "answer": "C. require",
+        "explanation": "require（および require_once）は読み込み失敗時に Fatal Error となり処理が停止します。include は Warning を出して続行します。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "同じ外部ファイルを複数回読み込むことによる関数の再定義エラーを防ぐため、1回だけ読み込むには require の代わりに [ ____ ] を使う。",
+        "answer": "require_once",
+        "explanation": "require_once（または include_once）を使うと、すでに読み込み済みのファイルは再読み込みされません。"
+      },
+      {
+        "type": "選択",
+        "question": "include 文で存在しないファイルを読み込もうとしたときの挙動として正しいものはどれか。",
+        "choices": [
+          "A. Warning を出力するが、処理は続行される",
+          "B. Fatal Error を出力して処理が停止する",
+          "C. エラーも警告も一切出ない",
+          "D. 空のファイルが自動作成される"
+        ],
+        "answer": "A. Warning を出力するが、処理は続行される",
+        "explanation": "include 文は読み込み失敗時に Warning を出力しつつ、後続の処理を続行します。"
+      }
+    ]
+  }
+}

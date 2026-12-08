@@ -1,0 +1,356 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "12-7",
+  "unitTitle": "12-7. MySQLi関数",
+  "unitSlug": "12-07-mysqli-functions",
+  "fetchedAt": "2026-12-08T08:01:43.144Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. PHPプログラミング (2)",
+      "text": "12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■概要\nここではmysqli関数を使って、PHPからデータベースへの接続・操作方法を学びます。\n以前はこれとよく似たmysql関数が使用されていましたが、PHP5.5以降は非推奨・廃止となっているので注意してください。\n\n※なお、この他にもデータベースへの接続方法としてはPDO方式などがあります。\n\n▼準備（※以下の青字の箇所は、文字コード設定済みなら不要です。）\nこのセクションで使うデータベースを一つ用意しましょう。\nテキストでは、「sample_db」を作成して使用していきます。\n\nさらに以下のテーブルを作成しましょう。",
+      "codeBlocks": [
+        "create database sample_db default character set utf8mb4 collate utf8mb4_unicode_ci;",
+        "create table members(\nid int primary key auto_increment,\nname varchar(50) not null default '-',\nage int not null default 0,\naddress varchar(50) not null default '-'\n) default charset=utf8mb4 collate=utf8mb4_unicode_ci;"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_connect関数\nmysqli_connect 関数は、MySQL サーバへの接続をオープンする際に使用されます。\n\n・構文\nmysqli_connect( host, username, passwd, dbname, port, socket)\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| host | データベースのホスト名 |\n| username | 接続するユーザー名 |\n| passwd | パスワード |\n| dbname | 接続するデータベース名 |\n| port | 接続するサーバのポート番号 |\n| socket | 使用するソケット |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | mysqli |\n| 値の説明 | MySQLへの接続リソース。失敗した場合、「FALSE」。 |",
+      "codeBlocks": [
+        "mysqli_connect( host, username, passwd, dbname, port, socket)"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_close関数\nmysqli_close関数は、事前にオープンしているデータベース接続を閉じる関数です。\n\n・構文\nmysqli_close( link )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | MySQL の切断に成功した場合：TRUE / MySQL の切断に失敗した場合：FALSE |",
+      "codeBlocks": [
+        "mysqli_close( link )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_connect関数、mysqli_close関数\nデータベース接続と切断のみ行う例\n\nSample69.php\n\n【補足1】\ndie関数は、引数のメッセージを表示後、スクリプトを終了します。\n全く同じ関数として、exit関数があります。",
+      "codeBlocks": [
+        "<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\n\nif (!$con) {\n    die(\"接続できませんでした\");\n}\n\necho \"接続に成功しました\";\nmysqli_close($con);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_select_db関数\nmysqli_select_db関数は、使用するデータベースを選択します。\n途中でDBを変更したり、接続時にDBを指定しなかった場合に使用します。\n\n・構文\nmysqli_select_db( link, dbname )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n| dbname | 接続するデータベース名 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | データベースの選択に成功した場合：TRUE / データベースの選択に失敗した場合：FALSE |",
+      "codeBlocks": [
+        "mysqli_select_db( link, dbname )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_select_db関数\nmysqli_select_db関数を使用した例\n\nSample70.php",
+      "codeBlocks": [
+        "<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\n\n$res = mysqli_select_db($con, \"sample_db\");\nif (!$res) {\n    die(\"sample_dbを使用できません\");\n}\necho \"sample_dbを選択しました\";\n\nmysqli_close($con);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_set_charset関数\nmysqli_set_charset関数は、現在の接続における、デフォルトの文字セットを設定します。\n\n・構文\nmysqli_set_charset ( link, charset )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n| charset | デフォルトとして設定する文字セット。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | 設定に成功した場合：TRUE / 失敗した場合：FALSE（※スライド原文では「MySQL の切断に成功した場合：TRUE / 失敗した場合：FALSE」と記載） |",
+      "codeBlocks": [
+        "mysqli_set_charset ( link, charset )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_set_charset関数\nmysqli_set_charset関数を使用した例\n\nSample71.php\n\n【補足1】\n上記、接続・文字コード変更・切断の処理は、以降のサンプルでは毎回使用していきます。\n（このサンプルを雛型に作成していきましょう。）",
+      "codeBlocks": [
+        "<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\necho \"接続に成功しました<br>\\n\";\n\n$charset = \"utf8\";\n$res = mysqli_set_charset($con, $charset);\nif (!$res) {\n    die($charset.\"の読み込みに失敗しました\");\n}\necho \"文字コードを【 $charset 】に変更しました<br>\\n\";\n\nmysqli_close($con);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_query関数\nmysqli_query関数は、データベース上でクエリ（SQL）を実行する関数です。\n\n・構文\nmysqli_query( link, query )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n| query | SQL文 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | mixed |\n| 値の説明 | 成功した場合：実行したSQL文によって異なる。・SELECT, SHOW, EXPLAIN, DESCRIBE ⇒ SQLの結果セット（mysqli_resultクラス）が返される。・それ以外 ⇒ TRUE / 失敗した場合：FALSE |",
+      "codeBlocks": [
+        "mysqli_query( link, query )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_error関数\n直近のMySQL関数からのエラー文字列を返します。\n\n・構文\nmysqli_error ( link )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 直近のエラーの内容を文字列で返します。エラーが発生していない場合は、空文字列となります。 |",
+      "codeBlocks": [
+        "mysqli_error ( link )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_query関数\nmysqli_query関数を使用した例（Insertの場合）\n\nSample73.php\n\n★Insert文を編集して実行し、他にもレコードを追加しておきましょう。",
+      "codeBlocks": [
+        "<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"insert into members (name, age, address) values ('田中', 25, '東京都')\";\n$res = mysqli_query($con, $sql);\nif (!$res) {\n    die(mysqli_error($con));\n}\necho \"レコードを挿入しました\";\n\n// 接続終了\nmysqli_close($con);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_query関数\nmysqli_query関数を使用した例（Updateの場合）\n\nSample72.php\n\n★SQLが変わっただけで使い方はInsertと同じです。同様にDeleteも試してみましょう。",
+      "codeBlocks": [
+        "<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"update members set age = 26 where id = 1\";\n$res = mysqli_query($con, $sql);\nif (!$res) {\n    die(mysqli_error($con));\n}\necho \"レコードを更新しました\";\n\n// 接続終了\nmysqli_close($con);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_query関数\nmysqli_query関数を使用した例（Selectの場合）\n\nSample74.php\n\n説明は次ページ以降",
+      "codeBlocks": [
+        "<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"select * from members\";\n$res = mysqli_query($con, $sql);\nwhile ($row = mysqli_fetch_assoc($res)) {\n    print_r($row);\n    echo \"<br>\\n\";\n}\n\n// 接続終了\nmysqli_close($con);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p14.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_query関数\nSample74を実行すると、以下のように表示されます。\n`Array ( [id] => 1 [name] => 田中 [age] => 26 [address] => 東京都 )`\n`Array ( [id] => 2 [name] => 鈴木 [age] => 35 [address] => 千葉県 )`\n`Array ( [id] => 3 [name] => 山田 [age] => 32 [address] => 埼玉県 )`\n\n各行が$rowの中身なので、$rowはmembersテーブルの各レコードを、連想配列に置き換えたような形になっているのがわかります。\n\nこの仕組みを説明する上で、11行目の mysqli_fetch_assoc について知る必要があるのですが、その前に fetch と言う操作を下図でイメージしてください。\n\n[図解] Selectの結果、$resには表形式のデータ（結果セット：id, name, age, address の3行：1 田中 26 東京都 / 2 鈴木 35 千葉県 / 3 山田 32 埼玉県）が入っているイメージ。fetchは「次の行にカーソルを移動させてその行のデータを取り出す操作。無い場合には『Null』が返ってくる」。カーソルが1行目→2行目→3行目→Nullへと順に移動する矢印で示されている。※結果セットを扱う上で、カーソルの概念と、無い場合に Null となる仕組みの理解が重要。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p15.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_fetch_assoc関数\n連想配列として結果の行を取得します。\n\n・構文\nmysqli_fetch_assoc( result )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| result | mysqli_query関数で取得した、select 等の結果セット |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | array |\n| 値の説明 | 次の行のレコードを連想配列で返します。キーが各カラム名となります。次の行が無い（最下行）の場合には、Nullを返します。 |",
+      "codeBlocks": [
+        "mysqli_fetch_assoc( result )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p16.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_fetch_assoc関数\nSample74を以下の様に変更し、連想配列として扱えることを確認しましょう。\n\nSample75.php\n（次ページへ続く）",
+      "codeBlocks": [
+        "<?php\n$con = mysqli_connect(\"localhost\", \"root\", \"\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"select * from members\";\n$res = mysqli_query($con, $sql);\n\necho \"<table border = 1>\";\necho \"<tr>\";\necho \"<th>id</th>\";\necho \"<th>name</th>\";\necho \"<th>age</th>\";\necho \"<th>address</th>\";\necho \"</tr>\";"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p17.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_fetch_assoc関数\nSample75.php（続き）\n\n[図解] 実行結果としてHTMLテーブル（id, name, age, address 列に 1 田中 26 東京都 / 2 鈴木 35 千葉県 / 3 山田 32 埼玉県）が表示される。\n結果は左図のようにテーブル形式となり、確かに各セルには $row からキー指定で取り出した値が入ることが確認できます。",
+      "codeBlocks": [
+        "while ($row = mysqli_fetch_assoc($res)) {\n    echo \"<tr>\";\n    echo \"<td>\".$row[\"id\"].\"</td>\";\n    echo \"<td>\".$row[\"name\"].\"</td>\";\n    echo \"<td>\".$row[\"age\"].\"</td>\";\n    echo \"<td>\".$row[\"address\"].\"</td>\";\n    echo \"</tr>\";\n}\necho \"</table>\";\n\n// 接続終了\nmysqli_close($con);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p18.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_fetch_row関数\n（数値添え字の）配列として結果の行を取得します。\nmysqli_fetch_assocと使い方は同じですが、カラム名をキーにした連想配列ではなく、数字をキーにした通常の配列で扱いたい時に使用します。\n\n・構文\nmysqli_fetch_row( result )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| result | mysqli_query関数で取得した、select 等の結果セット |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | array |\n| 値の説明 | 次の行のレコードを配列で返します。次の行が無い（最下行）の場合には、Nullを返します。 |",
+      "codeBlocks": [
+        "mysqli_fetch_row( result )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p19.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_fetch_row関数\nmysqli_fetch_row関数を使用した例\n\nSample76.php\n[図解] 実行結果として数値添字の配列が表示される：\n`Array ( [0] => 1 [1] => 田中 [2] => 26 [3] => 東京都 )`\n`Array ( [0] => 2 [1] => 鈴木 [2] => 35 [3] => 千葉県 )`\n`Array ( [0] => 3 [1] => 山田 [2] => 32 [3] => 埼玉県 )`\n\n★Sample74と見比べてみましょう。（実行結果は右上図）",
+      "codeBlocks": [
+        "<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"select * from members\";\n$res = mysqli_query($con, $sql);\nwhile ($row = mysqli_fetch_row($res)) {\n    print_r($row);\n    echo \"<br>\\n\";\n}\n\n// 接続終了\nmysqli_close($con);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p20.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_num_rows関数\nSQLの実行結果の行数を取得します。\n\n・構文\nmysqli_num_rows( result )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| result | mysqli_query関数で取得した、select 等の結果セット |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 結果セットの行数を返します |",
+      "codeBlocks": [
+        "mysqli_num_rows( result )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p21.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "12-7. MySQLi関数",
+      "heading": "12. 7. MYSQLi関数",
+      "text": "■mysqli_num_rows関数\nmysqli_num_rows関数を使用した例\n\nSample77.php",
+      "codeBlocks": [
+        "<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"select * from members\";\n$res = mysqli_query($con, $sql);\n$num = mysqli_num_rows($res);\n\necho \"行数 : \".$num;\n\n// 接続終了\nmysqli_close($con);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p22.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "12-7. MySQLi関数",
+      "pageCount": 22,
+      "slides": [
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p01.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p02.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p03.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p04.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p05.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p06.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p07.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p08.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p09.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p10.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p11.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p12.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p13.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p14.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p15.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p16.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p17.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p18.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p19.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p20.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p21.png",
+        "raw/lamp-basics/slides/12-07-mysqli-functions/12-07-12-7-mysqli-p22.png"
+      ]
+    }
+  ],
+  "slideCount": 22,
+  "fullText": "12. PHPプログラミング (2)\n12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。\n\n12. 7. MYSQLi関数\n■概要\nここではmysqli関数を使って、PHPからデータベースへの接続・操作方法を学びます。\n以前はこれとよく似たmysql関数が使用されていましたが、PHP5.5以降は非推奨・廃止となっているので注意してください。\n\n※なお、この他にもデータベースへの接続方法としてはPDO方式などがあります。\n\n▼準備（※以下の青字の箇所は、文字コード設定済みなら不要です。）\nこのセクションで使うデータベースを一つ用意しましょう。\nテキストでは、「sample_db」を作成して使用していきます。\n\nさらに以下のテーブルを作成しましょう。\ncreate database sample_db default character set utf8mb4 collate utf8mb4_unicode_ci;\ncreate table members(\nid int primary key auto_increment,\nname varchar(50) not null default '-',\nage int not null default 0,\naddress varchar(50) not null default '-'\n) default charset=utf8mb4 collate=utf8mb4_unicode_ci;\n\n12. 7. MYSQLi関数\n■mysqli_connect関数\nmysqli_connect 関数は、MySQL サーバへの接続をオープンする際に使用されます。\n\n・構文\nmysqli_connect( host, username, passwd, dbname, port, socket)\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| host | データベースのホスト名 |\n| username | 接続するユーザー名 |\n| passwd | パスワード |\n| dbname | 接続するデータベース名 |\n| port | 接続するサーバのポート番号 |\n| socket | 使用するソケット |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | mysqli |\n| 値の説明 | MySQLへの接続リソース。失敗した場合、「FALSE」。 |\nmysqli_connect( host, username, passwd, dbname, port, socket)\n\n12. 7. MYSQLi関数\n■mysqli_close関数\nmysqli_close関数は、事前にオープンしているデータベース接続を閉じる関数です。\n\n・構文\nmysqli_close( link )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | MySQL の切断に成功した場合：TRUE / MySQL の切断に失敗した場合：FALSE |\nmysqli_close( link )\n\n12. 7. MYSQLi関数\n■mysqli_connect関数、mysqli_close関数\nデータベース接続と切断のみ行う例\n\nSample69.php\n\n【補足1】\ndie関数は、引数のメッセージを表示後、スクリプトを終了します。\n全く同じ関数として、exit関数があります。\n<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\n\nif (!$con) {\n    die(\"接続できませんでした\");\n}\n\necho \"接続に成功しました\";\nmysqli_close($con);\n?>\n\n12. 7. MYSQLi関数\n■mysqli_select_db関数\nmysqli_select_db関数は、使用するデータベースを選択します。\n途中でDBを変更したり、接続時にDBを指定しなかった場合に使用します。\n\n・構文\nmysqli_select_db( link, dbname )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n| dbname | 接続するデータベース名 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | データベースの選択に成功した場合：TRUE / データベースの選択に失敗した場合：FALSE |\nmysqli_select_db( link, dbname )\n\n12. 7. MYSQLi関数\n■mysqli_select_db関数\nmysqli_select_db関数を使用した例\n\nSample70.php\n<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\n\n$res = mysqli_select_db($con, \"sample_db\");\nif (!$res) {\n    die(\"sample_dbを使用できません\");\n}\necho \"sample_dbを選択しました\";\n\nmysqli_close($con);\n?>\n\n12. 7. MYSQLi関数\n■mysqli_set_charset関数\nmysqli_set_charset関数は、現在の接続における、デフォルトの文字セットを設定します。\n\n・構文\nmysqli_set_charset ( link, charset )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n| charset | デフォルトとして設定する文字セット。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | 設定に成功した場合：TRUE / 失敗した場合：FALSE（※スライド原文では「MySQL の切断に成功した場合：TRUE / 失敗した場合：FALSE」と記載） |\nmysqli_set_charset ( link, charset )\n\n12. 7. MYSQLi関数\n■mysqli_set_charset関数\nmysqli_set_charset関数を使用した例\n\nSample71.php\n\n【補足1】\n上記、接続・文字コード変更・切断の処理は、以降のサンプルでは毎回使用していきます。\n（このサンプルを雛型に作成していきましょう。）\n<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\necho \"接続に成功しました<br>\\n\";\n\n$charset = \"utf8\";\n$res = mysqli_set_charset($con, $charset);\nif (!$res) {\n    die($charset.\"の読み込みに失敗しました\");\n}\necho \"文字コードを【 $charset 】に変更しました<br>\\n\";\n\nmysqli_close($con);\n?>\n\n12. 7. MYSQLi関数\n■mysqli_query関数\nmysqli_query関数は、データベース上でクエリ（SQL）を実行する関数です。\n\n・構文\nmysqli_query( link, query )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n| query | SQL文 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | mixed |\n| 値の説明 | 成功した場合：実行したSQL文によって異なる。・SELECT, SHOW, EXPLAIN, DESCRIBE ⇒ SQLの結果セット（mysqli_resultクラス）が返される。・それ以外 ⇒ TRUE / 失敗した場合：FALSE |\nmysqli_query( link, query )\n\n12. 7. MYSQLi関数\n■mysqli_error関数\n直近のMySQL関数からのエラー文字列を返します。\n\n・構文\nmysqli_error ( link )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| link | mysqli_connect関数で接続した MySQL への接続リソース。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 直近のエラーの内容を文字列で返します。エラーが発生していない場合は、空文字列となります。 |\nmysqli_error ( link )\n\n12. 7. MYSQLi関数\n■mysqli_query関数\nmysqli_query関数を使用した例（Insertの場合）\n\nSample73.php\n\n★Insert文を編集して実行し、他にもレコードを追加しておきましょう。\n<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"insert into members (name, age, address) values ('田中', 25, '東京都')\";\n$res = mysqli_query($con, $sql);\nif (!$res) {\n    die(mysqli_error($con));\n}\necho \"レコードを挿入しました\";\n\n// 接続終了\nmysqli_close($con);\n?>\n\n12. 7. MYSQLi関数\n■mysqli_query関数\nmysqli_query関数を使用した例（Updateの場合）\n\nSample72.php\n\n★SQLが変わっただけで使い方はInsertと同じです。同様にDeleteも試してみましょう。\n<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"update members set age = 26 where id = 1\";\n$res = mysqli_query($con, $sql);\nif (!$res) {\n    die(mysqli_error($con));\n}\necho \"レコードを更新しました\";\n\n// 接続終了\nmysqli_close($con);\n?>\n\n12. 7. MYSQLi関数\n■mysqli_query関数\nmysqli_query関数を使用した例（Selectの場合）\n\nSample74.php\n\n説明は次ページ以降\n<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"select * from members\";\n$res = mysqli_query($con, $sql);\nwhile ($row = mysqli_fetch_assoc($res)) {\n    print_r($row);\n    echo \"<br>\\n\";\n}\n\n// 接続終了\nmysqli_close($con);\n?>\n\n12. 7. MYSQLi関数\n■mysqli_query関数\nSample74を実行すると、以下のように表示されます。\n`Array ( [id] => 1 [name] => 田中 [age] => 26 [address] => 東京都 )`\n`Array ( [id] => 2 [name] => 鈴木 [age] => 35 [address] => 千葉県 )`\n`Array ( [id] => 3 [name] => 山田 [age] => 32 [address] => 埼玉県 )`\n\n各行が$rowの中身なので、$rowはmembersテーブルの各レコードを、連想配列に置き換えたような形になっているのがわかります。\n\nこの仕組みを説明する上で、11行目の mysqli_fetch_assoc について知る必要があるのですが、その前に fetch と言う操作を下図でイメージしてください。\n\n[図解] Selectの結果、$resには表形式のデータ（結果セット：id, name, age, address の3行：1 田中 26 東京都 / 2 鈴木 35 千葉県 / 3 山田 32 埼玉県）が入っているイメージ。fetchは「次の行にカーソルを移動させてその行のデータを取り出す操作。無い場合には『Null』が返ってくる」。カーソルが1行目→2行目→3行目→Nullへと順に移動する矢印で示されている。※結果セットを扱う上で、カーソルの概念と、無い場合に Null となる仕組みの理解が重要。\n\n12. 7. MYSQLi関数\n■mysqli_fetch_assoc関数\n連想配列として結果の行を取得します。\n\n・構文\nmysqli_fetch_assoc( result )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| result | mysqli_query関数で取得した、select 等の結果セット |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | array |\n| 値の説明 | 次の行のレコードを連想配列で返します。キーが各カラム名となります。次の行が無い（最下行）の場合には、Nullを返します。 |\nmysqli_fetch_assoc( result )\n\n12. 7. MYSQLi関数\n■mysqli_fetch_assoc関数\nSample74を以下の様に変更し、連想配列として扱えることを確認しましょう。\n\nSample75.php\n（次ページへ続く）\n<?php\n$con = mysqli_connect(\"localhost\", \"root\", \"\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"select * from members\";\n$res = mysqli_query($con, $sql);\n\necho \"<table border = 1>\";\necho \"<tr>\";\necho \"<th>id</th>\";\necho \"<th>name</th>\";\necho \"<th>age</th>\";\necho \"<th>address</th>\";\necho \"</tr>\";\n\n12. 7. MYSQLi関数\n■mysqli_fetch_assoc関数\nSample75.php（続き）\n\n[図解] 実行結果としてHTMLテーブル（id, name, age, address 列に 1 田中 26 東京都 / 2 鈴木 35 千葉県 / 3 山田 32 埼玉県）が表示される。\n結果は左図のようにテーブル形式となり、確かに各セルには $row からキー指定で取り出した値が入ることが確認できます。\nwhile ($row = mysqli_fetch_assoc($res)) {\n    echo \"<tr>\";\n    echo \"<td>\".$row[\"id\"].\"</td>\";\n    echo \"<td>\".$row[\"name\"].\"</td>\";\n    echo \"<td>\".$row[\"age\"].\"</td>\";\n    echo \"<td>\".$row[\"address\"].\"</td>\";\n    echo \"</tr>\";\n}\necho \"</table>\";\n\n// 接続終了\nmysqli_close($con);\n?>\n\n12. 7. MYSQLi関数\n■mysqli_fetch_row関数\n（数値添え字の）配列として結果の行を取得します。\nmysqli_fetch_assocと使い方は同じですが、カラム名をキーにした連想配列ではなく、数字をキーにした通常の配列で扱いたい時に使用します。\n\n・構文\nmysqli_fetch_row( result )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| result | mysqli_query関数で取得した、select 等の結果セット |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | array |\n| 値の説明 | 次の行のレコードを配列で返します。次の行が無い（最下行）の場合には、Nullを返します。 |\nmysqli_fetch_row( result )\n\n12. 7. MYSQLi関数\n■mysqli_fetch_row関数\nmysqli_fetch_row関数を使用した例\n\nSample76.php\n[図解] 実行結果として数値添字の配列が表示される：\n`Array ( [0] => 1 [1] => 田中 [2] => 26 [3] => 東京都 )`\n`Array ( [0] => 2 [1] => 鈴木 [2] => 35 [3] => 千葉県 )`\n`Array ( [0] => 3 [1] => 山田 [2] => 32 [3] => 埼玉県 )`\n\n★Sample74と見比べてみましょう。（実行結果は右上図）\n<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"select * from members\";\n$res = mysqli_query($con, $sql);\nwhile ($row = mysqli_fetch_row($res)) {\n    print_r($row);\n    echo \"<br>\\n\";\n}\n\n// 接続終了\nmysqli_close($con);\n?>\n\n12. 7. MYSQLi関数\n■mysqli_num_rows関数\nSQLの実行結果の行数を取得します。\n\n・構文\nmysqli_num_rows( result )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| result | mysqli_query関数で取得した、select 等の結果セット |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 結果セットの行数を返します |\nmysqli_num_rows( result )\n\n12. 7. MYSQLi関数\n■mysqli_num_rows関数\nmysqli_num_rows関数を使用した例\n\nSample77.php\n<?php\n$con = mysqli_connect(\"localhost\", \"username\", \"password\", \"sample_db\");\nif (!$con) {\n    die(\"接続できませんでした\");\n}\nmysqli_set_charset($con, \"utf8\");\n\n// sqlの発行\n$sql = \"select * from members\";\n$res = mysqli_query($con, $sql);\n$num = mysqli_num_rows($res);\n\necho \"行数 : \".$num;\n\n// 接続終了\nmysqli_close($con);\n?>",
+  "studyMeta": {
+    "summary": "PHPからMySQLデータベースへ接続・操作するためのMySQLi関数群を学ぶ単元です。接続（mysqli_connect）・DB選択（mysqli_select_db）・文字コード設定（mysqli_set_charset）・切断（mysqli_close）の基本フローに加え、mysqli_query による INSERT / UPDATE / SELECT の実行、エラー取得（mysqli_error）、結果セットからの行取得（mysqli_fetch_assoc / mysqli_fetch_row）と行数取得（mysqli_num_rows）を習得します。",
+    "keyPoints": [
+      "旧来の mysql_* 関数は PHP 5.5 以降で非推奨・廃止されており、mysqli_* 関数や PDO を使用する",
+      "DB操作の基本フローは「mysqli_connect で接続 → mysqli_set_charset で文字コード設定 → mysqli_query でSQL実行 → mysqli_close で切断」",
+      "mysqli_query() は SELECT 等では結果セット（mysqli_result）を返し、INSERT / UPDATE 等では成功時に TRUE、失敗時に FALSE を返す",
+      "mysqli_error($con) で直近のMySQLエラー内容を取得でき、die()（または exit()）と組み合わせてエラー処理を行う",
+      "fetch 操作は結果セットのカーソルを次の行へ進めて1行取り出し、次の行が無ければ Null を返す（whileループで全行取得）",
+      "mysqli_fetch_assoc() はカラム名をキーとする連想配列、mysqli_fetch_row() は数値添字配列で1行を取得する",
+      "mysqli_num_rows($res) で SELECT 等の結果セットの行数を整数で取得できる"
+    ],
+    "terms": [
+      {
+        "term": "mysqli_connect()",
+        "meaning": "ホスト名・ユーザー名・パスワード・DB名を指定してMySQLサーバへ接続し、接続リソースを返す関数。"
+      },
+      {
+        "term": "mysqli_close()",
+        "meaning": "オープンしているMySQLデータベース接続を閉じる関数。"
+      },
+      {
+        "term": "mysqli_select_db()",
+        "meaning": "接続後に使用するデータベースを選択・変更する関数。"
+      },
+      {
+        "term": "mysqli_set_charset()",
+        "meaning": "現在のDB接続におけるデフォルトの文字セット（例: utf8）を設定する関数。"
+      },
+      {
+        "term": "mysqli_query()",
+        "meaning": "MySQL上でSQL文を実行する関数。SELECT等では結果セット、それ以外は TRUE / FALSE を返す。"
+      },
+      {
+        "term": "mysqli_error()",
+        "meaning": "直近のMySQL操作で発生したエラー内容を文字列で返す関数。"
+      },
+      {
+        "term": "mysqli_fetch_assoc()",
+        "meaning": "結果セットから次の1行をカラム名がキーの連想配列として取得する関数。行が無ければ Null を返す。"
+      },
+      {
+        "term": "mysqli_fetch_row()",
+        "meaning": "結果セットから次の1行を数値添字の配列として取得する関数。"
+      },
+      {
+        "term": "mysqli_num_rows()",
+        "meaning": "SELECT等の結果セットに含まれる行数を int 型で返す関数。"
+      },
+      {
+        "term": "die() / exit()",
+        "meaning": "引数のメッセージを表示してPHPスクリプトの実行を終了する関数。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "`mysqli_fetch_assoc($res)` と `mysqli_fetch_row($res)` の違いとして正しいものはどれか？",
+        "choices": [
+          "A. mysqli_fetch_assoc はカラム名をキーにした連想配列、mysqli_fetch_row は数値添字の配列を返す",
+          "B. mysqli_fetch_assoc は数値添字の配列、mysqli_fetch_row は連想配列を返す",
+          "C. mysqli_fetch_assoc は全行を一度に返し、mysqli_fetch_row は1行ずつ返す",
+          "D. mysqli_fetch_assoc は行数を返し、mysqli_fetch_row はレコードを返す"
+        ],
+        "answer": "A. mysqli_fetch_assoc はカラム名をキーにした連想配列、mysqli_fetch_row は数値添字の配列を返す",
+        "explanation": "assoc（associative）は連想配列（`$row[\"name\"]` など）、row は数値添字配列（`$row[1]` など）で1行を取得します。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "MySQLへの接続を確立するには mysqli_connect を使い、SQLを実行するには [ ____ ] を使う。",
+        "answer": "mysqli_query",
+        "explanation": "`mysqli_query($con, $sql)` で接続リソースに対してSQL文を発行します。"
+      },
+      {
+        "type": "選択",
+        "question": "`while ($row = mysqli_fetch_assoc($res))` のループが終了する条件として正しいものはどれか？",
+        "choices": [
+          "A. 次の行が無くなり mysqli_fetch_assoc() が Null を返したとき",
+          "B. 1行目を取得し終えたとき",
+          "C. mysqli_close() が呼ばれたとき",
+          "D. 結果セットの行数が 0 より大きいとき"
+        ],
+        "answer": "A. 次の行が無くなり mysqli_fetch_assoc() が Null を返したとき",
+        "explanation": "fetchはカーソルを次の行へ進めて取り出し、最下行の次（データが無い場合）に Null を返すため while ループが終了します。"
+      },
+      {
+        "type": "記述",
+        "question": "SELECT文の結果セット `$res` に含まれる行数を取得するMySQLi関数名を答えよ。",
+        "answer": "mysqli_num_rows",
+        "explanation": "`mysqli_num_rows($res)` で結果セットの行数を整数で取得できます。"
+      }
+    ]
+  }
+}

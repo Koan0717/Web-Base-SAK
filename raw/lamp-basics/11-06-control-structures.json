@@ -1,0 +1,254 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    5
+  ],
+  "unitId": "11-6",
+  "unitTitle": "11-6. 制御構造",
+  "unitSlug": "11-06-control-structures",
+  "fetchedAt": "2026-12-08T07:53:30.547Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11. PHPプログラミング（1）",
+      "text": "11.1. PHPの基本文法\n11.2. 変数と演算子①\n11.3. データ型とデバッグ関数\n11.4. 変数と配列\n11.5. 変数と演算子②\n11.6. 制御構造\n11.7. その他の演算子\n11.8. 定義済み変数とGET・POST\n11.9. 定数\n11.10. 外部ファイルの読み込み\n\n【学習内容】\nPHPの基本的な記述・構造について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 分岐処理（if文）",
+      "text": "■分岐処理（if文）\n①if文\nif文は、何らかの条件を判断して、処理を分岐する命令となります。\n構文：if (条件式) { 条件式が true (false以外) の時に実行する処理 }\n[図解] Sample19.php の実行結果：「5より大きい」",
+      "codeBlocks": [
+        "<?php\n// Sample19.php\n$a = 10;\nif ($a > 5) {\n    echo \"5より大きい\";\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 分岐処理（if-else文）",
+      "text": "■分岐処理（if文）\n②if-else文\n構文：if (条件式) { trueの時の処理 } else { falseの時の処理 }\n[図解] Sample20.php の実行結果：「15以下です」",
+      "codeBlocks": [
+        "<?php\n// Sample20.php\n$a = 10;\nif ($a > 15) {\n    echo \"15より大きい\";\n} else {\n    echo \"15以下です\";\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 分岐処理（elseif文）",
+      "text": "■分岐処理（if文）\n③elseif文\n構文：if (条件式A) { ... } elseif (条件式B) { ... } else { 全ての条件式が false の時に実行する処理 }\n[図解] Sample21.php の実行結果：「5より大きいです」",
+      "codeBlocks": [
+        "<?php\n// Sample21.php\n$a = 7;\nif ($a > 10) {\n    echo \"10より大きいです\";\n}elseif($a > 5){\n    echo \"5より大きいです\";\n}else{\n    echo \"5以下です\";\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 多重判定処理（switch文）",
+      "text": "■多重判定処理（switch文）\n①switch文\nif文と同じく分岐処理を実現するための命令ですが、1つの変数を対象とするところに違いがあります。\n構文：switch (式) { case 値A : ... break; case 値B : ... break; default : いずれの値とも一致しない時の処理 }",
+      "codeBlocks": [
+        "switch (式) {\n  case 値A :\n    式の値が値Aと一致している時の処理\n    break;\n  case 値B :\n    式の値が値Bと一致している時の処理\n    break;\n  default :\n    式の値がいずれの値とも一致しない時の処理\n}"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - switch文（サンプルとbreakの役割）",
+      "text": "■多重判定処理（switch文）\nSample22.php の実行例。\n[図解] $a = 2 のとき break があると「2番目」と表示される。なお、break を消すと後続の case や default も実行され「2番目3番目それ以外」と表示される。",
+      "codeBlocks": [
+        "<?php\n// Sample22.php\n$a = 2;\nswitch($a){\n    case 1:\n        echo \"1番目\";\n        break;\n    case 2:\n        echo \"2番目\";\n        break;\n    case 3:\n        echo \"3番目\";\n        break;\n    default:\n        echo \"それ以外\";\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 反復処理（for文）",
+      "text": "■反復処理（for文）\n①for文\n指定した条件が満たされているあいだ「{ }」に囲まれた命令を繰り返す。\nfor文は、決められた回数だけ処理を実行する場合に使います。\n構文：for (初期値; 条件式; 増減式) { 繰り返し実行する処理 }\n[図解] Sample23.php の実行結果：1から10までの数字が1行ずつ縦に表示される。",
+      "codeBlocks": [
+        "<?php\n// Sample23.php\nfor ($i = 1; $i <= 10; $i++) {\n    echo \"{$i}<br>\\n\";\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 反復処理（while文）",
+      "text": "■反復処理（while文）\n②while文\n条件式が true の間、繰り返しループ処理を行います。\n構文：while (条件式) { 繰り返し実行する処理 }\n[図解] Sample24.php の実行結果：「012345678910」\n※5行目の $i++ を書き忘れていると無限ループとなります。",
+      "codeBlocks": [
+        "<?php\n// Sample24.php\n$i = 0;\nwhile ($i <= 10) {\n    print $i;\n    $i++;\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 反復処理（do..while文）",
+      "text": "■反復処理（do..while文）\n③do…while文\n条件式が true の間、繰り返しループ処理を行います。\nwhile文と違う点は、最低1回の実行を保証されており、ループの最後で終了条件のチェックを行う点です。\n構文：do { 繰り返し実行する処理 } while (条件式);\n[図解] Sample25.php の実行結果：「カウント:0」〜「カウント:4」が5行で表示される。\n※6行目で、0未満を条件にしても、「カウント：0」は表示されます。",
+      "codeBlocks": [
+        "<?php\n// Sample25.php\n$i = 0;\ndo {\n    echo \"カウント:{$i}<br>\\n\";\n    $i++;\n} while ($i < 5);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 反復処理（foreach文・配列）",
+      "text": "■反復処理（foreach文）\n④foreach文\n配列や連想配列の値を一つずつ取り出して処理を行うための処理命令です。\n・配列の場合\n構文：foreach ( 配列 as 取り出した要素) { 繰り返し実行する処理 }\n[図解] Sample26.php の実行結果：「りんご」「バナナ」「メロン」「ぶどう」「もも」が1行ずつ表示される。",
+      "codeBlocks": [
+        "<?php\n// Sample26.php\n$fruits = [\"りんご\",\"バナナ\",\"メロン\",\"ぶどう\",\"もも\"];\nforeach($fruits as $f){\n    echo \"{$f}<br>\\n\";\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 反復処理（foreach文・連想配列）",
+      "text": "■反復処理（foreach文）\n・連想配列の場合\n構文：foreach ( 連想配列 as 連想配列のキー => 連想配列の値) { 繰り返し実行する処理 }\n[図解] Sample27.php の実行結果：「りんご : 赤」「バナナ : 黄」「メロン : 緑」「ぶどう : 紫」が1行ずつ表示される。",
+      "codeBlocks": [
+        "<?php\n// Sample27.php\n$arr = [\n    \"りんご\" => \"赤\",\n    \"バナナ\" => \"黄\",\n    \"メロン\" => \"緑\",\n    \"ぶどう\" => \"紫\"\n];\n\nforeach($arr as $name => $color){\n    echo \"{$name} : {$color}<br>\\n\";\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 処理の脱出（exit命令・return命令）",
+      "text": "■処理の脱出\n①exit命令\n・<?php ～ ?>の処理を抜けます。\n・構文 → exit; // PHPの終了\n\n②return命令\n・関数処理を抜けます。\n・構文 → return; // 関数終了",
+      "codeBlocks": [
+        "exit; // PHPの終了",
+        "return; // 関数終了"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - 処理の脱出（break命令・continue文）",
+      "text": "■処理の脱出\n③break命令\n・反復制御の最中に実行すると、無条件に反復を終了する命令です。\n通常の条件とは別に、特別な条件をif文で記述して、反復を終了させるなどの使い方があります。\n・構文 → break; // 反復終了\n\n④continue文\n・反復の途中でその回を終了し、反復の先頭に戻して次の回を実行する命令です。\ncontinueは、ループ構造において現在の繰り返しループの残りの処理をスキップし、次の繰り返しの最初から実行を続けるために使用されます。\n・構文 → continue; // 次の反復へスキップ",
+      "codeBlocks": [
+        "break; // 反復終了",
+        "continue; // 次の反復へスキップ"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - exit の例",
+      "text": "■処理の脱出\nexit の例（Sample28.php）。\n[図解] 配列 [100, 200, \"xyz\"] をループし、\"xyz\" で is_numeric($a) が false になると「数字以外の値が含まれています。」と出力して exit; でPHP自体を終了するため、13行目の合計表示は実行されない。\n【補足】\n2行目の「\"xyz\"」を数字に変えると、正しく合計が表示されます。\n5行目、is_numeric 関数は、数字(数字形式の文字列)かどうかを判定する関数です。",
+      "codeBlocks": [
+        "<?php\n// Sample28.php\n$arr = [100, 200, \"xyz\"];\n$total = 0;\nforeach ($arr as $a) {\n    if (is_numeric($a)) {\n        $total += $a;\n    } else {\n        echo \"数字以外の値が含まれています。\";\n        exit;\n    }\n}\n\necho \"合計:{$total}\";\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p14.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - break の例",
+      "text": "■処理の脱出\nbreak の例（Sample29.php）。\n[図解] 配列 [100, 200, \"xyz\", 400] で \"xyz\" に達すると「処理を中断します」を出力して break; で foreach ループを抜け、13行目の「合計：300」が表示される。\n前ページの exit のサンプルと違い、13行目の合計を表示する処理が実行されています。\nbreak は switch文 以外の for文 等でも使用することができ、その際には一番近い for文 や foreach文 を中断する、という動作になります。",
+      "codeBlocks": [
+        "<?php\n// Sample29.php\n$arr = [100, 200, \"xyz\", 400];\n$total = 0;\nforeach ($arr as $a) {\n    if (is_numeric($a)) {\n        $total += $a;\n    } else {\n        echo \"処理を中断します<br>\\n\";\n        break;\n    }\n}\n\necho \"合計:{$total}\";\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p15.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "11-6. 制御構造",
+      "heading": "11.6. 制御構造 - continue の例",
+      "text": "■処理の脱出\ncontinue の例（Sample30.php）。\n[図解] 配列 [100, 200, \"xyz\", 400] で \"xyz\" に達すると「処理をスキップします」を出力して continue; で次の要素 400 へ進み、最終的に「合計：700」が表示される。\n前ページの break のサンプルと比べると、繰り返し処理は中断せず400を加算する処理を行っていることがわかります。\ncontinue は、for文 や foreach文 の中で使った際に、繰り返している処理の内 continue以降の処理をスキップし、次のループ処理を開始する、という動作になります。",
+      "codeBlocks": [
+        "<?php\n// Sample30.php\n$arr = [100, 200, \"xyz\", 400];\n$total = 0;\nforeach ($arr as $a) {\n    if (is_numeric($a)) {\n        $total += $a;\n    } else {\n        echo \"処理をスキップします<br>\\n\";\n        continue;\n    }\n}\n\necho \"合計:{$total}\";\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p16.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "11-6. 制御構造",
+      "pageCount": 16,
+      "slides": [
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p01.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p02.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p03.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p04.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p05.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p06.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p07.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p08.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p09.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p10.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p11.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p12.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p13.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p14.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p15.png",
+        "raw/lamp-basics/slides/11-06-control-structures/11-06-11-6-p16.png"
+      ]
+    }
+  ],
+  "slideCount": 16,
+  "fullText": "11.6. 制御構造\n\n■分岐処理（if文 / if-else文 / elseif文）\n条件式が true のときに処理を実行する。\n\n■多重判定処理（switch文）\n1つの変数の値に応じて case ごとに分岐する。各 case の末尾に break; を書かないと次の case も続けて実行される。\n\n■反復処理（for文 / while文 / do..while文 / foreach文）\n- for (初期値; 条件式; 増減式)：決められた回数の繰り返し。\n- while (条件式)：条件が true の間繰り返す（増減を忘れると無限ループ）。\n- do { ... } while (条件式);：最低1回の実行を保証し、末尾で条件チェック。\n- foreach：配列は foreach($arr as $val)、連想配列は foreach($arr as $key => $val)。\n\n■処理の脱出（exit / return / break / continue）\n- exit：PHPスクリプト全体を終了する。\n- return：関数処理を終了する。\n- break：最も近いループや switch 文を中断して抜ける。\n- continue：その回の残りの処理をスキップして次の繰り返しへ進む。",
+  "studyMeta": {
+    "summary": "PHPのプログラムの流れを制御する分岐処理（if / if-else / elseif / switch）、反復処理（for / while / do..while / foreach）、および処理の脱出命令（exit / return / break / continue）の構文と動作の違いをサンプルコードとともに学びます。",
+    "keyPoints": [
+      "条件分岐には if / if-else / elseif を用い、1つの変数の値による多重判定には switch 文を使う。",
+      "switch 文の各 case の末尾に break; を書き忘れると、後続の case や default も連続実行される。",
+      "for 文は決められた回数の繰り返しに適し、while 文は条件が true の間繰り返す（増減忘れで無限ループに注意）。",
+      "do..while 文はループの最後で条件を判定するため、最低1回の実行が保証される。",
+      "foreach 文は配列（$arr as $val）や連想配列（$arr as $key => $val）の全要素を順に処理できる。",
+      "exit は PHP 全体の処理を終了し、return は関数処理を終了する。",
+      "break は最も近いループを中断して抜け、continue はその回の残りをスキップして次のループへ進む。"
+    ],
+    "terms": [
+      { "term": "if / elseif / else", "meaning": "条件式の真偽によって処理を分岐させる基本制御構文。" },
+      { "term": "switch / case / default", "meaning": "1つの式の値と一致する case に分岐する多重判定構文。各 case の末尾に break; を書く。" },
+      { "term": "for文", "meaning": "初期値・条件式・増減式を指定して、決められた回数だけ処理を繰り返す構文。" },
+      { "term": "while文", "meaning": "条件式が true の間、処理を繰り返す前判定ループ構文。" },
+      { "term": "do..while文", "meaning": "処理を先に実行してから末尾で条件判定を行う後判定ループ構文。最低1回は実行される。" },
+      { "term": "foreach文", "meaning": "配列や連想配列の要素を先頭から1つずつ取り出して処理する反復構文。" },
+      { "term": "exit", "meaning": "PHPスクリプト（<?php ～ ?>）全体の実行を即座に終了する命令。" },
+      { "term": "return", "meaning": "現在の関数処理を終了して呼び出し元に戻る命令。" },
+      { "term": "break", "meaning": "最も近いループ（for/while/foreach）や switch 文を無条件に中断して抜ける命令。" },
+      { "term": "continue", "meaning": "現在のループ回の残りの処理をスキップし、次の繰り返し回へ進む命令。" },
+      { "term": "is_numeric()", "meaning": "値が数値または数値形式の文字列かどうかを判定する関数。" }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "条件式が最初から false であっても、最低1回はループ内の処理が実行される反復構文はどれか。",
+        "choices": ["A. for文", "B. while文", "C. do..while文", "D. foreach文"],
+        "answer": "C. do..while文",
+        "explanation": "do..while文はループの最後で終了条件をチェックするため、最低1回の実行が保証されます。"
+      },
+      {
+        "type": "選択",
+        "question": "配列 [100, 200, \"xyz\", 400] を foreach で合計する際、\"xyz\" を飛ばして 400 を加算したい場合に使用する命令はどれか。",
+        "choices": ["A. exit;", "B. return;", "C. break;", "D. continue;"],
+        "answer": "D. continue;",
+        "explanation": "continue はその回の残りの処理をスキップして次のループへ進むため、100+200+400=700 になります。break はループ自体を中断し、exit はスクリプト全体を終了します。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "switch 文の各 case の末尾に [ ____ ] を書き忘れると、後続の case の処理も続けて実行されてしまう。",
+        "answer": "break;",
+        "explanation": "break; で switch 文を抜けないと、一致した case 以降の処理がすべて実行（フォールスルー）されます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "連想配列 $arr のキーを $k、値を $v としてループ処理するときは、foreach ($arr as [ ____ ]) と書く。",
+        "answer": "$k => $v",
+        "explanation": "連想配列の foreach は「foreach (連想配列 as キー => 値)」の形式で記述します。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    4
+  ],
+  "unitId": "11-3",
+  "unitTitle": "11-3. データ型とデバッグ関数",
+  "unitSlug": "11-03-data-types-and-debug-functions",
+  "fetchedAt": "2026-12-08T07:51:27.636Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "11-3. データ型とデバッグ関数",
+      "heading": "11. PHPプログラミング（1）",
+      "text": "11.1. PHPの基本文法\n11.2. 変数と演算子①\n11.3. データ型とデバッグ関数\n11.4. 変数と配列\n11.5. 変数と演算子②\n11.6. 制御構造\n11.7. その他の演算子\n11.8. 定義済み変数とGET・POST\n11.9. 定数\n11.10. 外部ファイルの読み込み\n\n【学習内容】\nPHPの基本的な記述・構造について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "11-3. データ型とデバッグ関数",
+      "heading": "11.3. データ型とデバッグ関数 - PHPでのデータ型",
+      "text": "■PHPでのデータ型\nデータ型とは、扱う値の形式、もしくは、値の性質を表す概念となります。\nPHPでは、型の定義を勝手にしてくれます。つまり、型の定義宣言は必要ありませんので、プログラムを組む時にはあまり意識する必要はないかもしれません。\nしかし、PHPでのデータ型の概念について学んでおくことによって、あとあと楽となりますので、代表的な型を以下にあげておきます。\n\n①スカラー型\n・整数型（integer）\n・浮動小数点型（float、double）\n・文字列型（string）\n・論理型（boolean）\n\n②複合型\n・オブジェクト型（object）\n・配列型（array）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "11-3. データ型とデバッグ関数",
+      "heading": "11.3. データ型とデバッグ関数 - スカラー型・複合型の詳細",
+      "text": "■スカラー型\nスカラー型には、以下のようなものがあります。\n- 整数型 (integer)： 「1」「5」「-125」「300」などの小数点をもたない整数。\n- 浮動小数点型 (float / double)： 「1.23」「0.65」「-5.2458」などの小数以下の数値がある数値。\n- 文字列型 (string)： 「あいうえお」「abcde」「漢字」などの文字列を表す。\n- 論理型 (boolean)： 「TRUE」もしくは「FALSE」この値は大文字小文字を区別しない。\n\n■複合型\n複合型には、以下のようなものがあります。\n- オブジェクト型 (object)： new命令によりオブジェクトのインスタンスを作成\n- 配列型 (array)： array関数により指定された配列",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "11-3. データ型とデバッグ関数",
+      "heading": "11.3. データ型とデバッグ関数 - echo関数とprint関数",
+      "text": "■デバッグなどに便利な関数\n画面に文字などを表示したい場合や変数の確認などをする際に、よく使用されるのが、echo関数やprint関数などです。\n\n書式は、以下のような違いがあります。\nvoid echo ( string [, string ... ] )\nint print ( string )\n\necho関数は、引数に指定した文字列を出力します。複数の文字列を続けて出力する場合にはカンマ(,)で区切って文字列を指定します。\nprint関数は、引数に指定した文字列を出力します。echo関数とは異なって、複数の引数を指定できません。また、戻り値として常に1を返します。",
+      "codeBlocks": [
+        "void echo ( string [, string ... ] )",
+        "int print ( string )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "11-3. データ型とデバッグ関数",
+      "heading": "11.3. データ型とデバッグ関数 - var_dump関数とprint_r関数",
+      "text": "■デバッグなどに便利な関数\n型や構造などを含む情報を表示するには、var_dump関数やprint_r関数を使用します。\n\n書式は、以下のようになっています。\nvoid var_dump ( 変数 )\nint print_r ( 変数 )\n\nvar_dump関数は、print_rの詳細版です。\n構造と値だけではなく、型やサイズもあわせて表示します。\nオブジェクトの場合、クラス名までわかるので便利です。",
+      "codeBlocks": [
+        "void var_dump ( 変数 )",
+        "int print_r ( 変数 )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "11-3. データ型とデバッグ関数",
+      "heading": "11.3. データ型とデバッグ関数 - スカラー型へのvar_dump使用例",
+      "text": "■デバッグなどに便利な関数\nスカラー型の変数に var_dump関数を使った例（Sample12.php）。\n[図解] 実行結果として水平線(<hr>)で区切られ、以下が表示される：\nint(100)\nfloat(3.14)\nstring(5) \"Hello\"\nbool(true)",
+      "codeBlocks": [
+        "<?php\n// Sample12.php\n$a = 100;\n$b = 3.14;\n$c = \"Hello\";\n$d = true;\n\nvar_dump($a);\necho \"<hr>\";\n\nvar_dump($b);\necho \"<hr>\";\n\nvar_dump($c);\necho \"<hr>\";\n\nvar_dump($d);\necho \"<hr>\";\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "11-3. データ型とデバッグ関数",
+      "heading": "11.3. データ型とデバッグ関数 - 配列へのvar_dumpとprint_r使用例",
+      "text": "■デバッグなどに便利な関数\n配列に var_dump関数、print_r関数を使った例（Sample13.php）。\n※配列については、次の章で紹介します。\n[図解] 実行結果：\n上段（var_dump）：array(3) { [0]=> string(5) \"apple\" [1]=> string(6) \"orange\" [2]=> string(6) \"banana\" }\n下段（print_r）：Array ( [0] => apple [1] => orange [2] => banana )",
+      "codeBlocks": [
+        "<?php\n// Sample13.php\n$arr = [\"apple\", \"orange\", \"banana\"];\n\nvar_dump($arr);\necho \"<hr>\";\nprint_r($arr);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p07.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "11-3. データ型とデバッグ関数",
+      "pageCount": 7,
+      "slides": [
+        "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p01.png",
+        "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p02.png",
+        "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p03.png",
+        "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p04.png",
+        "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p05.png",
+        "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p06.png",
+        "raw/lamp-basics/slides/11-03-data-types-and-debug-functions/11-03-11-3-p07.png"
+      ]
+    }
+  ],
+  "slideCount": 7,
+  "fullText": "11.3. データ型とデバッグ関数\n\n■PHPでのデータ型\nPHPでは型の定義宣言は不要だが、代表的なデータ型としてスカラー型（integer, float/double, string, boolean）と複合型（object, array）がある。\n\n■デバッグなどに便利な関数\n- echo: 複数の文字列をカンマ区切りで出力可能。戻り値なし(void)。\n- print: 引数は1つのみ。戻り値として常に1を返す(int)。\n- var_dump: 構造と値だけでなく、データ型・サイズ（文字数・要素数）・オブジェクトのクラス名まで詳細に表示する。\n- print_r: 配列などの構造と値を簡潔に表示する。",
+  "studyMeta": {
+    "summary": "PHPにおけるデータ型の分類（スカラー型：整数・浮動小数点・文字列・論理型、複合型：オブジェクト・配列型）と、画面出力や変数のデバッグに用いる基本関数（echo、print、var_dump、print_r）の違いと使い方を学びます。",
+    "keyPoints": [
+      "PHPは変数の型宣言が不要だが、内部的にはスカラー型と複合型などのデータ型を持つ。",
+      "スカラー型は integer（整数）、float/double（浮動小数点）、string（文字列）、boolean（論理型：TRUE/FALSE）の4つ。",
+      "複合型には object（オブジェクト型）と array（配列型）がある。",
+      "論理型の TRUE / FALSE は大文字・小文字を区別しない。",
+      "echo はカンマ区切りで複数引数を指定でき戻り値がないが、print は引数1つのみで戻り値1を返す。",
+      "var_dump は print_r の詳細版で、値と構造に加えて型・サイズ・クラス名まで表示する。"
+    ],
+    "terms": [
+      { "term": "スカラー型", "meaning": "単一の値を持つデータ型の総称。integer、float(double)、string、boolean の4種類。" },
+      { "term": "複合型", "meaning": "複数の値や構造をまとめて扱うデータ型。object（オブジェクト型）と array（配列型）。" },
+      { "term": "boolean (論理型)", "meaning": "真（TRUE）または偽（FALSE）を表すデータ型。大文字小文字を区別しない。" },
+      { "term": "echo", "meaning": "文字列を出力する命令。カンマ区切りで複数の引数を指定でき、戻り値は void。" },
+      { "term": "print", "meaning": "文字列を出力する命令。引数は1つのみで、戻り値として常に 1 (int) を返す。" },
+      { "term": "var_dump()", "meaning": "変数の値・構造に加えてデータ型やサイズ（バイト数・要素数）、クラス名まで詳細に表示するデバッグ関数。" },
+      { "term": "print_r()", "meaning": "配列やオブジェクトの構造と値を読みやすく出力するデバッグ関数。" }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "PHPのデータ型のうち、「スカラー型」に分類されないものはどれか。",
+        "choices": ["A. integer", "B. string", "C. boolean", "D. array"],
+        "answer": "D. array",
+        "explanation": "array（配列型）と object（オブジェクト型）は「複合型」に分類されます。"
+      },
+      {
+        "type": "選択",
+        "question": "変数の構造と値だけでなく、データ型やサイズまで詳細に表示したい場合に使うデバッグ関数はどれか。",
+        "choices": ["A. echo", "B. print", "C. var_dump", "D. print_r"],
+        "answer": "C. var_dump",
+        "explanation": "var_dump() は print_r() の詳細版で、型（int, stringなど）や文字数・要素数もあわせて出力します。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "echo とは異なり、複数の引数を指定できず戻り値として常に 1 を返す出力命令は [ ____ ] である。",
+        "answer": "print",
+        "explanation": "int print ( string ) は引数を1つだけ受け取り、常に1を返します。"
+      }
+    ]
+  }
+}

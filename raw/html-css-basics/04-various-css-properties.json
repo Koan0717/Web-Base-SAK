@@ -1,0 +1,897 @@
+{
+  "book": "HTML/CSS講座 基礎",
+  "bookSlug": "html-css-basics",
+  "syllabusRef": "HTML/CSS基礎講座",
+  "lessonNumbers": [
+    3
+  ],
+  "unitId": "4",
+  "unitTitle": "4. 様々なCSSプロパティ",
+  "unitSlug": "04-various-css-properties",
+  "fetchedAt": "2026-12-08T08:26:39.893Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "今回の内容",
+      "text": "・代表的なテキストに関するプロパティ\n・代表的なフォントに関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ",
+      "text": "【トピック】代表的なテキストに関するプロパティ（これから学習する項目）\n・代表的なフォントに関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - 代表的なテキストに関するプロパティ",
+      "text": "代表的なテキストに関するプロパティとして、以下の4つのプロパティを確認します。\n\n① text-align\n② line-height\n③ text-indent\n④ color",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - text-align",
+      "text": "① text-align\n行の文字揃えを指定するプロパティです。\n指定する値は、以下の通りです。\n\n| 値 | 意味 |\n|---|---|\n| left | テキストを左揃えにします。（デフォルト） |\n| right | テキストを右揃えにします。 |\n| center | テキストを中央揃えにします。 |\n| justify | テキストを両端揃えにします。 |\n| start | LTRの言語では左揃え、RTLの言語では右揃えにします。 |\n| end | LTRの言語では右揃え、RTLの言語では左揃えにします。 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - text-alignプロパティの使用例",
+      "text": "■ text-alignプロパティの使用例（text-align.html）\n.left-align、.right-align、.center-align クラスにそれぞれ left / right / center を指定したHTMLの例。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>text-alignの使用例</title>\n  <style>\n    .left-align {text-align: left;}.right-align {text-align: right;}.center-align {text-align: center;}\n  </style>\n</head>\n<body>\n  <div class=\"left-align\">このテキストは左揃えです。</div>\n  <div class=\"right-align\">このテキストは右揃えです。</div>\n  <div class=\"center-align\">このテキストは中央揃えです。</div>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - text-align 実行結果",
+      "text": "[図解] ブラウザ実行結果のスクリーンショット。1行目が左端、2行目が右端、3行目が中央に揃って表示されている。\n\n「text-align: left;」は、テキストを左端に揃えます。これは通常のデフォルト設定です。\n「text-align: right;」テキストを右端に揃えます。\n「text-align: center;」テキストを中央に揃えます。見出しや強調したいテキストに使われます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - line-height / text-indent",
+      "text": "② line-height: 行の高さを指定するプロパティです。\n| 値 | 意味 |\n|---|---|\n| 数値 | フォントサイズに対する倍率で行の高さを指定 |\n| 長さ | px・pt・emなどの単位で行の高さを指定 |\n| パーセント | 親要素のフォントサイズに対する割合で行の高さを指定 |\n| normal | ブラウザのデフォルトの行の高さを使用 |\n\n③ text-indent: 段落をインデントするプロパティです。\n| 値 | 意味 |\n|---|---|\n| 長さ | px・pt・emなどの単位でインデントを指定 |\n| パーセント | 親要素の幅に対する割合でインデントを指定 |\n| 負の値 | インデントを逆方向に指定できます。 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - line-heightとtext-indentの使用例",
+      "text": "■ line-heightプロパティとtext-indentプロパティの使用例（line-height_text-indent.html）\n.styled-text クラスに line-height: 1.8; text-indent: 2em; を指定した例。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>line-height と text-indent の使用例</title>\n  <style>\n    .styled-text {line-height: 1.8; text-indent: 2em;}\n  </style>\n</head>\n<body>\n  <p class=\"styled-text\">行の高さ1.8倍、2em分インデント<br>最初の行のみインデント</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - line-heightとtext-indent 実行結果",
+      "text": "[図解] ブラウザ実行結果。1行目だけが2文字分（2em）字下げされ、行間が1.8倍に広がって表示されている。\n\nline-heightプロパティは、テキストの行の高さを指定します。\n行の高さは通常、フォントサイズを基準に相対的に指定されます。今回はline-heightを1.8に設定しているため、行の高さが通常の1.8倍になります。\ntext-indentプロパティは、段落の最初の行のインデントを指定します。\n2emは、フォントサイズの2倍のスペースを意味します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - color",
+      "text": "④ color\n色を指定するプロパティです。様々な方法で色を指定することができます。\n\n1. キーワードによる指定\n140以上の色の名前（キーワード）が定義されており、それを使って色を指定することができます。\n\n2. 16進数カラーコード（Hex）による指定\n16進数のカラーコード（#RRGGBB形式）を使用して色を指定します。\n\n3. 関数による指定\nrgb()、rgba()、hsl()、hsla() 関数を使用して色や透明度を指定します。",
+      "codeBlocks": [
+        "p {color: red;/* 赤 */ background-color: blue; /* 青 */ }",
+        "h1 {color: #ff0000; /* 赤 */ background-color: #00ff00; /* 緑 */}",
+        "h1{color: rgb(255, 0, 0); /* 赤 */}\nh2{background-color: rgba(0, 0, 255, 0.5); /* 半透明の青 */}\nh3{color: hsl(240, 100%, 50%); /* 青 */}\nh4{background-color: hsla(120, 100%, 50%, 0.3); /* 半透明の緑 */}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - colorプロパティの使用例",
+      "text": "■ colorプロパティの使用例（color.html）\nキーワード（blue）、16進数（#4CAF50）、rgb関数（rgb(255, 165, 0)）で文字色を指定する例。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>colorプロパティの使用例</title>\n  <style>\n    .blue { color: blue; }.green { color: #4CAF50; } .orange { color: rgb(255, 165, 0); }\n  </style>\n</head>\n<body>\n  <p class=\"blue\">このテキストは青色で表示されます。</p>\n  <p class=\"green\">このテキストは緑色で表示されます。</p>\n  <p class=\"orange\">このテキストはオレンジ色で表示されます。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - color 実行結果",
+      "text": "[図解] ブラウザ実行結果。3つの段落が青色・緑色・オレンジ色で表示されている。\n\n3つの段落がそれぞれ異なる色で表示されます。\n最初の段落は青色 (blue)\n2番目の段落はカスタムの緑色 (#4CAF50)\n3番目の段落はオレンジ色 (rgb(255, 165, 0))\n色の指定に、キーワード（blue）16進数（#4CAF50）関数（rgb(255, 165, 0)）を使用しています。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - その他のテキストに関するプロパティ",
+      "text": "■ その他のテキストに関するプロパティ\n\n| プロパティ・値 | 意味 |\n|---|---|\n| letter-spacing | 文字の間隔を指定する |\n| word-spacing | 単語と単語の間隔を指定する |\n| writing-mode: vertical-rl; | 文字を縦書きにする |\n| line-break | 改行のルールを指定する |\n| word-break: keep-all; | 文章の途中で改行を抑制する |\n| text-decoration-line | 文字に線を引く |\n| text-decoration | 文字に対する線の設定をまとめる |\n| text-transform | アルファベット表記を大文字や小文字に統一する |\n| text-overflow: ellipsis; | 表示がはみ出る文字を省略する |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ",
+      "text": "・代表的なテキストに関するプロパティ\n【トピック】代表的なフォントに関するプロパティ（これから学習する項目）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p14.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - 代表的なフォントに関するプロパティ",
+      "text": "フォントは、文字のデザインやスタイルを表現するためのデジタルデータです。\nフォントは、印刷物やデジタル媒体でテキストを表示する際に使われ、文字の形状・太さ・傾斜などの視覚的な特性を決定します。\n\nWindowsとMacOSでは、標準フォントが異なります。\nWindowsの標準フォントは、①Arial ②Times New Roman ③Calibri ④Segoe UIなどが挙げられます。\nMacの標準フォントは、①Helvetica Neue ②San Francisco ③Timesなどが挙げられます。\n\n代表的なフォントに関するプロパティとして、以下の5つのプロパティを確認します。\n① font-style\n② font-weight\n③ font-size\n④ font-family\n⑤ font",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p15.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - font-style / font-weight",
+      "text": "① font-style\n使用するフォントのスタイルを指定するプロパティです。\n| 値 | 意味 |\n|---|---|\n| normal | 通常のスタイル（デフォルト） |\n| italic | 斜体 |\n| oblique | 傾斜 |\n\n② font-weight\nフォントの太さを指定するプロパティです。\n| 値 | 意味 |\n|---|---|\n| normal | 通常の太さ |\n| bold | 太字 |\n| 数値 | 通常、400がnormal、700がboldに相当します。 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p16.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - font-styleとfont-weightの使用例",
+      "text": "■ font-styleプロパティとfont-weightの使用例（font-style_font-weight.html）\nitalic + bold と oblique + 500 を指定する例。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>font-styleとfont-weightの使用例</title>\n  <style>\n    p.italic-bold-text {font-style: italic; font-weight: bold;}\n    p.oblique-bold-text {font-style: oblique; font-weight: 500;}\n  </style>\n</head>\n<body>\n  <p class=\"italic-bold-text\">このテキストは斜体で太字です (italic, bold) </p>\n  <p class=\"oblique-bold-text\">このテキストは傾斜体でサイズは500です (oblique, 500) </p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p17.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - font-styleとfont-weight 実行結果",
+      "text": "[図解] ブラウザ実行結果。1行目は斜体かつ太字、2行目は傾斜体で太さ500で表示されている。\n\nitalic は、フォントデザイナーが意図した正式な斜体であるため、特に印刷物やプロフェッショナルな文書でよく使用されます。\noblique は、コンピュータで文字を斜めにした簡易的なスタイルであり、italic が利用できない場合の代替として使用されることが多いです。\n\nフォントの太さはbold（700）と500を指定しています。\nデザイン要件に応じてフォントを調整する際に役立つスタイルの設定方法です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p18.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - font-size / font-family",
+      "text": "③ font-size\nフォントのサイズを指定するプロパティです。\n| 値 | 意味 |\n|---|---|\n| 絶対値 | xx-small・x-small・small・medium・large・x-large・xx-largeの指定が可能 |\n| パーセント | 親要素との比率で指定が可能 |\n| 単位付きの値 | px・em・rem・ptでの指定が可能 |\n\n④ font-family\nテキストに使用するフォントの種類（フォントファミリー）を詳細に指定します。\n複数のフォントをカンマで区切ってリストすることで、優先順を設定できます。\n| 値 | 意味 |\n|---|---|\n| フォント名 | Arial・Times New Romanなど具体的にフォントを指定できます。 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p19.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - font-sizeとfont-familyの使用例",
+      "text": "■ font-sizeプロパティとfont-familyプロパティの使用例（font-size_font-family.html）\nfont-size: 24px と font-family: \"Times New Roman\", Times, serif を指定する例。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>font-size と font-family の使用例</title>\n  <style>\n    p.large-text {font-size: 24px;}\n    p.serif-font {font-family: \"Times New Roman\", Times, serif;}\n  </style>\n</head>\n<body>\n  <p class=\"large-text\">このテキストは大きいサイズ (24px) です。</p>\n  <p class=\"serif-font\">このテキストはセリフフォント (Times New Roman) です。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p20.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - font-sizeとfont-family 実行結果",
+      "text": "[図解] ブラウザ実行結果。1行目が24pxの大きな文字、2行目がセリフフォントで表示されている。\n\n1つ目のp要素（large-textクラス）では、font-size: 24px;が指定されています。\n2つ目のp要素（serif-fontクラス）では、font-family: \"Times New Roman\", Times, serifが指定されています。Times New Romanが利用できない場合、次のTimesが使用され、それも利用できない場合serifフォントが使われます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p21.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - font（ショートハンド）",
+      "text": "⑤ font\nフォント関連プロパティ（font-style・font-weight・font-size・line-height・font-family）を一度に設定するショートハンドプロパティです。\n\n■ fontプロパティの使用例（font.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>font プロパティの使用例</title>\n  <style>p.custom-font {font: italic bold 16px/1.5 \"Arial\", sans-serif;}</style>\n</head>\n<body>\n  <p class=\"custom-font\">このテキストはカスタムフォントスタイルで表示されます。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p22.png"
+    },
+    {
+      "pageNumber": 23,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "テキストとフォントに関するプロパティ - font 実行結果",
+      "text": "[図解] ブラウザ実行結果。斜体・太字・16px/行高1.5・Arial/sans-serifで表示されている。\n\nfontプロパティの様に、複数のフォントスタイル関連プロパティを一行で指定できるプロパティをショートハンド（短縮）プロパティと言います。\n今回は、以下の5つの項目を指定しています。\n①斜体（italic）で表示\n②文字を太字（bold）で表示します。\n③文字サイズを16ピクセル（16px）に設定。\n④行の高さを文字サイズの1.5倍に設定。\n⑤フォントファミリーをArialに指定し、利用できない場合はsans-serifフォントを指定。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p23.png"
+    },
+    {
+      "pageNumber": 24,
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n\n・テキストに関するプロパティとしては、行の文字揃えを指定するtext-align・行の高さを指定するline-height・段落をインデントするtext-indent・テキストの色を指定するcolorなどが挙げられます。\n・フォントに関するプロパティとしては、使用するフォントを指定するfont-style・フォントの太さを指定するfont-weight・フォントのサイズを指定するfont-size・使用するフォントを詳細に指定するfont-family・フォントに関する設定をまとめて指定するfontなどが挙げられます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p24.png"
+    },
+    {
+      "pageNumber": 25,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "今回の内容",
+      "text": "・代表的な背景に関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p01.png"
+    },
+    {
+      "pageNumber": 26,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - 代表的な背景に関するプロパティ",
+      "text": "代表的な背景に関するプロパティとして、以下のプロパティを確認します。\n\n① background-color\n② background-image\n③ background-size（スライド表記: backgroud-size）\n④ background-repeat\n⑤ background-position\n⑥ background",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p02.png"
+    },
+    {
+      "pageNumber": 27,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background-color",
+      "text": "① background-colorプロパティ\n背景色を指定するプロパティです。キーワード・16進数・関数による色の指定が可能です。（background-color.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>background-colorプロパティの使用例</title>\n  <style>\n    .yellow-bg {background-color: yellow;}.blue-bg {background-color: #ADD8E6;}\n  </style>\n</head>\n<body>\n  <p class=\"yellow-bg\">このテキストの背景色は黄色です。</p>\n  <p class=\"blue-bg\">このテキストの背景色は明るい青色です。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p03.png"
+    },
+    {
+      "pageNumber": 28,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background-color 実行結果",
+      "text": "[図解] ブラウザ実行結果。1つ目の段落は黄色の背景、2つ目の段落は明るい青色の背景で表示されている。\n\nこのHTMLページをブラウザで開くと、2つの段落がそれぞれ異なる背景色で表示されます。\n最初の段落は黄色 (yellow)\n2番目の段落は明るい青色 (#ADD8E6)\n\ncolorプロパティと同じく、background-colorプロパティもキーワード・16進数・関数による色の指定が可能です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p04.png"
+    },
+    {
+      "pageNumber": 29,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background-image",
+      "text": "② background-imageプロパティ\n背景画像を指定するプロパティです。urlで画像のパスを指定します。（background-image.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>background-imageプロパティの例</title>\n  <style>\n    .image {background-image: url('./common/images/example.jpg') ; color:white ;}\n  </style>\n</head>\n<body>\n  <div class=\"image\">背景画像が表示できます。</div>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p05.png"
+    },
+    {
+      "pageNumber": 30,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background-image 実行結果",
+      "text": "[図解] ブラウザ実行結果。divの1行分の高さの中に背景画像の一部だけが見切れて表示され、前面に白文字で「背景画像が表示できます。」と表示されている。\n\n背景に画像を表示しています。\nbackground-imageプロパティは背景画像の設定ですので、前面に文字表示できます。\n\nしかし、この例では画像がdivの範囲内での表示となり見切れてしまっています。\n解決するには、次に確認するbackground-sizeプロパティやwidth・heightプロパティの指定が必要です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p06.png"
+    },
+    {
+      "pageNumber": 31,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background-size (auto)",
+      "text": "③ background-sizeプロパティ\n背景画像のサイズを指定するプロパティです。\n\n| 値 | 意味 |\n|---|---|\n| auto | サイズを自動算出します。基本は元画像のサイズです。（デフォルト） |\n| cover | 要素全体を背景画像でカバーします。 |\n| contain | 背景画像が要素の領域全体に収まるようにサイズを指定。 |\n\nautoの場合:\n[図解] 1000px×1000pxの領域に、元画像（640px×500px）が元のサイズで敷き詰められて繰り返し表示されている。",
+      "codeBlocks": [
+        ".image {\n  background-image: url('画像のパス');\n  background-size: auto;\n  height: 1000px;\n  width: 1000px;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p07.png"
+    },
+    {
+      "pageNumber": 32,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background-size (cover / contain)",
+      "text": "・coverの場合\n[図解] 1000px×1000pxの領域全体を1枚の背景画像が隙間なく覆うように拡大表示されている（はみ出た部分は切り取られる）。\n\n・containの場合\n[図解] 1000px×1000pxの領域に画像全体が収まるように拡大表示され、余った下部スペースに画像が繰り返されている。",
+      "codeBlocks": [
+        ".image {\n  background-image: url('画像のパス');\n  background-size: cover;\n  height: 1000px; width: 1000px;\n}",
+        ".image {\n  background-image: url('画像のパス');\n  background-size: contain;\n  height: 1000px; width: 1000px;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p08.png"
+    },
+    {
+      "pageNumber": 33,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background-position",
+      "text": "④ background-positionプロパティ\n背景画像の位置を指定するプロパティです。\n\n| 値 | 意味 |\n|---|---|\n| top・center・bottom | 垂直位置を指定します。 |\n| left・center・right | 水平位置を指定します。 |\n| px | 具体的なピクセル値で位置を指定。 |\n| % | 要素のサイズに対する割合で位置を指定。 |\n\n[図解] 左図にキーワードによる9箇所の配置（top left / top center / top right / center left / center center / center right / bottom left / bottom center / bottom right）、右図に左から50%・上から60%の位置指定の例を示している。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p09.png"
+    },
+    {
+      "pageNumber": 34,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background-repeat (repeat)",
+      "text": "⑤ background-repeatプロパティ\n背景画像の繰り返しを指定するプロパティです。\n\n| 値 | 意味 |\n|---|---|\n| repeat | 背景画像を水平方向と垂直方向の両方に繰り返します。 |\n| repeat-x | 背景画像を水平方向（X軸）にのみ繰り返します。 |\n| repeat-y | 背景画像を垂直方向（Y軸）にのみ繰り返します。 |\n| no-repeat | 背景画像を繰り返しません。1回のみ表示されます。 |\n\nrepeatの指定:\n[図解] 1000px×1000pxの領域に、640px×500pxの画像が水平・垂直の両方向に繰り返されている。",
+      "codeBlocks": [
+        ".image {\n  background-image: url('画像のパス');\n  background-repeat: repeat;\n  height: 1000px;\n  width: 1000px;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p10.png"
+    },
+    {
+      "pageNumber": 35,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background-repeat (repeat-x / repeat-y)",
+      "text": "・repeat-xの指定\n[図解] 1000px×1000pxの領域で、水平方向（横方向）にのみ画像が繰り返されている。\n\n・repeat-yの指定\n[図解] 1000px×1000pxの領域で、垂直方向（縦方向）にのみ画像が繰り返されている。",
+      "codeBlocks": [
+        ".image {\n  background-image: url('画像のパス');\n  background-repeat: repeat-x;\n  height: 1000px; width: 1000px;\n}",
+        ".image {\n  background-image: url('画像のパス');\n  background-repeat: repeat-y;\n  height: 1000px; width: 1000px;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p11.png"
+    },
+    {
+      "pageNumber": 36,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background（ショートハンド）",
+      "text": "⑤ backgroundプロパティ\n背景の設定をまとめて設定するプロパティです。\n以下の内容は、backgroundプロパティ1つでまとめて指定可能です。\n\n・background-color: 背景色を指定\n・background-image: 背景画像を指定\n・background-repeat: 背景画像の繰り返し方法を指定\n・background-attachment: 背景画像のスクロールに対する挙動を指定\n・background-position: 背景画像の開始位置を指定\n・background-size: 背景画像のサイズを指定\n・background-origin: 背景画像の基準位置（境界ボックス）を指定\n・background-clip: 背景画像の表示範囲を指定",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p12.png"
+    },
+    {
+      "pageNumber": 37,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - backgroundプロパティの使用例",
+      "text": "backgroundプロパティのショートハンド使用例（background.html）。画像パス、no-repeat、center center / cover を1行で指定している。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>backgroundプロパティの例</title>\n  <style>\n    .image {\n      background: url('./common/images/example.jpg') no-repeat center center / cover ;\n      height: 1000px; width: 1000px; }\n  </style>\n</head>\n<body>\n  <div class=\"image\"></div>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p13.png"
+    },
+    {
+      "pageNumber": 38,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "背景に関するプロパティ - background 実行結果",
+      "text": "[図解] ブラウザ実行結果。1000px×1000pxの正方形領域に背景画像が中央揃え・繰り返しなし・coverで綺麗に収まって表示されている。\n\nbackgroundプロパティを用いて、以下の内容をまとめて指定しています。\n・background-image: url('./common/images/example.jpg') - 背景画像を指定。\n・background-repeat: no-repeat - 背景画像を繰り返さない。\n・background-position: center center - 背景画像を中央に配置。\n・background-size: cover - 背景画像をコンテナ全体にカバーさせる。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p14.png"
+    },
+    {
+      "pageNumber": 39,
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n\n・背景に関するプロパティとしては、背景色を表示するbackground-color・背景画像を表示するbackground-image・背景画像サイズを指定するbackground-size・背景画像を繰り返し指定するbackground-repeat・背景画像を表示する位置を指定するbackground-position・背景の設定をまとめて設定するbackgroundなどが挙げられます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p15.png"
+    },
+    {
+      "pageNumber": 40,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "今回の内容",
+      "text": "・サイズに関するプロパティ\n・余白に関するプロパティ\n・境界線に関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p01.png"
+    },
+    {
+      "pageNumber": 41,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ①",
+      "text": "【トピック】サイズに関するプロパティ（これから学習する項目）\n・余白に関するプロパティ\n・境界線に関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p02.png"
+    },
+    {
+      "pageNumber": 42,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - ボックスモデル",
+      "text": "ボックスモデルは、HTMLとCSSで要素のレイアウトを管理するための基本的な概念です。\nWebページの各要素（テキストや画像など）は、矩形の「ボックス」として扱い、このボックスがページ上でどのように配置されるかを決定します。\n\n■ ボックスモデルの構成要素\n① コンテンツ\n領域メインコンテンツを表示する部分です。widthプロパティとheightプロパティで設定します。\n② パディング\nコンテンツ領域とボーダーの間にある余白部分です。paddingプロパティで設定します。\n③ ボーダー\nパディングとマージンの間にある境界線です。borderプロパティで設定します。\n④ マージン\nボーダーと他の要素やページ端との間の外側の余白部分です。marginプロパティで設定します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p03.png"
+    },
+    {
+      "pageNumber": 43,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - ボックスモデルの図解",
+      "text": "[図解] 内側から「コンテンツ領域（width / height）」→「パディング領域（padding）」→「ボーダー領域（border）」→「マージン領域（margin）」の4層構造を示すボックスモデル図。\n\nボックスモデルは、HTML要素のレイアウトとサイズを管理するための基本的な概念です。\nCSSを使ったスタイリングで特に重要です。詳しくはCSSの章で学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p04.png"
+    },
+    {
+      "pageNumber": 44,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - サイズに関するプロパティ一覧",
+      "text": "代表的なサイズに関するプロパティとして、以下のプロパティを確認します。\n\n① width\n② height\n③ max-width\n④ max-height\n⑤ min-width\n⑥ min-height\n⑦ box-sizing（スライド表記: box-sizng）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p05.png"
+    },
+    {
+      "pageNumber": 45,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - width / height",
+      "text": "① width: コンテンツ領域の幅を指定するプロパティです。\n② height: コンテンツ領域の高さを指定するプロパティです。\n\n[図解] ボックスモデル内のコンテンツ領域の横幅が width、縦の高さが height であることを示す図。\n\nCHECK:\nwidth・heightの値は「固定サイズ指定」の場合は、絶対単位による指定が適しています。\n「レスポンシブデザイン」や「親要素依存のサイズ指定」は、相対単位による指定が適します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p06.png"
+    },
+    {
+      "pageNumber": 46,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - max-width / max-height",
+      "text": "③ max-width: コンテンツ領域の最大の幅を指定するプロパティです。\n④ max-height: コンテンツ領域の最大の高さを指定するプロパティです。\n\n[図解] PC・スマートフォンで width:80%, height:80% を指定するとPCでは大きすぎるが、max-width:500px, max-height:500px を指定することで最大サイズを500pxに制限できる様子を示している。\n\nPC・スマートフォンにおいて、画面の親要素に対して「width:80% height:80%」を指定した場合、コンテンツの大きさが、スマートフォンではちょうどいいがPCでは大きすぎるとします。\nこの時、max-widthとmax-heightを指定すると、コンテンツ領域の最大サイズを制限できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p07.png"
+    },
+    {
+      "pageNumber": 47,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - min-width / min-height",
+      "text": "⑤ min-width: コンテンツ領域の最小の幅を指定するプロパティです。\n⑥ min-height: コンテンツ領域の最小の高さを指定するプロパティです。\n\n[図解] PC・スマートフォンで width:20%, height:20% を指定するとスマホでは小さすぎるが、min-width:500px, min-height:500px を指定することで最小サイズを500px以上に保てる様子を示している。\n\nPC・スマートフォンにおいて、画面の親要素に対して「width:20% height:20%」を指定した場合、コンテンツの大きさが、PCではちょうどいいがスマートフォンでは小さすぎるとします。\nこの時、min-widthとmin-heightを指定すると、コンテンツ領域の最小サイズを制限できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p08.png"
+    },
+    {
+      "pageNumber": 48,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - box-sizing",
+      "text": "⑦ box-sizing\nボックスの幅 (width) と高さ (height) に、どの領域までを含めるかを指定するプロパティです。\n\n| 値 | 意味 |\n|---|---|\n| content-box | widthとheightは、コンテンツ領域のサイズを指定します。（デフォルト） |\n| border-box | widthとheightは、パディングとボーダーを含む領域のサイズを指定します。 |\n| inherit | 親要素の box-sizing プロパティの値を継承します。 |\n\n[図解] content-box ではコンテンツ領域のみが width / height の対象となり、border-box ではコンテンツ＋パディング＋ボーダーまでが width / height の対象となることを示すボックスモデル図。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p09.png"
+    },
+    {
+      "pageNumber": 49,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ①",
+      "text": "・サイズに関するプロパティ\n【トピック】余白に関するプロパティ（これから学習する項目）\n・境界線に関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p10.png"
+    },
+    {
+      "pageNumber": 50,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - 余白に関するプロパティ一覧",
+      "text": "代表的な余白に関するプロパティとして、以下の2つのプロパティを確認します。\n\n① margin\n② padding",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p11.png"
+    },
+    {
+      "pageNumber": 51,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - margin / padding",
+      "text": "① margin: ボックスの外側（ボーダー領域の外側）にスペースを作るプロパティです。\n② padding: ボックスの内側（ボーダー領域の内側）にスペースを作るプロパティです。\n\n[図解] ボーダー領域の外側が margin（マージン領域）、内側（コンテンツ領域との間）が padding（パディング領域）であることを示す図。\n\nCHECK:\nbox-sizing: content-box; では、paddingはボックスの幅(width)や高さ(height)に含まれません。\nbox-sizing: border-box; を指定すると、paddingはボックスの幅や高さに含まれます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p12.png"
+    },
+    {
+      "pageNumber": 52,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - margin・paddingの使用例 (HTML)",
+      "text": "■ margin・paddingの使用例（margin_padding.html）\n.m1, .m4, .p1, .p4, .m1 .p1 をそれぞれ .out で囲んで比較するHTML例。",
+      "codeBlocks": [
+        "<!DOCTYPE HTML>\n<html>\n<head>\n  <meta charset=\"UTF-8\"><title>margin,paddingの指定</title>\n  <link rel=\"stylesheet\" href=\"./common/css/margin_padding.css\" type=\"text/css\">\n</head>\n<body>\n  <div class=\"out\"><div class=\"m1\">margin 10px</div></div>\n  <div class=\"out\"><div class=\"m4\">margin 10px 20px 30px 40px</div></div>\n  <div class=\"out\"><div class=\"p1\">padding 10px</div></div>\n  <div class=\"out\"><div class=\"p4\">padding 10px 20px 30px 40px</div></div>\n  <div class=\"out\"><div class=\"m1 p1\">margin 10px & padding 10px</div></div>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p13.png"
+    },
+    {
+      "pageNumber": 53,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - margin・paddingの使用例 (CSS)",
+      "text": "margin_padding.css の定義と解説:\n・.m1: すべての方向に10pxの余白を設定します。\n・.m4: 上10px、右20px、下30px、左40pxの余白を設定します。\n・.p1: すべての方向に10pxの内側余白を設定します。\n・.p4: 上10px、右20px、下30px、左40pxの内側余白を設定します。\n・.out: 下に10pxの余白、背景をライトブルーに設定します。",
+      "codeBlocks": [
+        ".m1{ width:100px; height:100px; background-color: orange; margin:10px}\n.m4{ width:100px; height:100px; background-color:orange; margin:10px 20px 30px 40px}\n.p1{ width:100px; height:100px; background-color:orange; padding:10px}\n.p4{ width:100px; height:100px; background-color:orange; padding:10px 20px 30px 40px}\n.out{ background-color:lightblue; margin-bottom:10px;}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p14.png"
+    },
+    {
+      "pageNumber": 54,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - margin・padding 実行結果",
+      "text": "[図解] ブラウザ実行結果。ライトブルーの親要素(.out)の中で、オレンジ色のボックス(.m1, .m4, .p1, .p4, .m1 .p1)がそれぞれのmargin（外側余白による位置ずれ）とpadding（内側余白によるオレンジ領域の拡大）の違いで表示されている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p15.png"
+    },
+    {
+      "pageNumber": 55,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ①",
+      "text": "・サイズに関するプロパティ\n・余白に関するプロパティ\n【トピック】境界線に関するプロパティ（これから学習する項目）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p16.png"
+    },
+    {
+      "pageNumber": 56,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - border (HTML)",
+      "text": "① border\n境界線（ボーダー）の枠の太さ・スタイル・色を指定するプロパティです。\n\n■ borderの使用例（border.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<head>\n  <meta charset=\"UTF-8\"><title>borderプロパティの使用例</title>\n  <link rel=\"stylesheet\" href=\"./common/css/border.css\" type=\"text/css\">\n</head>\n<body>\n  <div class=\"border border-top\">上部の枠線は4pxの破線（dashed）を適用</div>\n  <div class=\"border border-bottom\">下部の枠線は3pxの二重線（double）を適用</div>\n  <div class=\"border border-left\">左側の枠線は5pxの点線（dotted）を適用</div>\n  <div class=\"border border-right\">右側の枠線は6pxの溝線（groove）を適用</div>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p17.png"
+    },
+    {
+      "pageNumber": 57,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - border (CSS)",
+      "text": "border.css の定義と解説:\n・.border: 全体に2pxの黒い実線の枠を設定し、外側に20px、内側に10pxの余白を追加します。\n・.border-top: 上部のみ4pxの破線（赤オレンジ）を設定します。\n・.border-bottom: 下部のみ3pxの二重線（青）を設定します。\n・.border-left: 左側のみ5pxの点線（緑）を設定します。\n・.border-right: 右側のみ6pxの溝状の線（黄色）を設定します。\n・.border-rounded: 全体に2pxの実線（グレー）を設定し、角を10pxの丸みで囲みます。",
+      "codeBlocks": [
+        ".border {margin: 20px;padding: 10px;border: 2px solid #333; }\n.border-top {border-top: 4px dashed #ff5733; }\n.border-bottom {border-bottom: 3px double #007bff; }\n.border-left {border-left: 5px dotted #28a745; }\n.border-right {border-right: 6px groove #ffc107; }\n.border-rounded {border: 2px solid #6c757d;border-radius: 10px; }"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p18.png"
+    },
+    {
+      "pageNumber": 58,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "ボックスに関するプロパティ① - border 実行結果",
+      "text": "[図解] ブラウザ実行結果。上から順に、上部4px破線(dashed)、下部3px二重線(double)、左側5px点線(dotted)、右側6px溝線(groove)、角丸2px実線(border-radius)の5つのボックスが表示されている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p19.png"
+    },
+    {
+      "pageNumber": 59,
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n\n・width/heightは、コンテンツ領域の幅と高さを指定するプロパティです。\n・max-width/max-heightは、コンテンツ領域の最大の幅と高さを指定するプロパティです。\n・min-width/min-heightは、コンテンツ領域の最小の幅と高さを指定するプロパティです。\n・box-sizingは、幅(width)と高さ(height)に、どの領域まで含めるかを指定するプロパティです。\n・margin/paddingは、ボックスの内側と外側の余白を指定するプロパティです。\n・borderは、境界線（ボーダー）の枠の太さ・スタイル・色を指定するプロパティです。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p20.png"
+    },
+    {
+      "pageNumber": 60,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "今回の内容",
+      "text": "・配置に関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p01.png"
+    },
+    {
+      "pageNumber": 61,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ②",
+      "text": "【トピック】配置に関するプロパティ（これから学習する項目）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p02.png"
+    },
+    {
+      "pageNumber": 62,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - 配置に関するプロパティ一覧",
+      "text": "ボックスの配置に関するプロパティとして、以下のプロパティを確認します。\n\n① position\n② float\n③ clear\n④ display",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p03.png"
+    },
+    {
+      "pageNumber": 63,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - position",
+      "text": "① position\nボックスの位置を指定するプロパティです。positionプロパティでは、以下の値を指定します。\n\n| 値 | 意味 |\n|---|---|\n| static | ボックスを通常の文書の流れに従って配置します。top・right・bottom・leftプロパティは無効です。 |\n| relative | ボックスを本来の表示位置を基準に、相対的に移動し配置します。位置の移動には、top・right・bottom・leftプロパティを使用します。 |\n| absolute | ボックスを最も近い親要素（positionがrelative・absolute・fixedのいずれかに設定されている）を基準に、相対的に移動し配置します。位置の移動には、top・right・bottom・leftプロパティを使用します。 |\n| fixed | ボックスをビューポート（表示領域）を基準に、相対的に移動し配置します。位置の移動には、top・right・bottom・leftプロパティを使用します。 |\n\nCHECK:\npositionプロパティでrelative・absolute・fixedが設定されている場合、top・right・bottom・leftプロパティを使用してボックスの位置を調整できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p04.png"
+    },
+    {
+      "pageNumber": 64,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - positionの4値の図解",
+      "text": "[図解] position の4つの値（static / relative / absolute / fixed）の動作比較図。\n・static: 標準位置に配置され、top・right・bottom・leftは無効。\n・relative: 本来の標準位置を基準に上下左右へ移動。\n・absolute: 親要素を基準に上下左右へ移動。\n・fixed: 表示領域（ビューポート）を基準に配置され、スクロールしても位置が固定される。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p05.png"
+    },
+    {
+      "pageNumber": 65,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - positionプロパティの使用例 (HTML)",
+      "text": "■ positionプロパティの使用例（position.html）\ndefault-box, relative-box, absolute-box, fixed-box の4つのdivを配置したHTML例。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>positionの使用例</title>\n  <link rel=\"stylesheet\" href=\"./common/css/position.css\" type=\"text/css\">\n</head>\n<body>\n  <div class=\"default-box\">このテキストは通常の文書の流れに従います。</div>\n  <div class=\"relative-box\">このテキストは通常の位置から相対的に配置されます。</div>\n  <div class=\"absolute-box\">このテキストは親要素を基準に配置されます。</div>\n  <div class=\"fixed-box\">このテキストは画面に固定されています。</div>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p06.png"
+    },
+    {
+      "pageNumber": 66,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - positionプロパティの使用例 (CSS)",
+      "text": "position.css の定義。static、relative（top:10px, left:20px）、absolute（top:50px, right:10px）、fixed（bottom:0, left:0）を指定している。",
+      "codeBlocks": [
+        ".default-box {position: static; /* デフォルト（指定しない場合も同じ） */}\n.relative-box {\n  position: relative; top: 10px; left: 20px;\n  /* 通常の位置からの相対的に移動(下に10px・右に20px)*/\n}\n.absolute-box {\n  position: absolute; top: 50px; right: 10px;\n  /* 親要素を基準に相対的に移動（親要素の上端から50px・親要素の右端から10px） */\n}\n.fixed-box {\n  position: fixed; bottom: 0; left: 0;\n  /* ビューポートを基準に移動（ビューポートの左下端） */\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p07.png"
+    },
+    {
+      "pageNumber": 67,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - position 実行結果",
+      "text": "[図解] ブラウザ実行結果。default-boxが左上に通常配置され、relative-boxが少し右下へずれ、absolute-boxが右端から10px・上から50pxの位置、fixed-boxが画面左下端に固定表示されている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p08.png"
+    },
+    {
+      "pageNumber": 68,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - float",
+      "text": "② float\nボックスを浮かせて、他の要素がその周りに回り込むようにするプロパティです。\n主にテキストや画像を左右に並べるために使用されます。\n\n[図解] 通常は画像の下にテキストが縦並びになるが、画像に float: left を指定するとテキストが画像の右側から下側へ回り込む様子を示している。\n\n例えば、画像（ブロック要素）とテキスト（インライン要素）を指定しているとします。\nこの時、テキストは画像と縦並びに配置されます。\n画像に対しfloatプロパティを指定すると、画像を浮動させ配置することができます。\nこれにより、テキストは浮動した画像の周りに回り込むようになります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p09.png"
+    },
+    {
+      "pageNumber": 69,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - clear",
+      "text": "③ clear\nfloatの影響を受けないように、要素の前後の回り込みを解除するプロパティです。\n\n[図解] 画像に float: left を指定すると後続要素が回り込むが、回り込みをクリアしたい要素に clear を指定することで画像の下の新しい行から配置される様子を示している。\n\nfloatプロパティによりボックスを浮動させると、他の要素はその横に表示されることを確認しました。\n要素の回りこみを止めたい場合は、clearプロパティによって回りこみをクリアする必要があります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p10.png"
+    },
+    {
+      "pageNumber": 70,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - display",
+      "text": "④ display\nボックスの表示方法や配置に関する挙動を定義するプロパティです。\n\n| 値 | 意味 |\n|---|---|\n| inline | ボックスをインライン要素として表示します。幅はコンテンツに応じて決まり、他の要素と同じ行に配置されます。 |\n| block | ボックスをブロックレベル要素として表示します。幅は親要素の全幅を占め、他の要素とは別の行に配置されます。 |\n| inline-block | ボックスをインライン要素のように同じ行に配置しますが、ブロック要素のように幅や高さを指定できます。 |\n| none | 要素を表示しません。 |\n| flex | ボックスをフレックスコンテナとして表示します。 |\n| grid | ボックスをグリッドコンテナとして表示します。 |\n| inline-flex | ボックスをインライン要素として表示されるフレックスコンテナとします。 |\n| inline-grid | ボックスをインライン要素として表示されるグリッドコンテナとします。 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p11.png"
+    },
+    {
+      "pageNumber": 71,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - displayプロパティの使用例 (HTML)",
+      "text": "■ displayプロパティの使用例（display.html）\nblock-box, inline-box, inline-block-box, none-box の表示の違いを確認するHTML例。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>displayプロパティの使用例</title>\n  <link rel=\"stylesheet\" href=\"./common/css/display.css\" type=\"text/css\">\n</head>\n<body>\n  <div class=\"block-box\">ブロック要素</div>\n  <span class=\"inline-box\">インライン要素1</span>\n  <span class=\"inline-box\">インライン要素2</span>\n  <div class=\"inline-block-box\">インラインブロック要素</div>\n  <div class=\"none-box\">この要素は非表示です</div>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p12.png"
+    },
+    {
+      "pageNumber": 72,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - displayプロパティの使用例 (CSS)",
+      "text": "display.css の定義。block, inline, inline-block, none, flex をそれぞれ設定している。",
+      "codeBlocks": [
+        ".block-box {\n  display: block; background: lightblue; /* 幅全体を占有し改行する */\n}\n.inline-box {\n  display: inline; background: lightgreen; /* 横に並ぶ */\n}\n.inline-block-box {\n  display: inline-block; background: lightcoral; /* 横に並び幅・高さ指定可 */\n}\n.none-box {\n  display: none; /* 非表示で文書フローに影響なし */\n}\n.flex-box {\n  display: flex; justify-content: space-around; background: lightgray; /* 子要素を柔軟に配置 */\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p13.png"
+    },
+    {
+      "pageNumber": 73,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "ボックスに関するプロパティ② - display 実行結果",
+      "text": "[図解] ブラウザ実行結果。1行目に水色のブロック要素が全幅で表示され、2行目に黄緑のインライン要素1・2とピンクのインラインブロック要素が横並びで表示されている。none-boxは非表示。\n\n.block-boxは、display: blockで指定され、幅全体を占有し改行されます。\n.inline-boxは、display: inlineで横に並び、幅は内容に応じて決定されます。\n.inline-block-boxは、display: inline-blockで横に並びつつ、ブロック要素のように幅や高さを指定できます。\n.none-boxは、display: noneで完全に非表示となり、文書フローにも影響を与えません。\nそれぞれの表示方法に応じたレイアウトの違いが確認できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p14.png"
+    },
+    {
+      "pageNumber": 74,
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n\n・positionは、ボックスの位置を指定するプロパティです。\n・positionのrelativeやabsoluteでは、本来の位置や親要素を基準に相対的にボックス位置を指定します。\n・floatは、ボックスを浮かせて、他の要素がその周りに回り込むようにするプロパティです。\n・clearは、floatの影響を受けないように、要素の前後の回り込みを解除するプロパティです。\n・displayは、ボックスの種類を指定・制御するプロパティです。\n・displayのblockとinlineの違いを理解することで、要素の表示方法を適切に制御できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p15.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "4-1. テキストとフォントに関するプロパティ",
+      "pageCount": 24,
+      "slides": [
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p01.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p02.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p03.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p04.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p05.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p06.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p07.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p08.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p09.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p10.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p11.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p12.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p13.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p14.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p15.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p16.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p17.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p18.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p19.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p20.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p21.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p22.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p23.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-01-4-1-p24.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-2. 背景に関するプロパティ",
+      "pageCount": 15,
+      "slides": [
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p01.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p02.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p03.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p04.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p05.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p06.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p07.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p08.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p09.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p10.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p11.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p12.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p13.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p14.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-02-4-2-p15.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-3. ボックスに関するプロパティ①",
+      "pageCount": 20,
+      "slides": [
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p01.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p02.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p03.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p04.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p05.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p06.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p07.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p08.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p09.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p10.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p11.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p12.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p13.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p14.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p15.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p16.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p17.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p18.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p19.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-03-4-3-1-p20.png"
+      ]
+    },
+    {
+      "sectionTitle": "4-4. ボックスに関するプロパティ②",
+      "pageCount": 15,
+      "slides": [
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p01.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p02.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p03.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p04.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p05.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p06.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p07.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p08.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p09.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p10.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p11.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p12.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p13.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p14.png",
+        "raw/html-css-basics/slides/04-various-css-properties/04-04-4-4-2-p15.png"
+      ]
+    }
+  ],
+  "slideCount": 74,
+  "fullText": "4-1. テキストとフォントに関するプロパティ\nテキストに関する代表的なプロパティとして text-align（文字揃え）、line-height（行の高さ）、text-indent（段落1行目の字下げ）、color（文字色：キーワード・16進数・rgb/rgba/hsl/hsla関数）を学ぶ。フォントに関する代表的なプロパティとして font-style（normal/italic/oblique）、font-weight（normal/bold/数値400〜700）、font-size（絶対値・%・px/em/rem/pt）、font-family（優先順リスト）、およびショートハンドの font を学ぶ。\n\n4-2. 背景に関するプロパティ\nbackground-color（背景色）、background-image（url()による背景画像）、background-size（auto/cover/contain）、background-position（top/center/bottom・left/center/right・px・%）、background-repeat（repeat/repeat-x/repeat-y/no-repeat）、およびショートハンドの background を学ぶ。\n\n4-3. ボックスに関するプロパティ①\nボックスモデル（コンテンツ・パディング・ボーダー・マージン）の4層構造を理解し、サイズ指定の width / height / max-width / max-height / min-width / min-height / box-sizing（content-box と border-box）、余白指定の margin（外側）・padding（内側）、境界線指定の border（太さ・スタイル・色、border-radius）を学ぶ。\n\n4-4. ボックスに関するプロパティ②\nボックスの配置に関するプロパティとして position（static/relative/absolute/fixed と top/right/bottom/left）、float（回り込み）、clear（回り込み解除）、display（inline/block/inline-block/none/flex/grid/inline-flex/inline-grid）の挙動と使い分けを学ぶ。",
+  "studyMeta": {
+    "summary": "CSSで頻繁に使用するプロパティを「テキスト・フォント」「背景」「ボックス（サイズ・余白・境界線）」「配置（position・float・clear・display）」の4つのカテゴリに分けて体系的に学ぶ単元です。ボックスモデルの仕組みやショートハンド記述、各プロパティの値による表示の違いをコード例と実行結果を通じて理解できます。",
+    "keyPoints": [
+      "テキスト関連：text-align（文字揃え）、line-height（行高）、text-indent（段落1行目の字下げ）、color（キーワード・Hex・rgb/rgba/hsl/hsla）",
+      "フォント関連：font-style（italicとobliqueの違い）、font-weight（400=normal, 700=bold）、font-size、font-family（優先順）、ショートハンドの font",
+      "背景関連：background-color、background-image、background-size（auto/cover/contain）、background-position、background-repeat、ショートハンドの background",
+      "ボックスモデルは内側から「コンテンツ → パディング → ボーダー → マージン」の4層構造で構成される",
+      "box-sizing: content-box（デフォルト）はコンテンツ領域のみ、border-box はパディングとボーダーまでを width/height に含める",
+      "max-width/max-height や min-width/min-height でレスポンシブ時の最大・最小サイズを制限できる",
+      "margin（外側余白）・padding（内側余白）は4値指定で「上・右・下・左」の時計回りに指定する",
+      "position の4値（static / relative / absolute / fixed）の基準位置の違いと、float / clear による回り込み制御",
+      "display の block / inline / inline-block / none の違いと文書フローへの影響"
+    ],
+    "terms": [
+      {
+        "term": "text-align",
+        "meaning": "行の文字揃えを指定するプロパティ。left（デフォルト）/ right / center / justify / start / end がある。"
+      },
+      {
+        "term": "line-height / text-indent",
+        "meaning": "line-heightは行の高さを指定し、text-indentは段落の最初の行のインデント（字下げ）を指定する。"
+      },
+      {
+        "term": "color",
+        "meaning": "文字色を指定するプロパティ。キーワード（red等）、16進数（#ff0000）、関数（rgb/rgba/hsl/hsla）で指定可能。"
+      },
+      {
+        "term": "font-style / font-weight",
+        "meaning": "font-styleは斜体（italic/oblique）、font-weightは文字の太さ（normal=400, bold=700など）を指定する。"
+      },
+      {
+        "term": "font-size / font-family / font",
+        "meaning": "font-sizeは文字サイズ、font-familyは優先順付きフォント名を指定。fontは関連プロパティを1行でまとめるショートハンド。"
+      },
+      {
+        "term": "background-color / background-image",
+        "meaning": "要素の背景色および背景画像（url('パス')）を指定するプロパティ。"
+      },
+      {
+        "term": "background-size",
+        "meaning": "背景画像のサイズを指定。auto（元サイズ）、cover（領域全体を覆う）、contain（領域内に収める）がある。"
+      },
+      {
+        "term": "background-position / background-repeat",
+        "meaning": "背景画像の表示位置（top/center/bottom, left/center/right, px, %）と繰り返し（repeat/repeat-x/repeat-y/no-repeat）を指定。"
+      },
+      {
+        "term": "background",
+        "meaning": "背景に関する複数のプロパティ（画像・繰り返し・位置・サイズなど）をまとめて指定できるショートハンドプロパティ。"
+      },
+      {
+        "term": "ボックスモデル",
+        "meaning": "HTML要素を内側から「コンテンツ・パディング・ボーダー・マージン」の4層構造の矩形ボックスとして扱う概念。"
+      },
+      {
+        "term": "width / height / max-* / min-*",
+        "meaning": "コンテンツ領域の幅・高さ、および最大サイズ（max-width/max-height）・最小サイズ（min-width/min-height）を指定する。"
+      },
+      {
+        "term": "box-sizing",
+        "meaning": "width/heightにどの領域まで含めるかを指定。content-box（デフォルト）はコンテンツのみ、border-boxはpaddingとborderを含む。"
+      },
+      {
+        "term": "margin / padding",
+        "meaning": "marginはボーダーの外側の余白、paddingはボーダーの内側（コンテンツとの間）の余白を指定する。"
+      },
+      {
+        "term": "border / border-radius",
+        "meaning": "borderは境界線の太さ・スタイル（solid/dashed/double/dotted/groove等）・色を指定。border-radiusは角の丸みを指定。"
+      },
+      {
+        "term": "position",
+        "meaning": "ボックスの配置基準を指定。static（通常）、relative（本来の位置基準）、absolute（親要素基準）、fixed（ビューポート固定）。"
+      },
+      {
+        "term": "float / clear",
+        "meaning": "floatはボックスを浮かせて他要素を回り込ませ、clearはその回り込みを解除するプロパティ。"
+      },
+      {
+        "term": "display",
+        "meaning": "ボックスの種類を制御。block（全幅・改行）、inline（横並び・幅高さ不可）、inline-block（横並び・幅高さ可）、none（非表示）など。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "box-sizing プロパティで、width と height に「パディングとボーダーを含めたサイズ」を指定したい場合に設定する値はどれか？",
+        "choices": [
+          "A. content-box",
+          "B. border-box",
+          "C. padding-box",
+          "D. margin-box"
+        ],
+        "answer": "B. border-box",
+        "explanation": "デフォルトの content-box はコンテンツ領域のみのサイズですが、border-box を指定するとパディングとボーダーも width / height に含まれます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "background-size プロパティで、要素全体を隙間なく背景画像で覆うように表示する値は [ ____ ] である。",
+        "answer": "cover",
+        "explanation": "cover は要素全体を背景画像でカバーします。contain は画像全体が領域内に収まるようにサイズを調整します。"
+      },
+      {
+        "type": "選択",
+        "question": "position プロパティで、画面をスクロールしてもビューポート（表示領域）の同じ位置に固定表示される値はどれか？",
+        "choices": [
+          "A. static",
+          "B. relative",
+          "C. absolute",
+          "D. fixed"
+        ],
+        "answer": "D. fixed",
+        "explanation": "fixed はビューポート（表示領域）を基準に配置され、スクロールしても位置が固定されます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "float プロパティによる要素の回り込みを解除したい要素には、[ ____ ] プロパティを指定する。",
+        "answer": "clear",
+        "explanation": "clear プロパティを指定することで、float の影響を受けずに回り込みを解除できます。"
+      },
+      {
+        "type": "選択",
+        "question": "他の要素と同じ行に横並びで配置しつつ、ブロック要素のように幅（width）や高さ（height）も指定できる display プロパティの値はどれか？",
+        "choices": [
+          "A. inline",
+          "B. block",
+          "C. inline-block",
+          "D. none"
+        ],
+        "answer": "C. inline-block",
+        "explanation": "inline-block はインライン要素のように横に並びながら、ブロック要素のように幅や高さを指定できます。"
+      },
+      {
+        "type": "記述",
+        "question": "CSSの margin: 10px 20px 30px 40px; と指定した場合、上・右・下・左それぞれの余白は何pxになるか答えよ。",
+        "answer": "上: 10px、右: 20px、下: 30px、左: 40px",
+        "explanation": "margin や padding の4値指定は、上から時計回りに「上・右・下・左」の順で適用されます。"
+      }
+    ]
+  }
+}

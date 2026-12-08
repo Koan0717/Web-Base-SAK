@@ -1,0 +1,246 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    7
+  ],
+  "unitId": "12-2",
+  "unitTitle": "12-2. 文字列関数",
+  "unitSlug": "12-02-string-functions",
+  "fetchedAt": "2026-12-08T07:57:04.254Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. PHPプログラミング (2)",
+      "text": "12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■strlen関数\nstrlen関数は、文字列の長さを調べる際に使用します。\n\n・構文\nstrlen ( string )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| string | 長さを調べる文字列 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 引数 string の文字列の長さを、バイト数で返します。バイト数を返すので、半角は1文字1バイト、全角は1文字2バイトです。 |\n\n※サンプルは、Sample42.php があるので割愛。\n\n【補足】 バイト数ではなく、文字数で調べる場合には mb_strlen関数を使います。",
+      "codeBlocks": [
+        "strlen ( string )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■strstr関数\nstrstr関数は、文字列が最初に現れる位置を検索する関数で、文字列の中に特定の文字列が含まれているかの確認にも使用します。\n\n・構文\nstrstr ( haystack, needle, [before_needle] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| haystack | 元の文字列 |\n| needle | 検索する文字列 |\n| before_needle | デフォルト false。trueにすると、戻り値が、haystack の中で最初に needle があらわれる箇所より前の部分となる。（省略可能） |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | haystack の中で、needleが最初に現れる位置以降の文字列を返します。needleが見つからない場合は、false を返します。 |\n\n【補足】 似ている関数に strpos関数がある。マルチバイト文字の検索はmb_strstr関数。",
+      "codeBlocks": [
+        "strstr ( haystack, needle, [before_needle] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■strstr関数の例\nSample44.php\n[図解] Sample44.php の実行結果として「ドメインは【@example.com】です」と表示される。\n\n★2行目の$emailの値や、3行目の検索文字列を変えて試してみましょう。",
+      "codeBlocks": [
+        "<?php\n$email = \"sample@example.com\";\n$domain = strstr($email, \"@\");\nif ($domain !== false) {\n    echo \"ドメインは【{$domain}】です\";\n} else {\n    echo \"ドメイン情報が見つかりません\";\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■substr関数\nsubstr関数は、文字列の一部を返す関数です。\n\n・構文\nsubstr ( string, start, [length] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| string | 元の文字列。 |\n| start | 正 ⇒ string の 0 から数えて start番目から始まる文字列を返す。負 ⇒ string の後ろから数えて、start番目から始まる文字列を返す。 |\n| length | 正 ⇒ start から length文字数分返す。負 ⇒ string の終端から、文字数分が省略される。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | string の一部を返す。失敗した場合は false を返す。 |\n\n【補足】 バイト数ではなく、文字数で調べる場合には mb_substr関数を使います。",
+      "codeBlocks": [
+        "substr ( string, start, [length] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■substr関数の例\nSample45.php\n[図解] Sample45.php の実行結果として、区切り線（hr）を挟んで「efghijk」「efg」「hijk」が表示される。\n\n★第2引数や第3引数の値を変えて試してみましょう。\n\n【補足】\nstart は、string の1文字目を「0」としてカウントしているので、3行目の様に第2引数に4を指定すると、前から5番目の「e」が開始位置となります。",
+      "codeBlocks": [
+        "<?php\n$str = \"abcdefghijk\";\necho substr($str, 4);\necho \"<hr>\";\necho substr($str, 4, 3);\necho \"<hr>\";\necho substr($str, -4);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■str_replace関数\nstr_replace関数は、文字列を置換する関数です。\n\n・構文\nstr_replace ( search, replace, subject, [count] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| search | 検索する値 |\n| replace | 見つかった search を置き換える値 |\n| subject | 置換対象となる文字列 |\n| count | 置換した箇所の個数が格納される。変数を渡す |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 置換後の文字列を返す |\n\n【補足】\n配列に対しても使用できますが、stringでの説明としています。",
+      "codeBlocks": [
+        "str_replace ( search, replace, subject, [count] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■str_replace関数の例\nSample46.php\n[図解] Sample46.php の実行結果として、区切り線（hr）を挟んで「abc-def-ghi」「abcdefghi（改行）2」「Array ( [0] => apple [1] => melon [2] => orange )」が表示される。",
+      "codeBlocks": [
+        "<?php\n// 基本の使い方\n$a = str_replace(\"_\", \"-\", \"abc_def_ghi\");\necho $a;\n\necho \"<hr>\";\n// countを使う例\n$b = str_replace(\"_\", \"\", \"abc_def_ghi\", $count);\necho $b;\necho \"<br>\\n\";\necho $count;\n\necho \"<hr>\";\n// 配列を使う例\n$b = str_replace(\"banana\", \"melon\", [\"apple\", \"banana\", \"orange\"]);\nprint_r($b);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■explode関数\nexplode関数は、文字列を指定の文字列で分割した配列を返します。\n\n・構文\nexplode( delimiter, string, [limit] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| delimiter | 区切り文字列。 |\n| string | 入力文字列。 |\n| limit | 配列の要素数を指定します。最後の要素には、string の残りの文字列が全て含まれます。（省略可能） |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | array |\n| 値の説明 | string の内容を delimiter で分割した文字列の配列を返します。 |",
+      "codeBlocks": [
+        "explode( delimiter, string, [limit] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■explode関数の例\nSample47.php\n[図解] Sample47.php の実行結果として、区切り線（hr）を挟んで以下が表示される：\n- limitナシ: `Array ( [0] => apple [1] => banana [2] => orange )`\n- limitアリ (2): `Array ( [0] => apple [1] => banana,orange )`\n- 区切り文字が無い (\":\"): `Array ( [0] => apple,banana,orange )`",
+      "codeBlocks": [
+        "<?php\n$str = \"apple,banana,orange\";\n\n// limitナシ\n$arr1 = explode(\",\", $str);\nprint_r($arr1);\n\necho \"<hr>\";\n\n// limitアリ\n$arr2 = explode(\",\", $str, 2);\nprint_r($arr2);\n\necho \"<hr>\";\n\n// 区切り文字が無い\n$arr3 = explode(\":\", $str);\nprint_r($arr3);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■implode関数\nimplode関数は、配列の各要素を指定の文字列で連結して、1つの文字列を返します。\n\n・構文\nimplode( glue, piecies )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| glue | 連結文字列 |\n| piecies | 連結したい文字列の配列 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 配列の要素を、glue文字列で連結した文字列を返します。 |",
+      "codeBlocks": [
+        "implode( glue, piecies )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "12-2. 文字列関数",
+      "heading": "12. 2. 文字列関数",
+      "text": "■implode関数の例\nSample48.php\n[図解] Sample48.php の実行結果として、区切り線（hr）を挟んで「aaa-bbb-ccc」「aaabbbccc」が表示される。",
+      "codeBlocks": [
+        "<?php\n$arr = [\"aaa\", \"bbb\", \"ccc\"];\n\n// ハイフンで連結\n$str1 = implode(\"-\", $arr);\necho $str1;\necho \"<hr>\";\n\n// そのまま連結(空文字列で連結)\n$str2 = implode(\"\", $arr);\necho $str2;\necho \"<hr>\";\n\n// できるけど公式ドキュメントでは非推奨\n// $str3 = implode($arr, \"-\");\n// echo $str3;\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p12.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "12-2. 文字列関数",
+      "pageCount": 12,
+      "slides": [
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p01.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p02.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p03.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p04.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p05.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p06.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p07.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p08.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p09.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p10.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p11.png",
+        "raw/lamp-basics/slides/12-02-string-functions/12-02-12-2-p12.png"
+      ]
+    }
+  ],
+  "slideCount": 12,
+  "fullText": "12. PHPプログラミング (2)\n12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。\n\n12. 2. 文字列関数\n■strlen関数\nstrlen関数は、文字列の長さを調べる際に使用します。\n\n・構文\nstrlen ( string )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| string | 長さを調べる文字列 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 引数 string の文字列の長さを、バイト数で返します。バイト数を返すので、半角は1文字1バイト、全角は1文字2バイトです。 |\n\n※サンプルは、Sample42.php があるので割愛。\n\n【補足】 バイト数ではなく、文字数で調べる場合には mb_strlen関数を使います。\nstrlen ( string )\n\n12. 2. 文字列関数\n■strstr関数\nstrstr関数は、文字列が最初に現れる位置を検索する関数で、文字列の中に特定の文字列が含まれているかの確認にも使用します。\n\n・構文\nstrstr ( haystack, needle, [before_needle] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| haystack | 元の文字列 |\n| needle | 検索する文字列 |\n| before_needle | デフォルト false。trueにすると、戻り値が、haystack の中で最初に needle があらわれる箇所より前の部分となる。（省略可能） |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | haystack の中で、needleが最初に現れる位置以降の文字列を返します。needleが見つからない場合は、false を返します。 |\n\n【補足】 似ている関数に strpos関数がある。マルチバイト文字の検索はmb_strstr関数。\nstrstr ( haystack, needle, [before_needle] )\n\n12. 2. 文字列関数\n■strstr関数の例\nSample44.php\n[図解] Sample44.php の実行結果として「ドメインは【@example.com】です」と表示される。\n\n★2行目の$emailの値や、3行目の検索文字列を変えて試してみましょう。\n<?php\n$email = \"sample@example.com\";\n$domain = strstr($email, \"@\");\nif ($domain !== false) {\n    echo \"ドメインは【{$domain}】です\";\n} else {\n    echo \"ドメイン情報が見つかりません\";\n}\n?>\n\n12. 2. 文字列関数\n■substr関数\nsubstr関数は、文字列の一部を返す関数です。\n\n・構文\nsubstr ( string, start, [length] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| string | 元の文字列。 |\n| start | 正 ⇒ string の 0 から数えて start番目から始まる文字列を返す。負 ⇒ string の後ろから数えて、start番目から始まる文字列を返す。 |\n| length | 正 ⇒ start から length文字数分返す。負 ⇒ string の終端から、文字数分が省略される。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | string の一部を返す。失敗した場合は false を返す。 |\n\n【補足】 バイト数ではなく、文字数で調べる場合には mb_substr関数を使います。\nsubstr ( string, start, [length] )\n\n12. 2. 文字列関数\n■substr関数の例\nSample45.php\n[図解] Sample45.php の実行結果として、区切り線（hr）を挟んで「efghijk」「efg」「hijk」が表示される。\n\n★第2引数や第3引数の値を変えて試してみましょう。\n\n【補足】\nstart は、string の1文字目を「0」としてカウントしているので、3行目の様に第2引数に4を指定すると、前から5番目の「e」が開始位置となります。\n<?php\n$str = \"abcdefghijk\";\necho substr($str, 4);\necho \"<hr>\";\necho substr($str, 4, 3);\necho \"<hr>\";\necho substr($str, -4);\n?>\n\n12. 2. 文字列関数\n■str_replace関数\nstr_replace関数は、文字列を置換する関数です。\n\n・構文\nstr_replace ( search, replace, subject, [count] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| search | 検索する値 |\n| replace | 見つかった search を置き換える値 |\n| subject | 置換対象となる文字列 |\n| count | 置換した箇所の個数が格納される。変数を渡す |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 置換後の文字列を返す |\n\n【補足】\n配列に対しても使用できますが、stringでの説明としています。\nstr_replace ( search, replace, subject, [count] )\n\n12. 2. 文字列関数\n■str_replace関数の例\nSample46.php\n[図解] Sample46.php の実行結果として、区切り線（hr）を挟んで「abc-def-ghi」「abcdefghi（改行）2」「Array ( [0] => apple [1] => melon [2] => orange )」が表示される。\n<?php\n// 基本の使い方\n$a = str_replace(\"_\", \"-\", \"abc_def_ghi\");\necho $a;\n\necho \"<hr>\";\n// countを使う例\n$b = str_replace(\"_\", \"\", \"abc_def_ghi\", $count);\necho $b;\necho \"<br>\\n\";\necho $count;\n\necho \"<hr>\";\n// 配列を使う例\n$b = str_replace(\"banana\", \"melon\", [\"apple\", \"banana\", \"orange\"]);\nprint_r($b);\n?>\n\n12. 2. 文字列関数\n■explode関数\nexplode関数は、文字列を指定の文字列で分割した配列を返します。\n\n・構文\nexplode( delimiter, string, [limit] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| delimiter | 区切り文字列。 |\n| string | 入力文字列。 |\n| limit | 配列の要素数を指定します。最後の要素には、string の残りの文字列が全て含まれます。（省略可能） |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | array |\n| 値の説明 | string の内容を delimiter で分割した文字列の配列を返します。 |\nexplode( delimiter, string, [limit] )\n\n12. 2. 文字列関数\n■explode関数の例\nSample47.php\n[図解] Sample47.php の実行結果として、区切り線（hr）を挟んで以下が表示される：\n- limitナシ: `Array ( [0] => apple [1] => banana [2] => orange )`\n- limitアリ (2): `Array ( [0] => apple [1] => banana,orange )`\n- 区切り文字が無い (\":\"): `Array ( [0] => apple,banana,orange )`\n<?php\n$str = \"apple,banana,orange\";\n\n// limitナシ\n$arr1 = explode(\",\", $str);\nprint_r($arr1);\n\necho \"<hr>\";\n\n// limitアリ\n$arr2 = explode(\",\", $str, 2);\nprint_r($arr2);\n\necho \"<hr>\";\n\n// 区切り文字が無い\n$arr3 = explode(\":\", $str);\nprint_r($arr3);\n?>\n\n12. 2. 文字列関数\n■implode関数\nimplode関数は、配列の各要素を指定の文字列で連結して、1つの文字列を返します。\n\n・構文\nimplode( glue, piecies )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| glue | 連結文字列 |\n| piecies | 連結したい文字列の配列 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 配列の要素を、glue文字列で連結した文字列を返します。 |\nimplode( glue, piecies )\n\n12. 2. 文字列関数\n■implode関数の例\nSample48.php\n[図解] Sample48.php の実行結果として、区切り線（hr）を挟んで「aaa-bbb-ccc」「aaabbbccc」が表示される。\n<?php\n$arr = [\"aaa\", \"bbb\", \"ccc\"];\n\n// ハイフンで連結\n$str1 = implode(\"-\", $arr);\necho $str1;\necho \"<hr>\";\n\n// そのまま連結(空文字列で連結)\n$str2 = implode(\"\", $arr);\necho $str2;\necho \"<hr>\";\n\n// できるけど公式ドキュメントでは非推奨\n// $str3 = implode($arr, \"-\");\n// echo $str3;\n?>",
+  "studyMeta": {
+    "summary": "PHPで頻繁に使われる基本的な文字列操作関数（strlen, strstr, substr, str_replace, explode, implode）の構文・引数・戻り値と実例を学ぶ単元です。長さの取得、検索、部分切り出し、置換、区切り文字での配列分割、配列要素の文字列連結まで一通り扱います。マルチバイト文字を扱う場合の `mb_*` 関数についても補足されています。",
+    "keyPoints": [
+      "strlen() は文字列の長さをバイト数で返す（文字数で調べる場合は mb_strlen() を使用）",
+      "strstr() は指定文字列が最初に現れる位置以降の文字列を返し、見つからない場合は false を返す",
+      "substr() は開始位置（0始まり、負の値で末尾から）と長さで文字列の一部を切り出す",
+      "str_replace() は検索文字列を置換文字列に置き換え、第4引数に置換回数を格納でき、配列にも使える",
+      "explode() は区切り文字列で文字列を分割して配列を返し、limit で要素数の上限を指定できる",
+      "implode() は配列の各要素を指定の連結文字列でつないで1つの文字列にする"
+    ],
+    "terms": [
+      {
+        "term": "strlen()",
+        "meaning": "文字列の長さをバイト数で返す関数。文字数で数える場合は mb_strlen() を使用する。"
+      },
+      {
+        "term": "mb_strlen()",
+        "meaning": "マルチバイト文字列（日本語など）の文字数を調べる関数。"
+      },
+      {
+        "term": "strstr()",
+        "meaning": "文字列の中で指定文字列が最初に現れる位置以降を返す関数。見つからない場合は false。"
+      },
+      {
+        "term": "substr()",
+        "meaning": "文字列の開始位置（0始まり）と長さから一部を切り出して返す関数。マルチバイト対応は mb_substr()。"
+      },
+      {
+        "term": "str_replace()",
+        "meaning": "対象文字列（または配列）内の検索文字列を指定の文字列に置換する関数。"
+      },
+      {
+        "term": "explode()",
+        "meaning": "文字列を指定の区切り文字列（delimiter）で分割し、配列として返す関数。"
+      },
+      {
+        "term": "implode()",
+        "meaning": "配列の各要素を指定の連結文字列（glue）で連結し、1つの文字列として返す関数。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "`$str = \"abcdefghijk\"; echo substr($str, 4, 3);` の実行結果として正しいものはどれか？",
+        "choices": [
+          "A. efg",
+          "B. def",
+          "C. efgh",
+          "D. hijk"
+        ],
+        "answer": "A. efg",
+        "explanation": "substrの開始位置は0から数えるため、4は5文字目の 'e' を指します。そこから3文字分なので 'efg' となります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "カンマ区切りの文字列を配列に分割するには [ ____ ] 関数を使い、逆に配列の要素を指定文字で連結して1つの文字列にするには implode 関数を使う。",
+        "answer": "explode",
+        "explanation": "explode(delimiter, string) は文字列を配列に分割し、implode(glue, pieces) は配列を文字列に連結します。"
+      },
+      {
+        "type": "選択",
+        "question": "`str_replace(\"_\", \"\", \"abc_def_ghi\", $count);` を実行した後の `$count` の値として正しいものはどれか？",
+        "choices": [
+          "A. 2",
+          "B. 3",
+          "C. 9",
+          "D. 11"
+        ],
+        "answer": "A. 2",
+        "explanation": "str_replace の第4引数には置換が行われた箇所の個数が格納されます。\"_\" は2箇所あるため 2 になります。"
+      },
+      {
+        "type": "選択",
+        "question": "日本語などのマルチバイト文字列の「文字数」を正確に調べたいときに使う関数はどれか？",
+        "choices": [
+          "A. mb_strlen()",
+          "B. strlen()",
+          "C. strstr()",
+          "D. substr()"
+        ],
+        "answer": "A. mb_strlen()",
+        "explanation": "strlen() はバイト数を返すため、マルチバイト文字の文字数を調べる場合は mb_strlen() を使用します。"
+      },
+      {
+        "type": "記述",
+        "question": "`explode(\",\", \"apple,banana,orange\", 2)` の戻り値の配列の要素 [1] に入る文字列を答えよ。",
+        "answer": "banana,orange",
+        "explanation": "limit に 2 を指定すると要素数が2に制限され、最後の要素に残り全ての文字列（banana,orange）が入ります。"
+      }
+    ]
+  }
+}

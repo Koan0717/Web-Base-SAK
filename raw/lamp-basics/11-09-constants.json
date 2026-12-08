@@ -1,0 +1,125 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    5
+  ],
+  "unitId": "11-9",
+  "unitTitle": "11-9. 定数",
+  "unitSlug": "11-09-constants",
+  "fetchedAt": "2026-12-08T07:55:13.238Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "11-9. 定数",
+      "heading": "11. PHPプログラミング（1）",
+      "text": "11.1. PHPの基本文法\n11.2. 変数と演算子①\n11.3. データ型とデバッグ関数\n11.4. 変数と配列\n11.5. 変数と演算子②\n11.6. 制御構造\n11.7. その他の演算子\n11.8. 定義済み変数とGET・POST\n11.9. 定数\n11.10. 外部ファイルの読み込み\n\n【学習内容】\nPHPの基本的な記述・構造について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "11-9. 定数",
+      "heading": "11.9. 定数 - PHPでの定数・定数名の命名規則",
+      "text": "■PHPでの定数\n定数は、変数と似ていますが、値を書き換えられないところが違います。PHPで定数を用いる場合は、define関数を使って宣言しなくてはなりません。\ndefine(\"定数名\",\"値\");\n注意すべきことは、定数には「$」が前につかないことです。これは、宣言するときだけでなく、参照するときも同じです。\n\n■定数名の命名規則\nPHPにおける定数の命名規則については、以下のようなものがあります。\n①定数には、アルファベット、数字を使用できる。\n②定数にアルファベットを使った場合には、大文字と小文字は区別される。\n③最初の文字は、アルファベットでなくてはならない。\n※定数名には数字と文字が使えますが、_（アンダーバー）以外の記号は使えません。",
+      "codeBlocks": [
+        "define(\"定数名\",\"値\");"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "11-9. 定数",
+      "heading": "11.9. 定数 - 定数の例",
+      "text": "■定数の例\nSample39.php では MIN_VALUE (0.00) と MAX_VALUE (99.99) を定数として定義し、$num = 100 が範囲外であることを判定している。\nSample40.php では配列を定数 PLANETS として定義し、foreach で水星〜海王星を出力している。",
+      "codeBlocks": [
+        "<?php\n// Sample39.php\ndefine(\"MIN_VALUE\", 0.00);\ndefine(\"MAX_VALUE\", 99.99);\n\n$num = 100;\nif ($num < MIN_VALUE || $num > MAX_VALUE) {\n    echo \"有効な範囲外の値です\";\n}\n?>",
+        "<?php\n// Sample40.php\ndefine(\"PLANETS\", [\"水星\",\"金星\",\"地球\",\"火星\",\"木星\",\"土星\",\"天王星\",\"海王星\"]);\n\nforeach (PLANETS as $name) {\n    echo $name.\"<br>\\n\";\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "11-9. 定数",
+      "heading": "11.9. 定数 - 定義済み定数",
+      "text": "■定義済み定数\n定義済み定数とは、PHPによってあらかじめ定義されている定数の事です。define()関数で宣言しなくても使えます。\n以下は、定義済み定数の一覧（一部）となります。\n\n- PHP_OS：PHPパーサーを実行中のOS名称\n- PHP_VERSION：使用中のPHPのバージョン\n- TRUE：真を表す\n- FALSE：偽を表す\n- E_ERROR：構文エラー以外のエラーを定義します\n- E_WARNING：誤りがあるものの、実行は可能である場合の続行条件を定義します\n- E_PARSE：不正な構文によりパーサーの処理が中断した状態\n- E_NOTICE：上記以外の何かが起きた状態\n- E_ALL：全てのE_ではじまる定数が含まれる\n\n注：E_がつく定数は、エラーレポートレベルを設定するために、通常error_reporting関数とともに使用される。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "11-9. 定数",
+      "heading": "11.9. 定数 - マジック定数",
+      "text": "■マジック定数\nマジック定数とは、PHPですでに定義されている定数のうち使われ方によって変化する定数を指します。\nこの定数は、大文字・小文字を区別しません。\n定数名の左右にあるアンダーバー「_」は2つ繋がってます。「アンダーバー×2 名前 アンダーバー×2」です。\n\nマジック定数一覧：\n- __FILE__：処理中のファイル名。includeされている場合は、そのファイル名となる\n- __DIR__：そのファイルの存在するディレクトリ。dirname(__FILE__)と同じ。（PHP5.3.0で追加）\n- __LINE__：処理中の行番号。includeファイルを処理中の場合は、そのファイルでの行番号となる\n- __FUNCTION__：関数名（PHP4.3.0で追加）\n- __CLASS__：クラス名（PHP4.3.0で追加）\n- __METHOD__：クラスのメソッド名（PHP5.0.0で追加）\n- __NAMESPACE__：現在の名前空間の名前。（PHP5.3.0で追加）\n- __TRAIT__：トレイト名。宣言された名前空間も含む。（PHP5.4.0で追加）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p05.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "11-9. 定数",
+      "pageCount": 5,
+      "slides": [
+        "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p01.png",
+        "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p02.png",
+        "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p03.png",
+        "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p04.png",
+        "raw/lamp-basics/slides/11-09-constants/11-09-11-9-p05.png"
+      ]
+    }
+  ],
+  "slideCount": 5,
+  "fullText": "11.9. 定数\n\n■PHPでの定数と命名規則\n定数は値を書き換えられない点で変数と異なり、define(\"定数名\", 値); で宣言する。宣言・参照ともに先頭に「$」を付けない。英数字と「_」が使え、大文字小文字を区別し、先頭は英字とする。配列も定数に定義可能。\n\n■定義済み定数\nPHPにあらかじめ用意された定数（PHP_OS、PHP_VERSION、TRUE、FALSE、E_ERROR、E_WARNING、E_PARSE、E_NOTICE、E_ALL など）。E_系は error_reporting 関数とともに使う。\n\n■マジック定数\n使われる場所によって値が変化する定数（大文字・小文字を区別しない）。__FILE__、__DIR__、__LINE__、__FUNCTION__、__CLASS__、__METHOD__、__NAMESPACE__、__TRAIT__ がある。",
+  "studyMeta": {
+    "summary": "PHPで値を書き換えられない「定数」をdefine()関数で宣言・参照する方法（先頭に$を付けないルールや命名規則、配列の定数定義）と、PHPにあらかじめ用意されている定義済み定数（PHP_VERSION、E_ALLなど）および記述位置に応じて値が変わるマジック定数（__FILE__、__DIR__、__LINE__など）を学びます。",
+    "keyPoints": [
+      "定数は一度定義すると値を書き換えられず、define(\"定数名\", 値); で宣言する。",
+      "定数は宣言時も参照時も先頭に「$」を付けない。",
+      "定数名には英数字とアンダースコア「_」が使え、大文字と小文字が区別される。",
+      "define() を使うと配列も定数として定義できる。",
+      "PHP_OS、PHP_VERSION、E_ERROR、E_ALL などの定義済み定数は宣言なしで利用できる。",
+      "マジック定数（__FILE__、__DIR__、__LINE__ など）は左右にアンダースコア2つを付け、記述場所に応じて値が変化し、大文字小文字を区別しない。"
+    ],
+    "terms": [
+      { "term": "定数", "meaning": "一度定義すると値を変更できない識別子。変数と違い先頭に「$」を付けない。" },
+      { "term": "define()", "meaning": "PHPで定数を宣言するための関数。構文は define(\"定数名\", 値);。" },
+      { "term": "定義済み定数", "meaning": "PHPにあらかじめ用意されている定数（PHP_OS、PHP_VERSION、TRUE、FALSE、E_ALLなど）。" },
+      { "term": "マジック定数", "meaning": "記述されたファイル・行・関数など使われ方によって値が変化する特殊な定義済み定数。大文字小文字を区別しない。" },
+      { "term": "__FILE__ / __DIR__ / __LINE__", "meaning": "処理中のファイル名、そのファイルが存在するディレクトリ、処理中の行番号を表すマジック定数。" }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "PHPの定数に関する説明として正しいものはどれか。",
+        "choices": [
+          "A. 参照するときだけ先頭に「$」を付ける",
+          "B. 宣言時も参照時も先頭に「$」を付けない",
+          "C. プログラムの途中で何度でも値を書き換えられる",
+          "D. 配列を定数として定義することはできない"
+        ],
+        "answer": "B. 宣言時も参照時も先頭に「$」を付けない",
+        "explanation": "定数は変数と異なり、define() での宣言時も参照時も先頭に「$」を付けず、値の書き換えもできません。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "処理中のファイルの存在するディレクトリを取得するマジック定数は [ ____ ] である。",
+        "answer": "__DIR__",
+        "explanation": "__DIR__ は dirname(__FILE__) と同じで、そのファイルが存在するディレクトリパスを表します。"
+      },
+      {
+        "type": "選択",
+        "question": "PHPのマジック定数（__FILE__ など）の特徴として正しいものはどれか。",
+        "choices": [
+          "A. 大文字と小文字を区別しない",
+          "B. 左右のアンダースコアは1つずつである",
+          "C. 使う前に define() で宣言する必要がある",
+          "D. 常に同じ固定値を返す"
+        ],
+        "answer": "A. 大文字と小文字を区別しない",
+        "explanation": "マジック定数は左右にアンダースコアを2つずつ付け、大文字・小文字を区別せず、使われる場所によって値が変化します。"
+      }
+    ]
+  }
+}

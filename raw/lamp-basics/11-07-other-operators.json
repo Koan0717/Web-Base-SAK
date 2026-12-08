@@ -1,0 +1,143 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    5
+  ],
+  "unitId": "11-7",
+  "unitTitle": "11-7. その他の演算子",
+  "unitSlug": "11-07-other-operators",
+  "fetchedAt": "2026-12-08T07:54:05.940Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "11-7. その他の演算子",
+      "heading": "11. PHPプログラミング（1）",
+      "text": "11.1. PHPの基本文法\n11.2. 変数と演算子①\n11.3. データ型とデバッグ関数\n11.4. 変数と配列\n11.5. 変数と演算子②\n11.6. 制御構造\n11.7. その他の演算子\n11.8. 定義済み変数とGET・POST\n11.9. 定数\n11.10. 外部ファイルの読み込み\n\n【学習内容】\nPHPの基本的な記述・構造について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "11-7. その他の演算子",
+      "heading": "11.7. その他の演算子 - 3項演算子",
+      "text": "■3項演算子\n条件式がTRUEの場合は式1を、FALSEの場合は式2を値とします。\n構文 → (条件式) ? (式1) : (式2)\n[図解] Sample31.php で $num = 10; に対して $num > 5 ? \"5より大きい\" : \"5以下\" を実行すると「5より大きい」と表示される。",
+      "codeBlocks": [
+        "<?php\n// Sample31.php\n$num = 10;\necho $num > 5 ? \"5より大きい\" : \"5以下\";\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "11-7. その他の演算子",
+      "heading": "11.7. その他の演算子 - エラー制御演算子",
+      "text": "■エラー制御演算子\nアット「@」で表され、エラーの出力を制御する事のできる演算子です。\nPHPの式の前につけるとその式で発生したエラーは無視され出力されません。\nPHPでは親切にエラーメッセージを出力するが、この出力が逆に邪魔になる時があるため、そのような時に@演算子でエラーの制御をすると便利です。\n@演算子は変数、関数、include()コール、定数などの式の前には付けることができますが、クラスや関数の定義、ifやforeachなどの条件構造の前につけることができません。\n\nSample32.php の例：2行目のような対象のファイルが存在しない場合や、3行目のようなGETリクエストの値が無い際のエラー表示を制御しています。",
+      "codeBlocks": [
+        "<?php\n// Sample32.php\n$my_file = @file('non_existent_file');\n$value = @$_GET[\"key\"];\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "11-7. その他の演算子",
+      "heading": "11.7. その他の演算子 - 実行演算子",
+      "text": "■実行演算子\n実行演算子としてバッククォートをサポートします。\nバッククォート演算子の使用は shell_exec関数と等価です。\n[図解] Sample33.php（Windowsの場合）で $list=`dir /b`; を実行して var_dump($list); すると、フォルダ内のファイル一覧が文字列として出力される。Linuxの場合は $list=`ls`; に変える。",
+      "codeBlocks": [
+        "<?php\n// Sample33.php (Windowsの場合)\n$list=`dir /b`;\nvar_dump($list);\n?>",
+        "$list=`ls`;"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "11-7. その他の演算子",
+      "heading": "11.7. その他の演算子 - 配列演算子",
+      "text": "■配列演算子\n配列演算子には結合演算子と比較演算子があります。\n\n配列演算子一覧：\n- $a + $b（結合）：$a および $b を結合する。\n- $a == $b（同等）：$a および $b のキー/値のペアが等しい場合に TRUE。\n- $a === $b（同一）：$a および $b のキー/値のペアが等しく、その並び順が等しく、かつデータ型も等しい場合に TRUE。\n- $a != $b（等しくない）：$a が $b と等しくない場合に TRUE。\n- $a <> $b（等しくない）：$a が $b と等しくない場合に TRUE。\n- $a !== $b（同一でない）：$a が $b と同一でない場合に TRUE。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "11-7. その他の演算子",
+      "heading": "11.7. その他の演算子 - 配列演算子（比較演算子の例）",
+      "text": "■配列演算子\n比較演算子の例（Sample34.php）。\n[図解] $a = [\"a\"=>\"みかん\", \"b\"=>\"りんご\"]; $b = [\"b\"=>\"りんご\", \"a\"=>\"みかん\"]; の場合、キー/値のペアは等しいため $a == $b は bool(true) になるが、並び順が異なるため $a === $b は bool(false) になる。",
+      "codeBlocks": [
+        "<?php\n// Sample34.php\n$a = [\"a\"=>\"みかん\", \"b\"=>\"りんご\"];\n$b = [\"b\"=>\"りんご\", \"a\"=>\"みかん\"];\n\nvar_dump($a == $b);\necho \"<hr>\";\nvar_dump($a === $b);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "11-7. その他の演算子",
+      "heading": "11.7. その他の演算子 - 配列演算子（結合演算子の例）",
+      "text": "■配列演算子\n結合演算子の例（Sample35.php）。\n[図解] 同じキーが存在する場合、左辺の配列の値が優先される。\n$a + $b の結果：Array ( [a] => apple [b] => banana [c] => cherry )\n$b + $a の結果：Array ( [a] => orange [b] => strawberry [c] => cherry )",
+      "codeBlocks": [
+        "<?php\n// Sample35.php\n$a = [\"a\"=>\"apple\", \"b\"=>\"banana\"];\n$b = [\"a\"=>\"orange\", \"b\"=>\"strawberry\", \"c\"=>\"cherry\"];\n\n$c = $a + $b;\nprint_r($c);\n\necho \"<hr>\";\n\n$c = $b + $a;\nprint_r($c);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p07.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "11-7. その他の演算子",
+      "pageCount": 7,
+      "slides": [
+        "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p01.png",
+        "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p02.png",
+        "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p03.png",
+        "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p04.png",
+        "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p05.png",
+        "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p06.png",
+        "raw/lamp-basics/slides/11-07-other-operators/11-07-11-7-p07.png"
+      ]
+    }
+  ],
+  "slideCount": 7,
+  "fullText": "11.7. その他の演算子\n\n■3項演算子\n(条件式) ? (式1) : (式2) の形式で、条件式がTRUEなら式1、FALSEなら式2を返す。\n\n■エラー制御演算子 (@)\n式の前に付けるとその式で発生したエラー出力を無視する。変数・関数・include()・定数などの前に付けられるが、ifやforeach、クラス・関数定義の前には付けられない。\n\n■実行演算子 (バッククォート ` `)\nシェルコマンドを実行する演算子で、shell_exec関数と等価。\n\n■配列演算子\n+（結合：重複キーは左辺が優先）、==（同等：キー/値のペアが一致）、===（同一：キー/値・並び順・データ型がすべて一致）、!= / <>（等しくない）、!==（同一でない）。",
+  "studyMeta": {
+    "summary": "PHPの特殊な演算子として、条件に応じて値を返す3項演算子（? :）、エラー出力を抑制するエラー制御演算子（@）、シェルコマンドを実行する実行演算子（バッククォート）、および配列同士の結合や比較を行う配列演算子（+, ==, === など）の動作を学びます。",
+    "keyPoints": [
+      "3項演算子「(条件式) ? (式1) : (式2)」は、条件がTRUEなら式1、FALSEなら式2を返す。",
+      "エラー制御演算子「@」を式の前に付けると、その式で発生するエラー出力を抑制できる（ifや関数定義の前には付けられない）。",
+      "実行演算子（バッククォート `コマンド`）はシェルコマンドを実行し、shell_exec関数と等価である。",
+      "配列の比較において「==」はキー/値のペアが同じならTRUE、「===」は並び順とデータ型まで一致しないとTRUEにならない。",
+      "配列の結合演算子「+」で同じキーが重複した場合、左辺の配列の値が優先して残る。"
+    ],
+    "terms": [
+      { "term": "3項演算子 (? :)", "meaning": "条件式がTRUEなら式1、FALSEなら式2を返す簡潔な条件分岐演算子。" },
+      { "term": "エラー制御演算子 (@)", "meaning": "式の先頭に付けることで、その式から発生するエラーメッセージの出力を抑制する演算子。" },
+      { "term": "実行演算子 (` `)", "meaning": "バッククォートで囲んだ文字列をOSのシェルコマンドとして実行する演算子。shell_exec() と等価。" },
+      { "term": "配列結合演算子 (+)", "meaning": "2つの配列を結合する演算子。キーが重複した場合は左辺の要素が優先される。" },
+      { "term": "配列の同一比較 (===)", "meaning": "2つの配列のキー/値のペアだけでなく、要素の並び順とデータ型まですべて一致するときに TRUE を返す比較。" }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "$a = [\"a\"=>\"みかん\", \"b\"=>\"りんご\"]; $b = [\"b\"=>\"りんご\", \"a\"=>\"みかん\"]; のとき、$a == $b と $a === $b の結果はそれぞれどうなるか。",
+        "choices": [
+          "A. 両方 TRUE",
+          "B. == は TRUE、=== は FALSE",
+          "C. == は FALSE、=== は TRUE",
+          "D. 両方 FALSE"
+        ],
+        "answer": "B. == は TRUE、=== は FALSE",
+        "explanation": "キーと値のペアは同じなので == は TRUE になりますが、並び順が異なるため === は FALSE になります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "PHPで式の前に付けることでエラーメッセージの出力を抑制できる演算子は [ ____ ] である。",
+        "answer": "@",
+        "explanation": "エラー制御演算子「@」は変数や関数呼び出しなどの前に付けてエラー出力を抑制します。"
+      },
+      {
+        "type": "選択",
+        "question": "バッククォートによる実行演算子と等価なPHP関数はどれか。",
+        "choices": ["A. var_dump()", "B. shell_exec()", "C. file()", "D. include()"],
+        "answer": "B. shell_exec()",
+        "explanation": "バッククォート（`dir /b` や `ls`）による実行演算子は shell_exec 関数と等価です。"
+      }
+    ]
+  }
+}

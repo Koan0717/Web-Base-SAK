@@ -1,0 +1,340 @@
+{
+  "book": "HTML/CSS講座 基礎",
+  "bookSlug": "html-css-basics",
+  "syllabusRef": "HTML/CSS基礎講座",
+  "lessonNumbers": [
+    2
+  ],
+  "unitId": "2-1",
+  "unitTitle": "2-1. HTMLとは",
+  "unitSlug": "02-01-what-is-html",
+  "fetchedAt": "2026-12-08T08:06:54.302Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "今回の内容",
+      "text": "・HTMLの基本\n・HTMLの構造",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは",
+      "text": "・HTMLの基本（今回のトピック）\n・HTMLの構造",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの基本",
+      "text": "HTML (HyperText Markup Language) は、ウェブページを作成するためのマークアップ言語です。\nウェブブラウザが表示するテキスト・画像・リンク・フォームなどのコンテンツを構造化し、ウェブページの基本的な枠組みを定義します。\n\nマークアップとは、テキストにタグや記号を追加して、構造や意味・表示形式を定義する手法です。\n特定のルールや規則に従ってテキストを装飾し、機械がテキストを解釈・処理できるようにします。\n\n[図解] `<p>HTMLはマークアップ言語</p>` の構成図。`<p>` が開始タグ、`</p>` が終了タグ、間のテキストがコンテンツ、全体が「要素」であることを示す。右側のPCイラストの吹き出しには「p要素は段落を示すから、『HTMLはマークアップ言語』は段落を表しているんだな」とある。",
+      "codeBlocks": [
+        "<p>HTMLはマークアップ言語</p>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの基本",
+      "text": "HTMLの主な特徴・機能として、以下のような点が挙げられます。\n\n1. 構造化\nHTMLは要素（タグ）を使って文書の構造を定義します。\n2. セマンティックな要素\n要素を使用して、ページの内容に意味を持たせます。\n検索エンジン最適化（SEO）やアクセシビリティの向上に役立ちます\n3. ハイパーテキスト\nHTMLの「H」は「ハイパーテキスト」を意味し、他のページやリソースへのリンク（a要素）を簡単に作成する機能を持っています。\n4. マルチメディアの埋め込み\n画像（img要素）・動画（video要素）・音声（audio要素）などをウェブページに埋め込めます。\n5. フォームの作成\nユーザーからの入力を受け取るためのフォーム（form要素）を作成し、配置できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの基本",
+      "text": "HTMLは、Webの誕生と共に始まり、現在に至るまで進化を続けています。\n\n【HTMLの歴史】\n・1989 / HTML原型：ティム・バーナーズ＝リーが初期のHTMLを提案\n・1991 / HTML Tags：最初のHTMLバージョンが公開\n・1995 / HTML 2.0：最初の正式な仕様・基本的な要素が標準化\n・1997 / HTML 3.2：スタイルシート・表・スクリプトのサポート\n・1999 / HTML 4.01：Strict・Transitional・Framesetの3モードをサポート\n・2000 / XHTML 1.0：XML準拠・厳密なシンタックスルール\n・2014 / HTML5：新セマンティック要素・マルチメディア・APIの強化\n・2019- / HTML Living Standard：継続的に更新される最新のHTML標準\n\nHTML5までは、W3Cによって策定されており、大規模な更新は行われませんでした。\nHTML Living Standardは、WHATWGにより管理され、技術の進化に合わせ変化し続けます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの基本",
+      "text": "以下はHTML5の主な特徴です。\n\n・セマンティックタグの追加\n新しい要素タグが追加され、文書の構造をより明確に定義できるようになりました。\n例として、<header>, <footer>, <article>, <section> などがあります。\n・新しいフォーム要素と属性\n<input>タグに新しいタイプ (email, url, date, range など) が追加されました。\nplaceholder属性やrequired属性なども追加されました。\n・マルチメディアサポート\n<audio>と<video>タグが導入され、音声や動画を直接埋め込むことができるようになりました。\n・CanvasとSVGのサポート\n<canvas>要素を使用して、動的なグラフィックスやゲームを描画することが可能になりました。\n・互換性とダウングレード\nHTML5は後方互換性を持ち、古いブラウザでもある程度表示可能なように設計されています。\nまた、古いHTMLコードもHTML5として動作します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの基本",
+      "text": "HTMLファイルの作成方法について確認します。\n① デスクトップや任意のフォルダに新規フォルダ・新規ファイルを作成する方法\n空白部分を右クリック、「新規作成」→「フォルダ」「テキストドキュメント」を選択\n\n② VSCodeを用いて、新規フォルダ・新規ファイルを作成する方法\nメニューよりフォルダを開き、下記の画像で囲った部分を選択します。\n\n[図解] VS Codeのエクスプローラー上部の「新しいファイル」「新しいフォルダ」アイコン、およびようこそ画面の「新しいファイル...」「ファイルを開く...」が赤枠で囲まれたスクリーンショット。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの基本",
+      "text": "通常のテキストファイルは.txtで保存されます。\nファイルの拡張子を.htmlとして保存すると、PCはそのファイルがHTMLファイルと認識します。\nHTMLファイルをダブルクリックで開くと、ブラウザが起動し閲覧できます。\n\n[図解] `sample.html` をダブルクリックするとブラウザが起動し `C:/Work/htdocs/sample.html` の内容（「HTMLファイルのサンプルです。」）が表示される流れ。\n\nコードを閲覧・編集する際は、ファイルを右クリックし、エディタで開きます。\n\n[図解] ファイルの右クリックメニューで「Code で開く」「プログラムから開く(H)」が赤枠で示されているスクリーンショット。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの基本",
+      "text": "本講座では、「C:\\Work」のディレクトリに「htdocs」というフォルダを作成し、HTML/CSSファイルをまとめていきます。（ディレクトリの場所やフォルダ名は、自由です。）\n\n[図解] Windowsエクスプローラーで `PC > OS (C:) > Work > htdocs` を開いた画面と、フォルダ構成図（`C:\\` → `Work` → `common` → `css` → `cssファイル`、および `Work` 配下に `htmlファイル`）。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは",
+      "text": "・HTMLの基本\n・HTMLの構造（今回のトピック）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "HTMLにおいては、HTML要素がWebページの構造を作成するための基本的な構成単位となります。\n各要素には開始タグと終了タグがあり、その中にコンテンツを含めることができます。\n\n[図解] 「マークアップ言語とは？」というテキストをタグで囲んだ3例：\n・`<p>マークアップ言語とは</p>` ⇒ 段落として表示\n・`<i>マークアップ言語とは</i>` ⇒ 斜体で表示\n・`<b>マークアップ言語とは</b>` ⇒ 太字で表示\n下部に `<p>マークアップ言語とは</p>` の分解図（開始タグ・終了タグ・コンテンツ・要素）。",
+      "codeBlocks": [
+        "<p>マークアップ言語とは</p>",
+        "<i>マークアップ言語とは</i>",
+        "<b>マークアップ言語とは</b>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "HTML文書の最初には、DOCTYPE（ドキュメントタイプ宣言）が記述されます。\n\nDOCTYPEは、その文書がどのバージョンのHTMLで書かれているかを示します。\nこれにより、ブラウザが文書を適切にレンダリングするための「モード」が決定します。",
+      "codeBlocks": [
+        "<!--HTML5のDOCTYPE書式-->\n<!DOCTYPE html>",
+        "<!-- HTML4以前のDOCTYPE書式-->\n<!-- HTML 4.01 Strict（厳格モード） -->\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\"\n  \"http://www.w3.org/TR/html4/strict.dtd\">"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "HTMLの基本構造は、以下の通りです。（ファイル名: frame.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n<head>\n  <title>ページのタイトル</title>\n</head>\n<body>\n  <h1>見出し1</h1>\n  <p>これは段落です。</p>\n</body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "実行結果：\n[図解] ブラウザで `C:/Work/htdocs/frame.html` を開いた画面。タブに「ページのタイトル」、画面内に大きく太字で「見出し1」、その下に通常文字で「これは段落です。」と表示されている。\n\nウェブページの基本構造を示しています。\n<!DOCTYPE html>でHTML5で書かれた文章であることを宣言し、<html>タグで全体を囲みます。\n<head>には、ページのタイトルを設定する（<title>など）が含まれています。\n<body>には、表示されるコンテンツとして見出し（<h1>）と段落（<p>）が定義されています。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p14.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "HTMLでは、「<!--」と「-->」で囲んだ部分をコメントとして扱います。\nコメントは、複数行で記述することもできます。（ファイル名: comment.html）",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n  <head>\n<title>コメントの使用例</title>\n  </head>\n  <body>\n    <!-- コメントを記述する例 -->\n    <p>コメントは画面に表示されません。</p>\n  </body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p15.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "実行結果：\n[図解] ブラウザで `C:/Work/htdocs/comment.html` を開いた画面。コメント部分は表示されず、「コメントは画面に表示されません。」のみが表示されている。\n\nHTML文書内でコメントを使用する方法の例を示しています。コメントは、コード内にメモや説明を追加するために使用され、ブラウザには表示されない情報です。\nコメントは、開発者同士のコミュニケーション・コードの説明・メモなどに使用されます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p16.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "HTMLのデバッグ方法を確認します。\nプログラムにおいて発生するエラーには、次の2種類があります\n\n① 構文エラー\nコード内のスペルミスなどによるエラーです。構文エラーでは、プログラムは実行できません。\n言語の構文に精通していてエラーメッセージの意味が理解できる場合、修正は比較的簡単です。\n\n② 論理エラー\n構文自体は正しいものの、コードが意図したとおりに動作しない場合に発生します。\nエラーメッセージが表示されないため、構文エラーよりも原因の特定が難しいです。\n\nHTMLは、構文エラーがあってもブラウザがそれを許容し、ページを表示し続けます。\nこれは、ブラウザが誤ったマークアップを解釈するルールを持っているためです。\nしたがって、HTMLの記述に多少のミスがあってもページは表示できますが、意図しない表示が発生してしまう可能性もあります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p17.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "以下は、意図的に誤った構文で記述しているコードです。\n短いコードであれば目視で原因を特定できますが、コードが長くなれば難しくなります。（ファイル名: debug.html）\n\n[図解] `debug.html` をブラウザで開いた画面。終了タグが欠けていたり入れ子構造が誤っていても、ブラウザ上では「このp要素は、終了タグがありません。入れ子構造が誤っています。」と表示されている。",
+      "codeBlocks": [
+        "<!DOCTYPE html>\n<html>\n  <head><title>誤った構文のHTML</title></head>\n  <body>\n    <p>このp要素は、終了タグがありません。\n    <strong>入れ子構造が<em>誤っています。</strong> </em>\n  </body>\n</html>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p18.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "開発者ツールを用いると、ソースタブで元の誤ったコードを確認し、要素タブでブラウザによって解釈・修正されたコードが確認できます。\n\n[図解] 上段は開発者ツールの「ソース（Sources）」タブで元の `debug.html` の誤ったコードを表示している画面。下段は「要素（Elements）」タブでブラウザが自動補正したDOMツリー（`</p>` の補完や `<strong>`・`<em>` の入れ子修正）を表示している画面。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p19.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "HTMLとは - HTMLの構造",
+      "text": "W3C によって管理されている「Markup Validation Service」では、HTMLが正しい構文で記述されているかを検証することができます。\n\n[図解] 「Nu Html Checker」のWeb画面スクリーンショット。テキスト入力欄に誤ったHTMLコードを入力して「Check」を押した結果、「Warning: Consider adding a lang attribute to the html start tag...」と「Error: End tag strong violates nesting rules.」の検証結果が表示されている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p20.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "2-1. HTMLとは",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n・HTML文書の最初には、DOCTYPE（ドキュメントタイプ宣言）が記述されます。\n・html要素 はページの全てのコンテンツを囲み、ルート要素とも呼ばれます。\n・head要素は、検索エンジン向けのキーワード・CSS・文字コードの宣言等を含みます。\n・meta要素は、文字の種類であるエンコーディングを指定します。\n・title要素は、ページのタイトルを設定します。これはブラウザのタブに表示されます。\n・body要素は、ページの主な内容を含みます。テキスト・画像・リンクなど、画面に表示される全ての要素がここに含まれます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p21.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "2-1. HTMLとは",
+      "pageCount": 21,
+      "slides": [
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p01.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p02.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p03.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p04.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p05.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p06.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p07.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p08.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p09.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p10.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p11.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p12.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p13.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p14.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p15.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p16.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p17.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p18.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p19.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p20.png",
+        "raw/html-css-basics/slides/02-01-what-is-html/02-01-2-1-html-p21.png"
+      ]
+    }
+  ],
+  "slideCount": 21,
+  "fullText": "今回の内容\n・HTMLの基本\n・HTMLの構造\n\nHTMLとは\n・HTMLの基本（今回のトピック）\n・HTMLの構造\n\nHTMLとは - HTMLの基本\nHTML (HyperText Markup Language) は、ウェブページを作成するためのマークアップ言語です。\nウェブブラウザが表示するテキスト・画像・リンク・フォームなどのコンテンツを構造化し、ウェブページの基本的な枠組みを定義します。\n\nマークアップとは、テキストにタグや記号を追加して、構造や意味・表示形式を定義する手法です。\n特定のルールや規則に従ってテキストを装飾し、機械がテキストを解釈・処理できるようにします。\n\n[図解] `<p>HTMLはマークアップ言語</p>` の構成図。`<p>` が開始タグ、`</p>` が終了タグ、間のテキストがコンテンツ、全体が「要素」であることを示す。右側のPCイラストの吹き出しには「p要素は段落を示すから、『HTMLはマークアップ言語』は段落を表しているんだな」とある。\n\n<p>HTMLはマークアップ言語</p>\n\nHTMLとは - HTMLの基本\nHTMLの主な特徴・機能として、以下のような点が挙げられます。\n\n1. 構造化\nHTMLは要素（タグ）を使って文書の構造を定義します。\n2. セマンティックな要素\n要素を使用して、ページの内容に意味を持たせます。\n検索エンジン最適化（SEO）やアクセシビリティの向上に役立ちます\n3. ハイパーテキスト\nHTMLの「H」は「ハイパーテキスト」を意味し、他のページやリソースへのリンク（a要素）を簡単に作成する機能を持っています。\n4. マルチメディアの埋め込み\n画像（img要素）・動画（video要素）・音声（audio要素）などをウェブページに埋め込めます。\n5. フォームの作成\nユーザーからの入力を受け取るためのフォーム（form要素）を作成し、配置できます。\n\nHTMLとは - HTMLの基本\nHTMLは、Webの誕生と共に始まり、現在に至るまで進化を続けています。\n\n【HTMLの歴史】\n・1989 / HTML原型：ティム・バーナーズ＝リーが初期のHTMLを提案\n・1991 / HTML Tags：最初のHTMLバージョンが公開\n・1995 / HTML 2.0：最初の正式な仕様・基本的な要素が標準化\n・1997 / HTML 3.2：スタイルシート・表・スクリプトのサポート\n・1999 / HTML 4.01：Strict・Transitional・Framesetの3モードをサポート\n・2000 / XHTML 1.0：XML準拠・厳密なシンタックスルール\n・2014 / HTML5：新セマンティック要素・マルチメディア・APIの強化\n・2019- / HTML Living Standard：継続的に更新される最新のHTML標準\n\nHTML5までは、W3Cによって策定されており、大規模な更新は行われませんでした。\nHTML Living Standardは、WHATWGにより管理され、技術の進化に合わせ変化し続けます。\n\nHTMLとは - HTMLの基本\n以下はHTML5の主な特徴です。\n\n・セマンティックタグの追加\n新しい要素タグが追加され、文書の構造をより明確に定義できるようになりました。\n例として、<header>, <footer>, <article>, <section> などがあります。\n・新しいフォーム要素と属性\n<input>タグに新しいタイプ (email, url, date, range など) が追加されました。\nplaceholder属性やrequired属性なども追加されました。\n・マルチメディアサポート\n<audio>と<video>タグが導入され、音声や動画を直接埋め込むことができるようになりました。\n・CanvasとSVGのサポート\n<canvas>要素を使用して、動的なグラフィックスやゲームを描画することが可能になりました。\n・互換性とダウングレード\nHTML5は後方互換性を持ち、古いブラウザでもある程度表示可能なように設計されています。\nまた、古いHTMLコードもHTML5として動作します。\n\nHTMLとは - HTMLの基本\nHTMLファイルの作成方法について確認します。\n① デスクトップや任意のフォルダに新規フォルダ・新規ファイルを作成する方法\n空白部分を右クリック、「新規作成」→「フォルダ」「テキストドキュメント」を選択\n\n② VSCodeを用いて、新規フォルダ・新規ファイルを作成する方法\nメニューよりフォルダを開き、下記の画像で囲った部分を選択します。\n\n[図解] VS Codeのエクスプローラー上部の「新しいファイル」「新しいフォルダ」アイコン、およびようこそ画面の「新しいファイル...」「ファイルを開く...」が赤枠で囲まれたスクリーンショット。\n\nHTMLとは - HTMLの基本\n通常のテキストファイルは.txtで保存されます。\nファイルの拡張子を.htmlとして保存すると、PCはそのファイルがHTMLファイルと認識します。\nHTMLファイルをダブルクリックで開くと、ブラウザが起動し閲覧できます。\n\n[図解] `sample.html` をダブルクリックするとブラウザが起動し `C:/Work/htdocs/sample.html` の内容（「HTMLファイルのサンプルです。」）が表示される流れ。\n\nコードを閲覧・編集する際は、ファイルを右クリックし、エディタで開きます。\n\n[図解] ファイルの右クリックメニューで「Code で開く」「プログラムから開く(H)」が赤枠で示されているスクリーンショット。\n\nHTMLとは - HTMLの基本\n本講座では、「C:\\Work」のディレクトリに「htdocs」というフォルダを作成し、HTML/CSSファイルをまとめていきます。（ディレクトリの場所やフォルダ名は、自由です。）\n\n[図解] Windowsエクスプローラーで `PC > OS (C:) > Work > htdocs` を開いた画面と、フォルダ構成図（`C:\\` → `Work` → `common` → `css` → `cssファイル`、および `Work` 配下に `htmlファイル`）。\n\nHTMLとは\n・HTMLの基本\n・HTMLの構造（今回のトピック）\n\nHTMLとは - HTMLの構造\nHTMLにおいては、HTML要素がWebページの構造を作成するための基本的な構成単位となります。\n各要素には開始タグと終了タグがあり、その中にコンテンツを含めることができます。\n\n[図解] 「マークアップ言語とは？」というテキストをタグで囲んだ3例：\n・`<p>マークアップ言語とは</p>` ⇒ 段落として表示\n・`<i>マークアップ言語とは</i>` ⇒ 斜体で表示\n・`<b>マークアップ言語とは</b>` ⇒ 太字で表示\n下部に `<p>マークアップ言語とは</p>` の分解図（開始タグ・終了タグ・コンテンツ・要素）。\n\n<p>マークアップ言語とは</p>\n<i>マークアップ言語とは</i>\n<b>マークアップ言語とは</b>\n\nHTMLとは - HTMLの構造\nHTML文書の最初には、DOCTYPE（ドキュメントタイプ宣言）が記述されます。\n\nDOCTYPEは、その文書がどのバージョンのHTMLで書かれているかを示します。\nこれにより、ブラウザが文書を適切にレンダリングするための「モード」が決定します。\n\n<!--HTML5のDOCTYPE書式-->\n<!DOCTYPE html>\n\n<!-- HTML4以前のDOCTYPE書式-->\n<!-- HTML 4.01 Strict（厳格モード） -->\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\"\n  \"http://www.w3.org/TR/html4/strict.dtd\">\n\nHTMLとは - HTMLの構造\nHTMLの基本構造は、以下の通りです。（ファイル名: frame.html）\n\n<!DOCTYPE html>\n<html>\n<head>\n  <title>ページのタイトル</title>\n</head>\n<body>\n  <h1>見出し1</h1>\n  <p>これは段落です。</p>\n</body>\n</html>\n\nHTMLとは - HTMLの構造\n実行結果：\n[図解] ブラウザで `C:/Work/htdocs/frame.html` を開いた画面。タブに「ページのタイトル」、画面内に大きく太字で「見出し1」、その下に通常文字で「これは段落です。」と表示されている。\n\nウェブページの基本構造を示しています。\n<!DOCTYPE html>でHTML5で書かれた文章であることを宣言し、<html>タグで全体を囲みます。\n<head>には、ページのタイトルを設定する（<title>など）が含まれています。\n<body>には、表示されるコンテンツとして見出し（<h1>）と段落（<p>）が定義されています。\n\nHTMLとは - HTMLの構造\nHTMLでは、「<!--」と「-->」で囲んだ部分をコメントとして扱います。\nコメントは、複数行で記述することもできます。（ファイル名: comment.html）\n\n<!DOCTYPE html>\n<html>\n  <head>\n<title>コメントの使用例</title>\n  </head>\n  <body>\n    <!-- コメントを記述する例 -->\n    <p>コメントは画面に表示されません。</p>\n  </body>\n</html>\n\nHTMLとは - HTMLの構造\n実行結果：\n[図解] ブラウザで `C:/Work/htdocs/comment.html` を開いた画面。コメント部分は表示されず、「コメントは画面に表示されません。」のみが表示されている。\n\nHTML文書内でコメントを使用する方法の例を示しています。コメントは、コード内にメモや説明を追加するために使用され、ブラウザには表示されない情報です。\nコメントは、開発者同士のコミュニケーション・コードの説明・メモなどに使用されます。\n\nHTMLとは - HTMLの構造\nHTMLのデバッグ方法を確認します。\nプログラムにおいて発生するエラーには、次の2種類があります\n\n① 構文エラー\nコード内のスペルミスなどによるエラーです。構文エラーでは、プログラムは実行できません。\n言語の構文に精通していてエラーメッセージの意味が理解できる場合、修正は比較的簡単です。\n\n② 論理エラー\n構文自体は正しいものの、コードが意図したとおりに動作しない場合に発生します。\nエラーメッセージが表示されないため、構文エラーよりも原因の特定が難しいです。\n\nHTMLは、構文エラーがあってもブラウザがそれを許容し、ページを表示し続けます。\nこれは、ブラウザが誤ったマークアップを解釈するルールを持っているためです。\nしたがって、HTMLの記述に多少のミスがあってもページは表示できますが、意図しない表示が発生してしまう可能性もあります。\n\nHTMLとは - HTMLの構造\n以下は、意図的に誤った構文で記述しているコードです。\n短いコードであれば目視で原因を特定できますが、コードが長くなれば難しくなります。（ファイル名: debug.html）\n\n[図解] `debug.html` をブラウザで開いた画面。終了タグが欠けていたり入れ子構造が誤っていても、ブラウザ上では「このp要素は、終了タグがありません。入れ子構造が誤っています。」と表示されている。\n\n<!DOCTYPE html>\n<html>\n  <head><title>誤った構文のHTML</title></head>\n  <body>\n    <p>このp要素は、終了タグがありません。\n    <strong>入れ子構造が<em>誤っています。</strong> </em>\n  </body>\n</html>\n\nHTMLとは - HTMLの構造\n開発者ツールを用いると、ソースタブで元の誤ったコードを確認し、要素タブでブラウザによって解釈・修正されたコードが確認できます。\n\n[図解] 上段は開発者ツールの「ソース（Sources）」タブで元の `debug.html` の誤ったコードを表示している画面。下段は「要素（Elements）」タブでブラウザが自動補正したDOMツリー（`</p>` の補完や `<strong>`・`<em>` の入れ子修正）を表示している画面。\n\nHTMLとは - HTMLの構造\nW3C によって管理されている「Markup Validation Service」では、HTMLが正しい構文で記述されているかを検証することができます。\n\n[図解] 「Nu Html Checker」のWeb画面スクリーンショット。テキスト入力欄に誤ったHTMLコードを入力して「Check」を押した結果、「Warning: Consider adding a lang attribute to the html start tag...」と「Error: End tag strong violates nesting rules.」の検証結果が表示されている。\n\n今回のまとめ\n今回のまとめです。以下のポイントを押さえておきましょう。\n・HTML文書の最初には、DOCTYPE（ドキュメントタイプ宣言）が記述されます。\n・html要素 はページの全てのコンテンツを囲み、ルート要素とも呼ばれます。\n・head要素は、検索エンジン向けのキーワード・CSS・文字コードの宣言等を含みます。\n・meta要素は、文字の種類であるエンコーディングを指定します。\n・title要素は、ページのタイトルを設定します。これはブラウザのタブに表示されます。\n・body要素は、ページの主な内容を含みます。テキスト・画像・リンクなど、画面に表示される全ての要素がここに含まれます。",
+  "studyMeta": {
+    "summary": "HTML（HyperText Markup Language）の基本概念・特徴・歴史（HTML5やHTML Living Standard）、ファイルの作成とブラウザでの開き方を学ぶ単元。後半では、DOCTYPE宣言やhtml/head/title/meta/bodyによる基本構造、コメントの書き方、さらに構文エラーに対するブラウザの自動補正と開発者ツール・W3C Markup Validation Serviceを用いたデバッグ方法を解説する。",
+    "keyPoints": [
+      "HTMLはテキストにタグを付けて構造・意味を定義するマークアップ言語である",
+      "HTML5ではセマンティックタグ（header/footer/article/section等）、新しいinputタイプ、audio/video、canvasなどが導入された",
+      "現在はWHATWGが管理するHTML Living Standardとして継続的に更新されている",
+      "HTML文書は `<!DOCTYPE html>` から始まり、`<html>`（ルート要素）の中に `<head>` と `<body>` を配置する",
+      "コメントは `<!-- ... -->` で記述し、ブラウザ画面には表示されない",
+      "HTMLは構文エラーがあってもブラウザが自動補正して表示するため、開発者ツールやW3CのMarkup Validation Serviceで検証することが重要"
+    ],
+    "terms": [
+      {
+        "term": "HTML",
+        "meaning": "HyperText Markup Language。Webページのコンテンツを構造化し枠組みを定義するマークアップ言語。"
+      },
+      {
+        "term": "マークアップ",
+        "meaning": "テキストにタグや記号を追加して、構造・意味・表示形式を定義する手法。"
+      },
+      {
+        "term": "HTML Living Standard",
+        "meaning": "2019年以降、WHATWGによって管理され継続的に更新されている最新のHTML標準。"
+      },
+      {
+        "term": "<!DOCTYPE html>",
+        "meaning": "HTML5で書かれた文書であることを示すドキュメントタイプ宣言。文書の先頭に記述する。"
+      },
+      {
+        "term": "html要素",
+        "meaning": "ページの全てのコンテンツを囲むルート要素。"
+      },
+      {
+        "term": "head要素",
+        "meaning": "ページのタイトル、文字コード宣言、CSS、SEO向けキーワードなどメタ情報を記述する要素。"
+      },
+      {
+        "term": "meta要素",
+        "meaning": "文字エンコーディング（UTF-8等）などのメタデータを指定する要素。"
+      },
+      {
+        "term": "title要素",
+        "meaning": "ページのタイトルを設定する要素。ブラウザのタブに表示される。"
+      },
+      {
+        "term": "body要素",
+        "meaning": "テキスト・画像・リンクなど、画面に表示される主なコンテンツを含める要素。"
+      },
+      {
+        "term": "HTMLコメント",
+        "meaning": "`<!--` と `-->` で囲んだ記述。ブラウザには表示されず、メモや説明に使う。"
+      },
+      {
+        "term": "構文エラー / 論理エラー",
+        "meaning": "構文エラーはスペルミス等の文法違反、論理エラーは構文は正しいが意図通り動かないエラー。"
+      },
+      {
+        "term": "Markup Validation Service",
+        "meaning": "W3Cが管理する、HTMLが正しい構文で記述されているかを検証するサービス（Nu Html Checker）。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "穴埋め",
+        "question": "HTML5文書の先頭に記述するドキュメントタイプ宣言は [ ____ ] である。",
+        "answer": "<!DOCTYPE html>",
+        "explanation": "HTML5では `<!DOCTYPE html>` と簡潔に記述します。これによりブラウザが適切なレンダリングモードを決定します。"
+      },
+      {
+        "type": "選択",
+        "question": "HTML Living Standardを管理し、継続的に更新している団体はどれか？",
+        "choices": [
+          "A. W3C",
+          "B. WHATWG",
+          "C. ISO",
+          "D. IEEE"
+        ],
+        "answer": "B. WHATWG",
+        "explanation": "HTML5まではW3Cが策定していましたが、2019年以降のHTML Living StandardはWHATWGが管理しています。"
+      },
+      {
+        "type": "選択",
+        "question": "HTML文書内でコメントを記述する際の正しい書式はどれか？",
+        "choices": [
+          "A. // コメント",
+          "B. /* コメント */",
+          "C. <!-- コメント -->",
+          "D. # コメント"
+        ],
+        "answer": "C. <!-- コメント -->",
+        "explanation": "HTMLでは `<!--` と `-->` で囲んだ部分がコメントとなり、画面には表示されません。"
+      },
+      {
+        "type": "選択",
+        "question": "ブラウザのタブに表示されるページタイトルを設定する要素はどれか？",
+        "choices": [
+          "A. <head>",
+          "B. <title>",
+          "C. <meta>",
+          "D. <h1>"
+        ],
+        "answer": "B. <title>",
+        "explanation": "`<title>` 要素は `<head>` 内に記述し、ブラウザのタブに表示されるページタイトルを設定します。"
+      },
+      {
+        "type": "記述",
+        "question": "HTMLに構文エラーがあってもページが表示されてしまう理由と、正しい構文かどうかを検証するための代表的なツール・サービス名を答えよ。",
+        "answer": "ブラウザが誤ったマークアップを自動解釈・修正するルールを持っているため。検証には開発者ツール（ソースタブと要素タブの比較）やW3CのMarkup Validation Service（Nu Html Checker）を用いる。",
+        "explanation": "HTMLはエラーを許容して表示を続けますが、意図しない表示崩れの原因になるため、開発者ツールやW3Cの検証サービスで確認することが重要です。"
+      }
+    ]
+  }
+}

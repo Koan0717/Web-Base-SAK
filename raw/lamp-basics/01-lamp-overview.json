@@ -1,0 +1,248 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    1
+  ],
+  "unitId": "1",
+  "unitTitle": "1. LAMPの概要",
+  "unitSlug": "01-lamp-overview",
+  "fetchedAt": "2026-12-08T07:45:01.569Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "1-1. LAMPとは",
+      "heading": "LAMP",
+      "text": "LAMP\nシステム アーキテクチュア ナレッジ（表紙スライド）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-01-1-1-lamp-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "1-1. LAMPとは",
+      "heading": "1. LAMPの概要",
+      "text": "1. 1. LAMPとは\n1. 2. 各ソフト間の関係\n1. 3. LAMPで使われる用語\n\n【学習内容】\nLAMPとはなにか。LAMPの概要について学びます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-01-1-1-lamp-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "1-1. LAMPとは",
+      "heading": "1. 1. LAMPとは",
+      "text": "■LAMPとは\nLAMPとは、データベースと連携したWebアプリケーションを開発するためのオープンソースソフトの組み合わせとなり、OSにLinux、WebサーバにApache HTTP Server（以降はApacheと表示）、データベースにMySQL、プログラミングにPHP（または、Perlもしくは、Python）を用いたシステムの頭文字からなる総称を指します。\n\nLAMPには、主に以下の利点があります。\n・LAMPを構成する4要素いずれもがオープンソースソフトウェアとして無償で提供されているために、ソフトウェア面で、無償で開発や運用に利用することができる。\n・ほとんどの有名レンタルサーバでは、Linux、Apache、MySQL、PHPの動作が保証されているため、ハードウェア面で、サーバの選定時にレンタルサーバという選択肢が増える。\n\n[図解] LAMPの頭文字と各要素の役割\n・L：LINUX（OS）— プラットフォーム\n・A：APACHE（Httpサーバ）— ブラウザから呼び出された、ファイルをLinux側に実行させ、その結果を表示\n・M：MYSQL（データベースサーバ）— データを保持し、PHPのODBCを介して、Apacheにデータを引き渡します\n・P：PHP（プログラミング言語）— 言語エンジン、Mysqlや、他のプログラムとApacheを連携させます",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-01-1-1-lamp-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "1-1. LAMPとは",
+      "heading": "1. 1. LAMPとは",
+      "text": "■LAMPとは\nソフトウェア面とハードウェア面の利点と組み合わせれば、とても安価な投資でWebアプリケーションを構築することができます。\n\nまた、LAMPから派生したような類似用語としては、以下のようなものがあります。\n・AMP → LAMPからLinuxを除いたもの。\n・LAPP → LAMPのMySQLの代わりにPostgreSQLのもの。\n・FLAP → LAMPのMySQLの代わりにFirebirdのもの。\n・WAMP → LAMPのLinuxの代わりにMicrosoft Windowsのもの。\n・SAMP → LAMPのLinuxの代わりにSolarisのもの。\n・BAMP → LAMPのLinuxの代わりにBSDのもの。\n・LAMR → LAMPのPerl、PHP、Pythonの代わりにRubyのもの。\n・WISA → マイクロソフトがLAMPに対抗するために示した言葉。Windows、IIS、SQL Serverと、PHP、または、ASP.NETから成る。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-01-1-1-lamp-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "1-2. 各ソフト間の関係",
+      "heading": "1. 2. 各ソフト間の関係",
+      "text": "■クライアントとサーバの通信の流れ\n[図解] クライアントPCとLinuxサーバ（WEBサーバ・言語エンジン・データベースサーバ）の通信フロー\n・クライアントPC：WEBブラウザ（Internet Explorer、Firefox など）\n・Linuxサーバ構成：\n  - WEBサーバ（Apache HTTP Server、iPlanet Web Server、Internet Information Services など）\n  - 言語エンジン（PHP、Java、Perl など）\n  - データベースサーバ（MySQL、PostgreSQL、Oracle など）\n・通信の流れ：\n  ① クライアントPC（WEBブラウザ）からネットワーク経由でWEBサーバへ「HTTPリクエスト」を送信\n  ② WEBサーバから言語エンジンへ「HTTPリクエスト」を渡す\n  ③ 言語エンジンが「リクエスト解析／SQL文送信」をデータベースサーバへ行う\n  ④ データベースサーバの結果をもとに言語エンジンへ「レスポンス生成」を行う\n  ⑤ 言語エンジンからWEBサーバへ「HTTPレスポンス」を返す\n  ⑥ WEBサーバからネットワーク経由でクライアントPCへ「HTTPレスポンス」を返し、Webの表示を行う",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-02-1-2-p01.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "1-2. 各ソフト間の関係",
+      "heading": "1. 2. 各ソフト間の関係",
+      "text": "■クライアントとサーバの通信の流れ\n[図解] クライアントPCとLinuxサーバ（WEBサーバ・言語エンジン・データベースサーバ）の通信フロー（p01と同一スライド）\n・クライアントPC（WEBブラウザ）→ ①HTTPリクエスト → ネットワーク → WEBサーバ → ②HTTPリクエスト → 言語エンジン → ③リクエスト解析／SQL文送信 → データベースサーバ → ④レスポンス生成 → 言語エンジン → ⑤HTTPレスポンス → WEBサーバ → ネットワーク → ⑥HTTPレスポンス（Webの表示）→ クライアントPC",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-02-1-2-p02.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "1-2. 各ソフト間の関係",
+      "heading": "1. 2. 各ソフト間の関係",
+      "text": "■クライアントとサーバの通信の流れ\n[図解] クライアントPCとLinuxサーバ（WEBサーバ・言語エンジン・データベースサーバ）の通信フロー（p01・p02と同一スライド）\n・クライアントPC（WEBブラウザ：Internet Explorer、Firefox など）とLinux上のWEBサーバ（Apache HTTP Server など）、言語エンジン（PHP、Java、Perl など）、データベースサーバ（MySQL、PostgreSQL、Oracle など）が①〜⑥の順でHTTPリクエスト／SQL文送信／HTTPレスポンスをやり取りしてWebを表示する。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-02-1-2-p03.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "1-3. LAMPで使われる用語",
+      "heading": "1. LAMPの概要",
+      "text": "1. 1. LAMPとは\n1. 2. 各ソフト間の関係\n1. 3. LAMPで使われる用語\n\n【学習内容】\nLAMPとはなにか。LAMPの概要について学びます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p01.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "1-3. LAMPで使われる用語",
+      "heading": "1. 3. LAMPで使われる用語",
+      "text": "■LAMPで使われる用語\nLAMPを学ぶ上で、知っておいた方がよい用語は以下のようなものがあります。\n\n①アーキテクチャー\nアーキテクチャーとは、情報システムの設計方法、設計思想、およびその設計思想に基づいて構築されたシステムの構造などのことを指します。\nアーキテクチャーは、もともと、建築分野における設計思想や建築様式のことを意味していました。IT分野では、IBMが最初の汎用コンピュータであるSystem/360の設計思想を表現するために「アーキテクチャー」という語を用いました。その後、主要メーカーが自社システムの設計方式を示すためにこの語を用いるようになりました。\n\n②カーネル\nカーネルとは、オペレーティングシステム（OS）の中核で、CPUやメモリなどのハードウェアを直接コントロールするためのソフトウェアの総称を指します。\nなお、OSのカーネル（核）に対し、その外側で、ユーザーの操作に応じてアプリケーションソフトウェアなどを起動させたり、切り換えたりするソフトウェアをシェル（殻）と呼びます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p02.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "1-3. LAMPで使われる用語",
+      "heading": "1. 3. LAMPで使われる用語",
+      "text": "■LAMPで使われる用語\n③プラットフォーム\nプラットフォームとは、コンピュータにおいて、ソフトウェアが動作するための土台（基盤）として機能する部分のことを指します。\nプラットフォームとは、そもそも「壇上」や「（高い）足場」といった意味を持つ英語となります。言及する対象によって、プラットフォームが指し示す対象は異なります。\n例えば、アプリケーションソフトウェアにとってのプラットフォームといえば、オペレーティングシステム（OS）の種類や環境などを指す場合が多く、また、OSにとってのプラットフォームといえば、CPUをはじめとするハードウェアのアーキテクチャを指すことが多いです。\n\n④ディストリビューション\nディストリビューション（distribution）とは、配布という意味です。元々は、アプリケーションソフトなどを簡単にインストールできるようにまとめたファイルが「ディストリビューションパッケージ」と呼ばれていましたが、現在は、さらにパッケージ群をOSとしてインストールできるようにまとめられたものが、「ディストリビューション」と呼ばれています。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p03.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "1-3. LAMPで使われる用語",
+      "heading": "1. 3. LAMPで使われる用語",
+      "text": "■ディストリビューションの代表例\n代表的なLinuxディストリビューションの例として、以下のような製品があります。\n\n・Debian GNU/Linux\nDebian Projectによって開発されており、パッケージ管理システムとしてdebを採用しているLinuxディストリビューション。\n※deb：Debian GNU/LinuxおよびDebian GNU/Linuxをベースとするディストリビューションで利用されているパッケージ管理システムの形式、または、パッケージファイルの名称。\n\n・Red Hat Linux\nRed Hat社によって開発されているLinuxディストリビューション。\n\n・Fedora\nRed Hatが支援するコミュニティー「Fedora Project」によって開発されている、RPM系Linuxディストリビューション。\n\n・CentOS\n公開されているRed Hat Enterprise Linuxのソースコード（SRPM）を基に「CentOS Project」によって作成されたフリーのエンタープライズLinuxディストリビューション。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p04.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "1-3. LAMPで使われる用語",
+      "heading": "1. 3. LAMPで使われる用語",
+      "text": "■ディストリビューションの代表例\n・KNOPPIX\nドイツ在住のKlaus Knopper氏が、Debian GNU/Linuxをベースに構築したディストリビューション。CD-ROM 1枚に収められており、ハードディスクがないシステムでも、CD-ROMから起動して利用できる。\n\n・openSUSE\nopenSUSE Projectにより開発が行われている、コミュニティベースのLinuxディストリビューション\n\n・Ubuntu\nCanonical Ltd.などが中心となり開発されているLinuxディストリビューションの一種。\n\n・UnitedLinux\n米SCO、Turbolinux、ブラジルのConectiva、独SuSE Linuxの4社が共同で開発した、企業向けのLinuxディストリビューション\n\n・Vine Linux\n旧Project JEの有志が立ち上げたProject Vineによって開発されたLinuxディストリビューション\n\n・Turbolinux\n日本のターボリナックス社（旧パシフィックハイテック社）が開発、販売をしている商用のLinuxディストリビューション。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p05.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "1-1. LAMPとは",
+      "pageCount": 4,
+      "slides": [
+        "raw/lamp-basics/slides/01-lamp-overview/01-01-1-1-lamp-p01.png",
+        "raw/lamp-basics/slides/01-lamp-overview/01-01-1-1-lamp-p02.png",
+        "raw/lamp-basics/slides/01-lamp-overview/01-01-1-1-lamp-p03.png",
+        "raw/lamp-basics/slides/01-lamp-overview/01-01-1-1-lamp-p04.png"
+      ]
+    },
+    {
+      "sectionTitle": "1-2. 各ソフト間の関係",
+      "pageCount": 3,
+      "slides": [
+        "raw/lamp-basics/slides/01-lamp-overview/01-02-1-2-p01.png",
+        "raw/lamp-basics/slides/01-lamp-overview/01-02-1-2-p02.png",
+        "raw/lamp-basics/slides/01-lamp-overview/01-02-1-2-p03.png"
+      ]
+    },
+    {
+      "sectionTitle": "1-3. LAMPで使われる用語",
+      "pageCount": 5,
+      "slides": [
+        "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p01.png",
+        "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p02.png",
+        "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p03.png",
+        "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p04.png",
+        "raw/lamp-basics/slides/01-lamp-overview/01-03-1-3-lamp-p05.png"
+      ]
+    }
+  ],
+  "slideCount": 12,
+  "fullText": "LAMP\nLAMP\nシステム アーキテクチュア ナレッジ（表紙スライド）\n\n1. LAMPの概要\n1. 1. LAMPとは\n1. 2. 各ソフト間の関係\n1. 3. LAMPで使われる用語\n\n【学習内容】\nLAMPとはなにか。LAMPの概要について学びます。\n\n1. 1. LAMPとは\n■LAMPとは\nLAMPとは、データベースと連携したWebアプリケーションを開発するためのオープンソースソフトの組み合わせとなり、OSにLinux、WebサーバにApache HTTP Server（以降はApacheと表示）、データベースにMySQL、プログラミングにPHP（または、Perlもしくは、Python）を用いたシステムの頭文字からなる総称を指します。\n\nLAMPには、主に以下の利点があります。\n・LAMPを構成する4要素いずれもがオープンソースソフトウェアとして無償で提供されているために、ソフトウェア面で、無償で開発や運用に利用することができる。\n・ほとんどの有名レンタルサーバでは、Linux、Apache、MySQL、PHPの動作が保証されているため、ハードウェア面で、サーバの選定時にレンタルサーバという選択肢が増える。\n\n[図解] LAMPの頭文字と各要素の役割\n・L：LINUX（OS）— プラットフォーム\n・A：APACHE（Httpサーバ）— ブラウザから呼び出された、ファイルをLinux側に実行させ、その結果を表示\n・M：MYSQL（データベースサーバ）— データを保持し、PHPのODBCを介して、Apacheにデータを引き渡します\n・P：PHP（プログラミング言語）— 言語エンジン、Mysqlや、他のプログラムとApacheを連携させます\n\n1. 1. LAMPとは\n■LAMPとは\nソフトウェア面とハードウェア面の利点と組み合わせれば、とても安価な投資でWebアプリケーションを構築することができます。\n\nまた、LAMPから派生したような類似用語としては、以下のようなものがあります。\n・AMP → LAMPからLinuxを除いたもの。\n・LAPP → LAMPのMySQLの代わりにPostgreSQLのもの。\n・FLAP → LAMPのMySQLの代わりにFirebirdのもの。\n・WAMP → LAMPのLinuxの代わりにMicrosoft Windowsのもの。\n・SAMP → LAMPのLinuxの代わりにSolarisのもの。\n・BAMP → LAMPのLinuxの代わりにBSDのもの。\n・LAMR → LAMPのPerl、PHP、Pythonの代わりにRubyのもの。\n・WISA → マイクロソフトがLAMPに対抗するために示した言葉。Windows、IIS、SQL Serverと、PHP、または、ASP.NETから成る。\n\n1. 2. 各ソフト間の関係\n■クライアントとサーバの通信の流れ\n[図解] クライアントPCとLinuxサーバ（WEBサーバ・言語エンジン・データベースサーバ）の通信フロー\n・クライアントPC：WEBブラウザ（Internet Explorer、Firefox など）\n・Linuxサーバ構成：\n  - WEBサーバ（Apache HTTP Server、iPlanet Web Server、Internet Information Services など）\n  - 言語エンジン（PHP、Java、Perl など）\n  - データベースサーバ（MySQL、PostgreSQL、Oracle など）\n・通信の流れ：\n  ① クライアントPC（WEBブラウザ）からネットワーク経由でWEBサーバへ「HTTPリクエスト」を送信\n  ② WEBサーバから言語エンジンへ「HTTPリクエスト」を渡す\n  ③ 言語エンジンが「リクエスト解析／SQL文送信」をデータベースサーバへ行う\n  ④ データベースサーバの結果をもとに言語エンジンへ「レスポンス生成」を行う\n  ⑤ 言語エンジンからWEBサーバへ「HTTPレスポンス」を返す\n  ⑥ WEBサーバからネットワーク経由でクライアントPCへ「HTTPレスポンス」を返し、Webの表示を行う\n\n1. 2. 各ソフト間の関係\n■クライアントとサーバの通信の流れ\n[図解] クライアントPCとLinuxサーバ（WEBサーバ・言語エンジン・データベースサーバ）の通信フロー（p01と同一スライド）\n・クライアントPC（WEBブラウザ）→ ①HTTPリクエスト → ネットワーク → WEBサーバ → ②HTTPリクエスト → 言語エンジン → ③リクエスト解析／SQL文送信 → データベースサーバ → ④レスポンス生成 → 言語エンジン → ⑤HTTPレスポンス → WEBサーバ → ネットワーク → ⑥HTTPレスポンス（Webの表示）→ クライアントPC\n\n1. 2. 各ソフト間の関係\n■クライアントとサーバの通信の流れ\n[図解] クライアントPCとLinuxサーバ（WEBサーバ・言語エンジン・データベースサーバ）の通信フロー（p01・p02と同一スライド）\n・クライアントPC（WEBブラウザ：Internet Explorer、Firefox など）とLinux上のWEBサーバ（Apache HTTP Server など）、言語エンジン（PHP、Java、Perl など）、データベースサーバ（MySQL、PostgreSQL、Oracle など）が①〜⑥の順でHTTPリクエスト／SQL文送信／HTTPレスポンスをやり取りしてWebを表示する。\n\n1. LAMPの概要\n1. 1. LAMPとは\n1. 2. 各ソフト間の関係\n1. 3. LAMPで使われる用語\n\n【学習内容】\nLAMPとはなにか。LAMPの概要について学びます。\n\n1. 3. LAMPで使われる用語\n■LAMPで使われる用語\nLAMPを学ぶ上で、知っておいた方がよい用語は以下のようなものがあります。\n\n①アーキテクチャー\nアーキテクチャーとは、情報システムの設計方法、設計思想、およびその設計思想に基づいて構築されたシステムの構造などのことを指します。\nアーキテクチャーは、もともと、建築分野における設計思想や建築様式のことを意味していました。IT分野では、IBMが最初の汎用コンピュータであるSystem/360の設計思想を表現するために「アーキテクチャー」という語を用いました。その後、主要メーカーが自社システムの設計方式を示すためにこの語を用いるようになりました。\n\n②カーネル\nカーネルとは、オペレーティングシステム（OS）の中核で、CPUやメモリなどのハードウェアを直接コントロールするためのソフトウェアの総称を指します。\nなお、OSのカーネル（核）に対し、その外側で、ユーザーの操作に応じてアプリケーションソフトウェアなどを起動させたり、切り換えたりするソフトウェアをシェル（殻）と呼びます。\n\n1. 3. LAMPで使われる用語\n■LAMPで使われる用語\n③プラットフォーム\nプラットフォームとは、コンピュータにおいて、ソフトウェアが動作するための土台（基盤）として機能する部分のことを指します。\nプラットフォームとは、そもそも「壇上」や「（高い）足場」といった意味を持つ英語となります。言及する対象によって、プラットフォームが指し示す対象は異なります。\n例えば、アプリケーションソフトウェアにとってのプラットフォームといえば、オペレーティングシステム（OS）の種類や環境などを指す場合が多く、また、OSにとってのプラットフォームといえば、CPUをはじめとするハードウェアのアーキテクチャを指すことが多いです。\n\n④ディストリビューション\nディストリビューション（distribution）とは、配布という意味です。元々は、アプリケーションソフトなどを簡単にインストールできるようにまとめたファイルが「ディストリビューションパッケージ」と呼ばれていましたが、現在は、さらにパッケージ群をOSとしてインストールできるようにまとめられたものが、「ディストリビューション」と呼ばれています。\n\n1. 3. LAMPで使われる用語\n■ディストリビューションの代表例\n代表的なLinuxディストリビューションの例として、以下のような製品があります。\n\n・Debian GNU/Linux\nDebian Projectによって開発されており、パッケージ管理システムとしてdebを採用しているLinuxディストリビューション。\n※deb：Debian GNU/LinuxおよびDebian GNU/Linuxをベースとするディストリビューションで利用されているパッケージ管理システムの形式、または、パッケージファイルの名称。\n\n・Red Hat Linux\nRed Hat社によって開発されているLinuxディストリビューション。\n\n・Fedora\nRed Hatが支援するコミュニティー「Fedora Project」によって開発されている、RPM系Linuxディストリビューション。\n\n・CentOS\n公開されているRed Hat Enterprise Linuxのソースコード（SRPM）を基に「CentOS Project」によって作成されたフリーのエンタープライズLinuxディストリビューション。\n\n1. 3. LAMPで使われる用語\n■ディストリビューションの代表例\n・KNOPPIX\nドイツ在住のKlaus Knopper氏が、Debian GNU/Linuxをベースに構築したディストリビューション。CD-ROM 1枚に収められており、ハードディスクがないシステムでも、CD-ROMから起動して利用できる。\n\n・openSUSE\nopenSUSE Projectにより開発が行われている、コミュニティベースのLinuxディストリビューション\n\n・Ubuntu\nCanonical Ltd.などが中心となり開発されているLinuxディストリビューションの一種。\n\n・UnitedLinux\n米SCO、Turbolinux、ブラジルのConectiva、独SuSE Linuxの4社が共同で開発した、企業向けのLinuxディストリビューション\n\n・Vine Linux\n旧Project JEの有志が立ち上げたProject Vineによって開発されたLinuxディストリビューション\n\n・Turbolinux\n日本のターボリナックス社（旧パシフィックハイテック社）が開発、販売をしている商用のLinuxディストリビューション。",
+  "studyMeta": {
+    "summary": "データベース連携Webアプリケーションを開発するためのオープンソース構成「LAMP」（Linux・Apache・MySQL・PHP/Perl/Python）の概要と利点、派生構成（WAMP・LAPP・WISAなど）を学ぶ単元です。さらにクライアントPCのブラウザからWebサーバ・言語エンジン・DBサーバへ至るHTTP通信とSQL処理の流れ、およびアーキテクチャー・カーネル・シェル・プラットフォーム・Linuxディストリビューションなどの基礎用語を押さえます。",
+    "keyPoints": [
+      "LAMPはLinux（OS）、Apache（Webサーバ）、MySQL（DBサーバ）、PHP/Perl/Python（プログラミング言語）の頭文字から成るオープンソース構成",
+      "4要素すべてが無償のオープンソースであり、多くのレンタルサーバで動作保証されているため安価にWebアプリを構築できる",
+      "WAMP（Windows）、LAPP（PostgreSQL）、LAMR（Ruby）、WISA（Microsoft系）などLAMPからの派生・対抗用語がある",
+      "クライアント→Webサーバ→言語エンジン→DBサーバの順でHTTPリクエストとSQL文が処理され、HTTPレスポンスとしてブラウザに表示される",
+      "カーネルはOSの中核としてハードウェアを直接制御し、シェルはその外側でユーザー操作に応じてアプリを起動・切り替えする",
+      "ディストリビューションはパッケージ群をOSとしてインストールできるようまとめたもので、Debian系（Ubuntu/KNOPPIX等）やRPM系（Red Hat/Fedora/CentOS等）がある"
+    ],
+    "terms": [
+      {
+        "term": "LAMP",
+        "meaning": "Linux、Apache HTTP Server、MySQL、PHP（またはPerl/Python）を組み合わせたオープンソースのWebアプリ開発環境。"
+      },
+      {
+        "term": "Apache HTTP Server",
+        "meaning": "LAMPの「A」にあたるWeb（HTTP）サーバ。ブラウザからのリクエストを受けてファイルを実行させ結果を表示する。"
+      },
+      {
+        "term": "MySQL",
+        "meaning": "LAMPの「M」にあたるデータベースサーバ。データを保持し、PHPなどを介してWebサーバ側へデータを受け渡す。"
+      },
+      {
+        "term": "PHP",
+        "meaning": "LAMPの「P」にあたるプログラミング言語（言語エンジン）。MySQLや他プログラムとApacheを連携させる。"
+      },
+      {
+        "term": "WAMP / LAPP / LAMR / WISA",
+        "meaning": "LAMPの派生・対抗用語。WAMPはOSがWindows、LAPPはDBがPostgreSQL、LAMRは言語がRuby、WISAはMicrosoft製品群。"
+      },
+      {
+        "term": "アーキテクチャー",
+        "meaning": "情報システムの設計方法・設計思想、およびそれに基づいて構築されたシステム構造。IT分野ではIBM System/360から広まった。"
+      },
+      {
+        "term": "カーネル",
+        "meaning": "OSの中核（核）としてCPUやメモリなどのハードウェアを直接コントロールするソフトウェアの総称。"
+      },
+      {
+        "term": "シェル",
+        "meaning": "OSのカーネルの外側（殻）で、ユーザーの操作に応じてアプリケーションを起動・切り替えするソフトウェア。"
+      },
+      {
+        "term": "プラットフォーム",
+        "meaning": "ソフトウェアが動作するための土台（基盤）。アプリにとってはOS、OSにとってはCPU等のハードウェアアーキテクチャを指す。"
+      },
+      {
+        "term": "ディストリビューション",
+        "meaning": "Linuxカーネルと各種パッケージ群をOSとして簡単にインストールできるようまとめた配布物（Debian、Ubuntu、Fedora、CentOSなど）。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "LAMPを構成する4つの要素の正しい組み合わせはどれか。",
+        "choices": [
+          "A. Linux / Apache / MySQL / PHP（またはPerl・Python）",
+          "B. Linux / IIS / MySQL / Python",
+          "C. Windows / Apache / PostgreSQL / PHP",
+          "D. Linux / Apache / Oracle / Ruby"
+        ],
+        "answer": "A. Linux / Apache / MySQL / PHP（またはPerl・Python）",
+        "explanation": "LAMPはOSにLinux、WebサーバにApache HTTP Server、DBにMySQL、言語にPHP（またはPerl/Python）を用いるオープンソース構成の頭文字です。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "LAMPのMySQLの代わりにPostgreSQLを用いる構成は [ ____ ]、Linuxの代わりにMicrosoft Windowsを用いる構成はWAMPと呼ばれる。",
+        "answer": "LAPP",
+        "explanation": "MySQL（M）をPostgreSQL（P）に置き換えた構成をLAPPと呼びます。"
+      },
+      {
+        "type": "選択",
+        "question": "OSの中核としてCPUやメモリなどのハードウェアを直接コントロールするソフトウェアを何と呼ぶか。",
+        "choices": [
+          "A. シェル",
+          "B. カーネル",
+          "C. ディストリビューション",
+          "D. 言語エンジン"
+        ],
+        "answer": "B. カーネル",
+        "explanation": "カーネル（核）はハードウェアを直接制御するOSの中核です。その外側でユーザー操作を受け付けるのがシェル（殻）です。"
+      },
+      {
+        "type": "選択",
+        "question": "クライアントとサーバの通信の流れで、言語エンジンがデータベースサーバに対して行う処理はどれか。",
+        "choices": [
+          "A. HTTPリクエストのブラウザ表示",
+          "B. リクエスト解析／SQL文送信",
+          "C. ディストリビューションの配布",
+          "D. ハードウェアの直接制御"
+        ],
+        "answer": "B. リクエスト解析／SQL文送信",
+        "explanation": "WebサーバからHTTPリクエストを受け取った言語エンジンは、リクエストを解析してデータベースサーバへSQL文を送信します。"
+      },
+      {
+        "type": "記述",
+        "question": "Debian GNU/Linuxをベースとし、CD-ROM 1枚に収められてハードディスクがないシステムでもCD-ROMから起動できるLinuxディストリビューションの名称を答えよ。",
+        "answer": "KNOPPIX",
+        "explanation": "KNOPPIXはKlaus Knopper氏がDebianをベースに構築した、CD-ROMから起動して利用できるLinuxディストリビューションです。"
+      }
+    ]
+  }
+}

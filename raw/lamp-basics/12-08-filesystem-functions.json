@@ -1,0 +1,264 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    8
+  ],
+  "unitId": "12-8",
+  "unitTitle": "12-8. ファイルシステム関数",
+  "unitSlug": "12-08-filesystem-functions",
+  "fetchedAt": "2026-12-08T08:02:48.339Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. PHPプログラミング (2)",
+      "text": "12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■ファイルシステム関数とは\nファイルシステム関数は、ファイルシステム上のフォルダ（ディレクトリ）やファイルを操作するための関数です。フォルダ・ファイルの情報を取得する、ファイルへの読み込みを行うなどのさまざまな機能を提供しています。\n\n※Linux環境では、フォルダに対して全てのユーザが書き込み権限を持つように設定しておく必要があります。\n以下は、権限を付与する際のコマンドの例になります。",
+      "codeBlocks": [
+        "[root@localhost ~]# chmod a+w /var/www/html/sample"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■fopen関数\nfopen関数は、ファイルを開きます。\n\n・構文\nfopen( filename, mode [, use_include_path ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| filename | ファイル名 |\n| mode | ファイルを開くときのモード |\n| use_include_path | インクルードパスを検索するかどうか |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | resource |\n| 値の説明 | 成功した場合にファイルポインタリソース、失敗した場合に FALSE を返します |",
+      "codeBlocks": [
+        "fopen( filename, mode [, use_include_path ] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■fopen関数のモードまとめ\n以下のモードが有ります。\n\n| モード | 説明 | ポインタの位置 | 中身リセット | ファイルが無い場合 |\n| --- | --- | --- | --- | --- |\n| r | 読み込み | 先頭 | しない | エラー |\n| r+ | 読み込み／書き出し | 先頭 | しない | エラー |\n| w | 書き出し | 先頭 | する | 作成 |\n| w+ | 読み込み／書き出し | 先頭 | する | 作成 |\n| a | 書き出し | 末尾 | しない | 作成 |\n| a+ | 読み込み／書き出し | 末尾 | しない | 作成 |\n| x | 書き出し | 先頭 | ※新規作成のみ | 作成 |\n| x+ | 読み込み／書き出し | 先頭 | ※新規作成のみ | 作成 |\n| c | 書き出し | 先頭 | しない | 作成 |\n| c+ | 読み込み／書き出し | 先頭 | しない | 作成 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■fclose関数\nfclose関数は、ファイルを閉じます。\n\n・構文\nfclose( handle )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイル |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | 成功した場合に TRUE を、失敗した場合に FALSE を返します。 |",
+      "codeBlocks": [
+        "fclose( handle )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■fgets関数\nfgets関数は、ファイルから1行を取得します。\n\n・構文\nfgets( handle [, length ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイルやURL |\n| length | 読み出しを、length - 1 バイトに制限 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | resource（※実際は string または FALSE） |\n| 値の説明 | handle で指定したファイルポインタから最大 length - 1 バイト読み出し、その文字列を返します。(lengthの指定が無い場合は1行分) ファイルポインタから読み込むデータがもうない場合は FALSE を返します。 |",
+      "codeBlocks": [
+        "fgets( handle [, length ] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■ファイルの中身を読み取る例\nSample78.php\n[図解] Sample78.php の実行結果として「こんにちは。」「今日は良い天気です。」が2行表示される。\n\nfile.txt（※同じディレクトリに用意）\n1. こんにちは。\n2. 今日は良い天気です。",
+      "codeBlocks": [
+        "<?php\n// ファイルを開く(読み取りモード)\n$file = fopen(\"file.txt\", \"r\");\n\n// ファイルの中身を1行ずつ読み取る\nwhile ($line = fgets($file)) {\n    echo $line.\"<br>\\n\";\n}\n\n// ファイルを閉じる\nfclose($file);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■fwrite関数\nfwrite関数は、ファイルに書き込みを行います。\n\n・構文\nfwrite( handle, string [, length ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイルやURL |\n| string | 書き込む文字列 |\n| length | 書き込みを、length バイトに制限 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | fwrite() は、書き込んだバイト数、またはエラー時に FALSE を返します。 |",
+      "codeBlocks": [
+        "fwrite( handle, string [, length ] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■ファイルに書き込みを行う例\nSample79.php（書き込みモード \"w\"）\n[図解] 同じディレクトリに write.txt が作成され「書き込みモード」と書き込まれる。\n\nSample80.php（追加書き込みモード \"a\"）\n[図解] 同じディレクトリに append.txt が作成され、実行した回数分「1行追加」が行として追加される（例では3回実行で3行）。",
+      "codeBlocks": [
+        "<?php\n// ファイルを開く(書き込みモード)\n$file = fopen(\"write.txt\", \"w\");\n\n// ファイルに書き込む\nfwrite($file, \"書き込みモード\");\n\n// ファイルを閉じる\nfclose($file);\n?>",
+        "<?php\n// ファイルを開く(追加書き込みモード)\n$file = fopen(\"append.txt\", \"a\");\n\n// ファイルに書き込む\nfwrite($file, \"1行追加\\n\");\n\n// ファイルを閉じる\nfclose($file);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■fgetcsv関数\nfgetcsv関数は、CSVファイルを1行ずつ読み込みます。\n\n・構文\nfgetcsv( handle [, length [, delimiter [, enclosure [, escape ] ] ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイルやURL |\n| length | 読み込むバイト数 |\n| delimiter | 区切り文字。デフォルトは「カンマ( , )」 |\n| enclosure | 囲い込み文字。デフォルトは「ダブルクォーテーション( \" )」 |\n| escape | エスケープ文字。デフォルトは「\\\\」 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | array |\n| 値の説明 | CSVファイルから1行を読み込み、区切り文字で分割した結果を配列で返します。ファイルの終端に達すると、FALSEを返します。 |",
+      "codeBlocks": [
+        "fgetcsv( handle [, length [, delimiter [, enclosure [, escape ] ] ] ])"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■CSVファイルの中身を読み取る例\nSample81.php\n[図解] Sample81.php の実行結果として、区切り線（hr）を挟んで以下が表示される：\n- No.:1 名前:tanaka 年齢:25 住所:tokyo\n- No.:2 名前:yamada 年齢:30 住所:chiba\n- No.:3 名前:nakamura 年齢:35 住所:saitama\n\nsample.csv（※同じディレクトリに用意）\n1,tanaka,25,tokyo\n2,yamada,30,chiba\n3,nakamura,35,saitama",
+      "codeBlocks": [
+        "<?php\n// ファイルを開く(読み取りモード)\n$file = fopen(\"sample.csv\", \"r\");\n\n// CSVファイルの中身を1行ずつ読み取る\nwhile ($data = fgetcsv($file)) {\n    echo \" No.:\".$data[0];\n    echo \" 名前:\".$data[1];\n    echo \" 年齢:\".$data[2];\n    echo \" 住所:\".$data[3];\n    echo \"<hr>\";\n}\n// ファイルを閉じる\nfclose($file);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■参考（日本語対策込みのサンプル）\n以下のcsvを Sample81.php で読み込んだ場合、図のように配列の分解位置がズレてしまうことがあります。\n\nnihongo.csv（※同じディレクトリに用意）\n1,田中,25,東京都\n2,山田,30,千葉県\n3,中村,35,埼玉\n\n[図解] 3行目の「中村,35」が1つの要素として結合されてしまい、「Notice: Undefined offset: 3」エラーが発生している実行結果画面。\n\n環境やファイルのエンコードによって起こるケースで、「5C問題」と呼ばれています。\n日本語の「村」のような特定の文字列で、直後の文字をエスケープしてしまうという問題で、本来区切り文字となるはずの「,」がエスケープされることで、配列の中身がズレています。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■参考（日本語対策込みのサンプル）\n対処方法はいくつかありますが、一例として以下の様にロケールを設定する方法があります。\n\nSample82.php\n[図解] `setlocale(LC_ALL, 'ja_Jp.UTF-8');` を追加した Sample82.php の実行結果として、3行目の「中村」も正しく分割されて「No.:1 名前:田中 年齢:25 住所:東京都」「No.:2 名前:山田 年齢:30 住所:千葉県」「No.:3 名前:中村 年齢:35 住所:埼玉」と正常に表示される。",
+      "codeBlocks": [
+        "<?php\n// ロケールを設定。\nsetlocale(LC_ALL, 'ja_Jp.UTF-8');\n\n// ファイルを開く(読み取りモード)\n$file = fopen(\"nihongo.csv\", \"r\");\n\n// CSVファイルの中身を1行ずつ読み取る\nwhile ($data = fgetcsv($file)) {\n    echo \" No.:\".$data[0];\n    echo \" 名前:\".$data[1];\n    echo \" 年齢:\".$data[2];\n    echo \" 住所:\".$data[3];\n    echo \"<hr>\";\n}\n\n// ファイルを閉じる\nfclose($file);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■fputcsv関数\nfputcsv関数は、配列をCSVとしてフォーマットし、ファイルに書き込みます。\n\n・構文\nfputcsv( handle, fields [, delimiter [, enclosure [, escape_char ] ] ] )（※スライド原文では fgetcsv と誤記）\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイルやURL |\n| fields | 配列 |\n| delimiter | 区切り文字。デフォルトは「カンマ( , )」 |\n| enclosure | 囲い込み文字。デフォルトは「ダブルクォーテーション( \" )」 |\n| escape_char | エスケープ文字。デフォルトは「\\\\」 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 書き込んだ文字列の長さを返します。失敗した場合に FALSE を返します。 |",
+      "codeBlocks": [
+        "fputcsv( handle, fields [, delimiter [, enclosure [, escape_char ] ] ] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p14.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "heading": "12. 8. ファイルシステム関数",
+      "text": "■CSVファイルを作成する例\nSample83.php\n[図解] 実行結果として export.csv が作成され、以下の3行が書き込まれる：\n1. 1,りんご,100\n2. 2,バナナ,150\n3. 3,みかん,200",
+      "codeBlocks": [
+        "<?php\n// ファイルを開く(書き込みモード)\n$file = fopen(\"export.csv\", \"w\");\n\n// 元の配列(2次元)\n$arr = [\n    [1, \"りんご\", 100],\n    [2, \"バナナ\", 150],\n    [3, \"みかん\", 200]\n];\n\n// 配列を1つずつファイルに書き込む\nforeach ($arr as $data) {\n    fputcsv($file, $data);\n}\n\n// ファイルを閉じる\nfclose($file);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p15.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "12-8. ファイルシステム関数",
+      "pageCount": 15,
+      "slides": [
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p01.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p02.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p03.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p04.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p05.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p06.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p07.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p08.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p09.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p10.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p11.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p12.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p13.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p14.png",
+        "raw/lamp-basics/slides/12-08-filesystem-functions/12-08-12-8-p15.png"
+      ]
+    }
+  ],
+  "slideCount": 15,
+  "fullText": "12. PHPプログラミング (2)\n12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。\n\n12. 8. ファイルシステム関数\n■ファイルシステム関数とは\nファイルシステム関数は、ファイルシステム上のフォルダ（ディレクトリ）やファイルを操作するための関数です。フォルダ・ファイルの情報を取得する、ファイルへの読み込みを行うなどのさまざまな機能を提供しています。\n\n※Linux環境では、フォルダに対して全てのユーザが書き込み権限を持つように設定しておく必要があります。\n以下は、権限を付与する際のコマンドの例になります。\n[root@localhost ~]# chmod a+w /var/www/html/sample\n\n12. 8. ファイルシステム関数\n■fopen関数\nfopen関数は、ファイルを開きます。\n\n・構文\nfopen( filename, mode [, use_include_path ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| filename | ファイル名 |\n| mode | ファイルを開くときのモード |\n| use_include_path | インクルードパスを検索するかどうか |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | resource |\n| 値の説明 | 成功した場合にファイルポインタリソース、失敗した場合に FALSE を返します |\nfopen( filename, mode [, use_include_path ] )\n\n12. 8. ファイルシステム関数\n■fopen関数のモードまとめ\n以下のモードが有ります。\n\n| モード | 説明 | ポインタの位置 | 中身リセット | ファイルが無い場合 |\n| --- | --- | --- | --- | --- |\n| r | 読み込み | 先頭 | しない | エラー |\n| r+ | 読み込み／書き出し | 先頭 | しない | エラー |\n| w | 書き出し | 先頭 | する | 作成 |\n| w+ | 読み込み／書き出し | 先頭 | する | 作成 |\n| a | 書き出し | 末尾 | しない | 作成 |\n| a+ | 読み込み／書き出し | 末尾 | しない | 作成 |\n| x | 書き出し | 先頭 | ※新規作成のみ | 作成 |\n| x+ | 読み込み／書き出し | 先頭 | ※新規作成のみ | 作成 |\n| c | 書き出し | 先頭 | しない | 作成 |\n| c+ | 読み込み／書き出し | 先頭 | しない | 作成 |\n\n12. 8. ファイルシステム関数\n■fclose関数\nfclose関数は、ファイルを閉じます。\n\n・構文\nfclose( handle )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイル |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | 成功した場合に TRUE を、失敗した場合に FALSE を返します。 |\nfclose( handle )\n\n12. 8. ファイルシステム関数\n■fgets関数\nfgets関数は、ファイルから1行を取得します。\n\n・構文\nfgets( handle [, length ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイルやURL |\n| length | 読み出しを、length - 1 バイトに制限 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | resource（※実際は string または FALSE） |\n| 値の説明 | handle で指定したファイルポインタから最大 length - 1 バイト読み出し、その文字列を返します。(lengthの指定が無い場合は1行分) ファイルポインタから読み込むデータがもうない場合は FALSE を返します。 |\nfgets( handle [, length ] )\n\n12. 8. ファイルシステム関数\n■ファイルの中身を読み取る例\nSample78.php\n[図解] Sample78.php の実行結果として「こんにちは。」「今日は良い天気です。」が2行表示される。\n\nfile.txt（※同じディレクトリに用意）\n1. こんにちは。\n2. 今日は良い天気です。\n<?php\n// ファイルを開く(読み取りモード)\n$file = fopen(\"file.txt\", \"r\");\n\n// ファイルの中身を1行ずつ読み取る\nwhile ($line = fgets($file)) {\n    echo $line.\"<br>\\n\";\n}\n\n// ファイルを閉じる\nfclose($file);\n?>\n\n12. 8. ファイルシステム関数\n■fwrite関数\nfwrite関数は、ファイルに書き込みを行います。\n\n・構文\nfwrite( handle, string [, length ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイルやURL |\n| string | 書き込む文字列 |\n| length | 書き込みを、length バイトに制限 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | fwrite() は、書き込んだバイト数、またはエラー時に FALSE を返します。 |\nfwrite( handle, string [, length ] )\n\n12. 8. ファイルシステム関数\n■ファイルに書き込みを行う例\nSample79.php（書き込みモード \"w\"）\n[図解] 同じディレクトリに write.txt が作成され「書き込みモード」と書き込まれる。\n\nSample80.php（追加書き込みモード \"a\"）\n[図解] 同じディレクトリに append.txt が作成され、実行した回数分「1行追加」が行として追加される（例では3回実行で3行）。\n<?php\n// ファイルを開く(書き込みモード)\n$file = fopen(\"write.txt\", \"w\");\n\n// ファイルに書き込む\nfwrite($file, \"書き込みモード\");\n\n// ファイルを閉じる\nfclose($file);\n?>\n<?php\n// ファイルを開く(追加書き込みモード)\n$file = fopen(\"append.txt\", \"a\");\n\n// ファイルに書き込む\nfwrite($file, \"1行追加\\n\");\n\n// ファイルを閉じる\nfclose($file);\n?>\n\n12. 8. ファイルシステム関数\n■fgetcsv関数\nfgetcsv関数は、CSVファイルを1行ずつ読み込みます。\n\n・構文\nfgetcsv( handle [, length [, delimiter [, enclosure [, escape ] ] ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイルやURL |\n| length | 読み込むバイト数 |\n| delimiter | 区切り文字。デフォルトは「カンマ( , )」 |\n| enclosure | 囲い込み文字。デフォルトは「ダブルクォーテーション( \" )」 |\n| escape | エスケープ文字。デフォルトは「\\\\」 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | array |\n| 値の説明 | CSVファイルから1行を読み込み、区切り文字で分割した結果を配列で返します。ファイルの終端に達すると、FALSEを返します。 |\nfgetcsv( handle [, length [, delimiter [, enclosure [, escape ] ] ] ])\n\n12. 8. ファイルシステム関数\n■CSVファイルの中身を読み取る例\nSample81.php\n[図解] Sample81.php の実行結果として、区切り線（hr）を挟んで以下が表示される：\n- No.:1 名前:tanaka 年齢:25 住所:tokyo\n- No.:2 名前:yamada 年齢:30 住所:chiba\n- No.:3 名前:nakamura 年齢:35 住所:saitama\n\nsample.csv（※同じディレクトリに用意）\n1,tanaka,25,tokyo\n2,yamada,30,chiba\n3,nakamura,35,saitama\n<?php\n// ファイルを開く(読み取りモード)\n$file = fopen(\"sample.csv\", \"r\");\n\n// CSVファイルの中身を1行ずつ読み取る\nwhile ($data = fgetcsv($file)) {\n    echo \" No.:\".$data[0];\n    echo \" 名前:\".$data[1];\n    echo \" 年齢:\".$data[2];\n    echo \" 住所:\".$data[3];\n    echo \"<hr>\";\n}\n// ファイルを閉じる\nfclose($file);\n?>\n\n12. 8. ファイルシステム関数\n■参考（日本語対策込みのサンプル）\n以下のcsvを Sample81.php で読み込んだ場合、図のように配列の分解位置がズレてしまうことがあります。\n\nnihongo.csv（※同じディレクトリに用意）\n1,田中,25,東京都\n2,山田,30,千葉県\n3,中村,35,埼玉\n\n[図解] 3行目の「中村,35」が1つの要素として結合されてしまい、「Notice: Undefined offset: 3」エラーが発生している実行結果画面。\n\n環境やファイルのエンコードによって起こるケースで、「5C問題」と呼ばれています。\n日本語の「村」のような特定の文字列で、直後の文字をエスケープしてしまうという問題で、本来区切り文字となるはずの「,」がエスケープされることで、配列の中身がズレています。\n\n12. 8. ファイルシステム関数\n■参考（日本語対策込みのサンプル）\n対処方法はいくつかありますが、一例として以下の様にロケールを設定する方法があります。\n\nSample82.php\n[図解] `setlocale(LC_ALL, 'ja_Jp.UTF-8');` を追加した Sample82.php の実行結果として、3行目の「中村」も正しく分割されて「No.:1 名前:田中 年齢:25 住所:東京都」「No.:2 名前:山田 年齢:30 住所:千葉県」「No.:3 名前:中村 年齢:35 住所:埼玉」と正常に表示される。\n<?php\n// ロケールを設定。\nsetlocale(LC_ALL, 'ja_Jp.UTF-8');\n\n// ファイルを開く(読み取りモード)\n$file = fopen(\"nihongo.csv\", \"r\");\n\n// CSVファイルの中身を1行ずつ読み取る\nwhile ($data = fgetcsv($file)) {\n    echo \" No.:\".$data[0];\n    echo \" 名前:\".$data[1];\n    echo \" 年齢:\".$data[2];\n    echo \" 住所:\".$data[3];\n    echo \"<hr>\";\n}\n\n// ファイルを閉じる\nfclose($file);\n?>\n\n12. 8. ファイルシステム関数\n■fputcsv関数\nfputcsv関数は、配列をCSVとしてフォーマットし、ファイルに書き込みます。\n\n・構文\nfputcsv( handle, fields [, delimiter [, enclosure [, escape_char ] ] ] )（※スライド原文では fgetcsv と誤記）\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| handle | fopen()またはfsockopen() で正常にオープンされたファイルやURL |\n| fields | 配列 |\n| delimiter | 区切り文字。デフォルトは「カンマ( , )」 |\n| enclosure | 囲い込み文字。デフォルトは「ダブルクォーテーション( \" )」 |\n| escape_char | エスケープ文字。デフォルトは「\\\\」 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 書き込んだ文字列の長さを返します。失敗した場合に FALSE を返します。 |\nfputcsv( handle, fields [, delimiter [, enclosure [, escape_char ] ] ] )\n\n12. 8. ファイルシステム関数\n■CSVファイルを作成する例\nSample83.php\n[図解] 実行結果として export.csv が作成され、以下の3行が書き込まれる：\n1. 1,りんご,100\n2. 2,バナナ,150\n3. 3,みかん,200\n<?php\n// ファイルを開く(書き込みモード)\n$file = fopen(\"export.csv\", \"w\");\n\n// 元の配列(2次元)\n$arr = [\n    [1, \"りんご\", 100],\n    [2, \"バナナ\", 150],\n    [3, \"みかん\", 200]\n];\n\n// 配列を1つずつファイルに書き込む\nforeach ($arr as $data) {\n    fputcsv($file, $data);\n}\n\n// ファイルを閉じる\nfclose($file);\n?>",
+  "studyMeta": {
+    "summary": "PHPでテキストファイルやCSVファイルを読み書きするためのファイルシステム関数（fopen, fclose, fgets, fwrite, fgetcsv, fputcsv）を学ぶ単元です。fopen のオープンモード（r / w / a 等）の違い、1行ずつの読み込み・上書き/追記書き込み、CSVの配列変換に加え、日本語CSV読み込み時の「5C問題」と setlocale による対処法まで確認します。",
+    "keyPoints": [
+      "Linux環境でPHPからファイルを書き込むには、対象フォルダに書き込み権限（`chmod a+w` 等）が必要",
+      "ファイル操作の基本フローは「fopen で開く → fgets / fwrite 等で読み書き → fclose で閉じる」",
+      "fopen のモードは `r`（読み込み専用・ファイル無ければエラー）、`w`（上書き・中身リセット）、`a`（末尾追記・リセットなし）が基本",
+      "fgets() はファイルから1行ずつ読み込み、終端に達すると FALSE を返すため while ループで全行処理できる",
+      "fgetcsv() はCSVを1行読み込んで配列に分割し、fputcsv() は配列をCSV形式の1行として書き込む",
+      "日本語CSVの読み込みでは「5C問題」（特定の漢字が直後のカンマをエスケープしてしまう現象）が起きることがあり、setlocale() 等で対策する"
+    ],
+    "terms": [
+      {
+        "term": "fopen()",
+        "meaning": "指定したファイル名とモード（r, w, a など）でファイルを開き、ファイルポインタリソースを返す関数。"
+      },
+      {
+        "term": "fclose()",
+        "meaning": "fopen() 等で開いたファイルを閉じる関数。"
+      },
+      {
+        "term": "fgets()",
+        "meaning": "開いたファイルから1行ずつ文字列を読み込む関数。終端に達すると FALSE を返す。"
+      },
+      {
+        "term": "fwrite()",
+        "meaning": "開いたファイルへ文字列を書き込む関数。書き込んだバイト数（失敗時は FALSE）を返す。"
+      },
+      {
+        "term": "fgetcsv()",
+        "meaning": "CSVファイルから1行を読み込み、区切り文字（デフォルトはカンマ）で分割した配列を返す関数。"
+      },
+      {
+        "term": "fputcsv()",
+        "meaning": "配列をCSV形式にフォーマットしてファイルに1行書き込む関数。"
+      },
+      {
+        "term": "5C問題",
+        "meaning": "文字コード環境により「村」などの日本語文字が直後の文字をエスケープしてしまい、CSVの区切りがズレる問題。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "`fopen()` で既存のファイルの中身を消さずに末尾へ追記したい場合に指定するモードはどれか？",
+        "choices": [
+          "A. a",
+          "B. w",
+          "C. r",
+          "D. x"
+        ],
+        "answer": "A. a",
+        "explanation": "モード `a`（append）はファイルポインタを末尾に置き、中身をリセットせずに追記します（ファイルが無ければ新規作成）。`w` は中身をリセットします。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "CSVファイルから1行を読み込んで配列に変換するには fgetcsv を使い、配列をCSV形式でファイルに書き込むには [ ____ ] を使う。",
+        "answer": "fputcsv",
+        "explanation": "`fputcsv($file, $data)` は配列をカンマ区切りなどのCSV形式に変換してファイルへ書き込みます。"
+      },
+      {
+        "type": "選択",
+        "question": "日本語を含むCSVを `fgetcsv()` で読み込んだ際、「村」などの文字の直後のカンマがエスケープされて列がズレてしまう現象を何と呼ぶか？",
+        "choices": [
+          "A. 5C問題",
+          "B. 2038年問題",
+          "C. クロスサイトスクリプティング",
+          "D. 文字化け例外"
+        ],
+        "answer": "A. 5C問題",
+        "explanation": "文字コードのバイト列にバックスラッシュと同じ 0x5C が含まれることで起きる「5C問題」と呼ばれ、ロケール設定（setlocale）などで対策します。"
+      },
+      {
+        "type": "記述",
+        "question": "`fopen()` で開いたテキストファイル `$file` から1行ずつ読み込むための関数名を答えよ。",
+        "answer": "fgets",
+        "explanation": "`while ($line = fgets($file))` のようにして1行ずつ読み込みます。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    4
+  ],
+  "unitId": "11-5",
+  "unitTitle": "11-5. 変数と演算子②",
+  "unitSlug": "11-05-variables-and-operators-2",
+  "fetchedAt": "2026-12-08T07:52:20.829Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "11-5. 変数と演算子②",
+      "heading": "11. PHPプログラミング（1）",
+      "text": "11.1. PHPの基本文法\n11.2. 変数と演算子①\n11.3. データ型とデバッグ関数\n11.4. 変数と配列\n11.5. 変数と演算子②\n11.6. 制御構造\n11.7. その他の演算子\n11.8. 定義済み変数とGET・POST\n11.9. 定数\n11.10. 外部ファイルの読み込み\n\n【学習内容】\nPHPの基本的な記述・構造について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "11-5. 変数と演算子②",
+      "heading": "11.5. 変数と演算子② - 比較演算子",
+      "text": "■比較演算子\n左辺の値と右辺の値を比較して、その結果に応じた値を返す演算子です。\n\n比較演算子一覧：\n- == : $a == $b （$a と $b が等しい場合は、「TRUE」を返す）\n- === : $a === $b （$a と $b が等しく、かつ同じ型である場合は、「TRUE」を返す）\n- != : $a != $b （$a と $b が等しくない場合、「TRUE」を返す）\n- <> : $a <> $b （$a と $b が等しくない場合、「TRUE」を返す）\n- !== : $a !== $b （$a と $b が等しくない、または同じ型でない場合、「TRUE」を返す）\n- < : $a < $b （$a が $b より小さい場合、「TRUE」を返す）\n- > : $a > $b （$a が $b より大きい場合、「TRUE」を返す）\n- <= : $a <= $b （$a が $b より小さいか等しい場合、「TRUE」を返す）\n- >= : $a >= $b （$a が $b より大きいか等しい場合、「TRUE」を返す）\n- <=> : $a <=> $b （$a が $b より大きい ⇒ 1、等しい ⇒ 0、小さい ⇒ -1。※PHP7より追加された、宇宙船演算子）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "11-5. 変数と演算子②",
+      "heading": "11.5. 変数と演算子② - 比較演算子（サンプル）",
+      "text": "■比較演算子\nSample17.php の実行例。\n[図解] $a = 10 に対する比較結果：\nbool(true) $a == 10\nbool(true) $a === 10\nbool(true) $a != 15\nbool(false) $a <> 10\nbool(true) $a !== \"10\"\nbool(true) $a < 15\nbool(false) $a > 15\nbool(true) $a <= 10\nbool(true) $a >= 10\nint(-1) $a <=> 15\n\n【参考】\nboolean型の値は、数値や文字列に変換される際、「1」や「\"1\"」と型変換が行われるため、echo では 1が表示されます。（echo $a == 10; → 1）",
+      "codeBlocks": [
+        "<?php\n// Sample17.php\n$a = 10;\n\necho var_dump($a == 10).'$a == 10 <hr>';\necho var_dump($a === 10).'$a === 10 <hr>';\necho var_dump($a != 15).'$a != 15 <hr>';\necho var_dump($a <> 10).'$a <> 10 <hr>';\necho var_dump($a !== \"10\").'$a !== \"10\" <hr>';\necho var_dump($a < 15).'$a < 15 <hr>';\necho var_dump($a > 15).'$a > 15 <hr>';\necho var_dump($a <= 10).'$a <= 10 <hr>';\necho var_dump($a >= 10).'$a >= 10 <hr>';\necho var_dump($a <=> 15).'$a <=> 15 <hr>';\n?>",
+        "<?php\n$a = 10;\necho $a == 10;\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "11-5. 変数と演算子②",
+      "heading": "11.5. 変数と演算子② - 論理演算子",
+      "text": "■論理演算子\nTRUEやFALSEに対して論理演算を行うもので、if文などで条件分岐の判定に使われます。\n\n論理演算子一覧：\n- $a and $b または $a && $b : 論理積（$a、$bがともにTRUEならTRUE）\n- $a or $b または $a || $b : 論理和（$a、$bのどちらかがTRUEならTRUE）\n- $a xor $b : 排他的論理和（$a、$bがともにTRUEもしくはFALSEの場合FALSE）\n- !$a : 否定（$aがTRUEの場合FALSE、FALSEの場合TRUE）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "11-5. 変数と演算子②",
+      "heading": "11.5. 変数と演算子② - 論理演算子（サンプル）",
+      "text": "■論理演算子\nSample18.php の実行例。\n[図解] 実行結果：\nbool(true) bool(false)\nbool(true) bool(false)\nbool(true) bool(false)\n\n【参考】\nand や or、xor は、「=」の方が優先度が高いため、( ) を使って先に演算をしないと、異なる結果となります。",
+      "codeBlocks": [
+        "<?php\n// Sample18.php\n$a = (true and true);\n$b = true && false;\nvar_dump($a, $b);\necho \"<hr>\";\n\n$c = (false or true);\n$d = false || false;\nvar_dump($c, $d);\necho \"<hr>\";\n\n$e = (false xor true);\n$f = !true;\nvar_dump($e, $f);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p05.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "11-5. 変数と演算子②",
+      "pageCount": 5,
+      "slides": [
+        "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p01.png",
+        "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p02.png",
+        "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p03.png",
+        "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p04.png",
+        "raw/lamp-basics/slides/11-05-variables-and-operators-2/11-05-11-5-2-p05.png"
+      ]
+    }
+  ],
+  "slideCount": 5,
+  "fullText": "11.5. 変数と演算子②\n\n■比較演算子\n==（等しい）、===（値と型が等しい）、!= / <>（等しくない）、!==（値または型が異なる）、<、>、<=、>=、<=>（宇宙船演算子：PHP7追加、左が大なら1、等しいなら0、小なら-1）。boolean型のtrueをechoすると1が表示される。\n\n■論理演算子\nand / &&（論理積：両方TRUEならTRUE）、or / ||（論理和：どちらかTRUEならTRUE）、xor（排他的論理和：両方同じならFALSE）、!（否定：TRUE/FALSEを反転）。and/or/xor は = より優先度が低いため、代入時は () が必要。",
+  "studyMeta": {
+    "summary": "条件分岐などで使用する比較演算子と論理演算子について学びます。値のみを比較する == と型まで厳密に比較する === の違い、PHP7で追加された宇宙船演算子 (<=>)、および論理積 (&&/and)・論理和 (||/or)・排他的論理和 (xor)・否定 (!) の動作と優先順位の注意点を習得します。",
+    "keyPoints": [
+      "「==」は値のみを比較し、「===」は値とデータ型の両方が一致するか厳密に比較する。",
+      "等しくない比較には「!=」「<>」があり、型も含めた不一致は「!==」を使う。",
+      "宇宙船演算子「<=>」（PHP7追加）は、左辺が大きければ 1、等しければ 0、小さければ -1 を返す。",
+      "boolean型の true を echo すると、型変換により「1」と表示される。",
+      "論理演算子には論理積（&& / and）、論理和（|| / or）、排他的論理和（xor）、否定（!）がある。",
+      "and / or / xor は代入演算子「=」より優先度が低いため、代入と組み合わせる場合は () で囲む必要がある。"
+    ],
+    "terms": [
+      { "term": "比較演算子 (==, ===, !=, !==)", "meaning": "左辺と右辺の値を比較して TRUE / FALSE を返す演算子。=== と !== はデータ型まで厳密に比較する。" },
+      { "term": "宇宙船演算子 (<=>)", "meaning": "PHP7で追加された比較演算子。$a <=> $b は、$a>$b なら 1、$a==$b なら 0、$a<$b なら -1 を返す。" },
+      { "term": "論理積 (&& / and)", "meaning": "両辺がともに TRUE の場合のみ TRUE になる論理演算子。" },
+      { "term": "論理和 (|| / or)", "meaning": "左右のどちらか一方でも TRUE であれば TRUE になる論理演算子。" },
+      { "term": "排他的論理和 (xor)", "meaning": "左右の真偽が異なるときだけ TRUE、同じとき（両方TRUEまたは両方FALSE）は FALSE になる論理演算子。" },
+      { "term": "否定 (!)", "meaning": "TRUE を FALSE に、FALSE を TRUE に反転させる論理演算子。" }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "$a = 10; のとき、結果が TRUE になる比較式はどれか。",
+        "choices": ["A. $a === \"10\"", "B. $a !== \"10\"", "C. $a <> 10", "D. $a > 15"],
+        "answer": "B. $a !== \"10\"",
+        "explanation": "$a は整数型(int)の10、\"10\" は文字列型(string)なので型が異なり、!==（値または型が異なる）は TRUE になります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "PHP7で追加された宇宙船演算子 <=> を使って 10 <=> 15 を評価すると、戻り値は [ ____ ] になる。",
+        "answer": "-1",
+        "explanation": "左辺(10)が右辺(15)より小さいため、-1 が返されます。"
+      },
+      {
+        "type": "選択",
+        "question": "論理演算子 and / or / xor を使って変数へ代入する際に注意すべきことはどれか。",
+        "choices": [
+          "A. 代入演算子「=」より優先度が低いため、() で囲む必要がある",
+          "B. 数値型にしか使えない",
+          "C. PHP7以降では廃止された",
+          "D. 結果が常に文字列になる"
+        ],
+        "answer": "A. 代入演算子「=」より優先度が低いため、() で囲む必要がある",
+        "explanation": "and / or / xor は「=」より優先度が低いため、$a = (true and true); のように括弧で囲まないと意図しない結果になります。"
+      }
+    ]
+  }
+}

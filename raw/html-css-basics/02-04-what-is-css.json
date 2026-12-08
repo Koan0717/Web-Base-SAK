@@ -1,0 +1,267 @@
+{
+  "book": "HTML/CSS講座 基礎",
+  "bookSlug": "html-css-basics",
+  "syllabusRef": "HTML/CSS基礎講座",
+  "lessonNumbers": [
+    3
+  ],
+  "unitId": "2-4",
+  "unitTitle": "2-4. CSSとは",
+  "unitSlug": "02-04-what-is-css",
+  "fetchedAt": "2026-12-08T08:18:32.124Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "今回の内容",
+      "text": "・CSSの基本\n・値の単位と色の指定方式",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSとは - CSSの基本",
+      "text": "章扉：CSSの基本（本セクションのトピック）\n・CSSの基本（現在位置）\n・値の単位と色の指定方式",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSの基本",
+      "text": "CSS（Cascading Style Sheets）は、HTMLの見た目やレイアウトを定義するスタイルシート言語です。\n画面・紙・音声などの様々なメディアで要素がどのように表示されるかを指定します。\n\nCSSはW3Cの標準仕様で定義され、ウェブブラウザー間で標準化されています。\n以前はCSS1、CSS2.1、CSS3などのバージョン番号が付けられていましたが、現在はバージョン番号が廃止され、代わりにCSSの各機能が「モジュール」として独立して開発・公開されています。\n\nCSSを使用するメリットは、以下のような点が挙げられます。\n・メンテナンス性が向上する。更新しやすい。\n・HTMLの文書構造が保たれる。SEO、アクセシビリティ対策になる。\n・ページ全体のデザインを統一する。\n・表示の順番を変更したり、位置を調整したりする。\n・ユーザーのデバイスに応じてレスポンシブデザインを実現する。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSの基本（基本構文）",
+      "text": "CSSは、セレクタ・プロパティ・値で構成されます。\n\n1. セレクタ\nセレクタは、スタイルを適用する対象を指定します。\n例えば、HTMLの<p>タグ全てにスタイルを適用したい場合は、セレクタとしてpを使用します。\n\n2. プロパティ\nプロパティは、どのスタイルを変更するかを指定します。\n例えば、テキストの色を指定する場合はcolorプロパティを使います。\n\n3. 値\n値は、プロパティに対して設定する具体的なスタイルの内容です。\n例えば、colorプロパティの値としてblueを指定すると、テキストの色が青くなります。",
+      "codeBlocks": [
+        "セレクタ {プロパティ: 値;}\np {color: blue; /* テキストの色を青にする */}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSの基本（スタイルシートの指定方法）",
+      "text": "スタイルシートの指定方法は、3種類あり、それぞれ優先順位があります。\n1. インラインスタイル（直接HTML要素にstyle属性で指定）\n2. 内部スタイルシート（head要素内にstyle要素で指定）\n3. 外部スタイルシート（head要素内にlink要素で外部CSSファイルを指定）\n\n■ インラインスタイルの例\nHTML要素のstyle属性を使用して個々の要素に直接スタイルを指定します。\n\n■ 内部スタイルシートの例\nHTMLのhead要素内にstyle要素を使用して、ページごとにスタイルを指定します。",
+      "codeBlocks": [
+        "<p style=\"color: blue; font-size: 16px;\">青い16pxのテキストです。</p>",
+        "<head>\n  <style> p {color: blue;  font-size: 16px;}</style>\n</head>\n<body><p>青い16pxのテキストです。</p></body>"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSの基本（外部スタイルシートの例）",
+      "text": "■ 外部スタイルシートの例\n別ファイル（.css）にスタイルを記述し、HTMLファイルからリンクします。\n複数のHTMLページで同じスタイルを共有できます。",
+      "codeBlocks": [
+        "<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body><p>青い16pxのテキストです。</p></body>",
+        "p { color: blue; font-size: 16px;}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSの基本（コメント）",
+      "text": "CSSでは、「/*」と「*/」で囲まれた部分をコメントとして扱います。\nコメントは、複数行で記述することもできます。\nコードの説明やデバッグの際に使用します。",
+      "codeBlocks": [
+        "/* ここはコメント部分です。\n コメントは複数行でOKです。\n*/\np { color: gray; text-align: right; }"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSの基本（ディレクティブ：@charset）",
+      "text": "HTML文書の中で、特定の動作やスタイルを指定するためのタグや属性をディレクティブと言います。\nよく使用するディレクティブを2つ確認します。\n\n1. @charset\nCSSファイルの文字エンコーディング（文字コード）を指定するためのディレクティブです。\n@charsetは、CSSファイルの最初に記述します。\nスタイルがどの文字エンコーディングで記述されているかをブラウザに伝えます。\nHTMLとは別のエンコーディングをCSSに適用する場合、@charsetの指定が必要です。",
+      "codeBlocks": [
+        "/* charset.css */\n@charset \"UTF-8\";\nbody {\n  background-color: #f0f0f0;\n  color: #333;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSの基本（ディレクティブ：@import）",
+      "text": "2. @import\n@importは、別ファイルの外部スタイルシートを取り込む際に使用するディレクティブです。\n@importは、HTML内の<style>タグ内や外部スタイルシートの中で記述できます。\n\n上記では、main.css というCSSファイルにcascarding.cssをインポートしています。\n\n[LOOK]\nHTML内の<style>タグ内で@importでインポートされたスタイルシートは、<link>タグで読み込まれたスタイルシートに比べて優先度が低くなります。",
+      "codeBlocks": [
+        "/* import.css */\n@import url(\"cascarding.css\");\nbody {\n  background-color: #f0f0f0;\n  color: #333;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSとは - 値の単位と色の指定方式",
+      "text": "章扉：値の単位と色の指定方式（本セクションのトピック）\n・CSSの基本\n・値の単位と色の指定方式（現在位置）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSの構造（CSSで指定する値の単位）",
+      "text": "■ CSSで指定する値の単位\nCSSでは、要素の幅・高さ・フォントサイズ・余白（マージン）・内側の余白（パディング）などのプロパティに対して数値を指定する際の単位があります。\nCSSの単位には、絶対単位と相対単位の2種類があります。\n\n[表：CSSの単位一覧]\n【相対単位】\n・em：適用する要素のfont-sizeプロパティの値を1とする大きさ。\n・ex：適用する要素の小文字の「x」の高さを1とする大きさ。\n・%：基準値に対する割合をパーセントで指定する。プロパティ毎に基準値は異なる。\n\n【絶対単位】\n・px：1ピクセルを1とする大きさ。実際のサイズはディスプレイの解像度に依存します。\n・in：インチ(1in = 2.54cm)\n・cm：センチメートル\n・mm：ミリメートル\n・pt：ポイント(1pt = 1/72in = 0.3528mm)\n・pc：パイカ(1pc = 12pt)",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "CSSの構造（CSSでの色の指定方法）",
+      "text": "■ CSSでの色の指定方法\nCSSでは、様々な方法で色を指定することができます。\n\n1. キーワードによる指定\n140以上の色の名前（キーワード）が定義されており、それを使って色を指定することができます。\n\n2. 16進数カラーコード（Hex）による指定\n16進数のカラーコード（#RRGGBB形式）を使用して色を指定します。\n\n3. 関数による指定\nrgb()、rgba()、hsl()、hsla()などの関数を使用して色や透明度を指定します。",
+      "codeBlocks": [
+        "p {color: red;/* 赤 */ background-color: blue; /* 青 */ }",
+        "h1 {color: #ff0000; /* 赤 */ background-color: #00ff00; /* 緑 */}",
+        "h1{color: rgb(255, 0, 0); /* 赤 */}\nh2{background-color: rgba(0, 0, 255, 0.5); /* 半透明の青 */}\nh3{color: hsl(240, 100%, 50%); /* 青 */}\nh4{background-color: hsla(120, 100%, 50%, 0.3); /* 半透明の緑 */}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "2-4. CSSとは",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n・CSSは、HTMLの見た目やレイアウトを定義するスタイルシート言語です。\n・CSSは、セレクタ・プロパティ・値で構成されます。\n・CSSの指定方法は、インラインスタイル・内部スタイルシート・外部スタイルシートの3つがあります。\n・@charsetは、CSSファイルの文字エンコーディングを指定するためのディレクティブです。\n・@importは、別ファイルの外部スタイルシートを取り込む際に使用するディレクティブです。\n・CSSで指定する値の単位には、絶対単位と相対単位の2種類があります。\n・CSSでは、色をキーワード・16進数カラーコード・関数の3つの方法で指定できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p13.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "2-4. CSSとは",
+      "pageCount": 13,
+      "slides": [
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p01.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p02.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p03.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p04.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p05.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p06.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p07.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p08.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p09.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p10.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p11.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p12.png",
+        "raw/html-css-basics/slides/02-04-what-is-css/02-04-2-4-css-p13.png"
+      ]
+    }
+  ],
+  "slideCount": 13,
+  "fullText": "【今回の内容】\n・CSSの基本\n・値の単位と色の指定方式\n\n【CSSとは - CSSの基本】\n章扉：CSSの基本（本セクションのトピック）\n・CSSの基本（現在位置）\n・値の単位と色の指定方式\n\n【CSSの基本】\nCSS（Cascading Style Sheets）は、HTMLの見た目やレイアウトを定義するスタイルシート言語です。\n画面・紙・音声などの様々なメディアで要素がどのように表示されるかを指定します。\n\nCSSはW3Cの標準仕様で定義され、ウェブブラウザー間で標準化されています。\n以前はCSS1、CSS2.1、CSS3などのバージョン番号が付けられていましたが、現在はバージョン番号が廃止され、代わりにCSSの各機能が「モジュール」として独立して開発・公開されています。\n\nCSSを使用するメリットは、以下のような点が挙げられます。\n・メンテナンス性が向上する。更新しやすい。\n・HTMLの文書構造が保たれる。SEO、アクセシビリティ対策になる。\n・ページ全体のデザインを統一する。\n・表示の順番を変更したり、位置を調整したりする。\n・ユーザーのデバイスに応じてレスポンシブデザインを実現する。\n\n【CSSの基本（基本構文）】\nCSSは、セレクタ・プロパティ・値で構成されます。\n\n1. セレクタ\nセレクタは、スタイルを適用する対象を指定します。\n例えば、HTMLの<p>タグ全てにスタイルを適用したい場合は、セレクタとしてpを使用します。\n\n2. プロパティ\nプロパティは、どのスタイルを変更するかを指定します。\n例えば、テキストの色を指定する場合はcolorプロパティを使います。\n\n3. 値\n値は、プロパティに対して設定する具体的なスタイルの内容です。\n例えば、colorプロパティの値としてblueを指定すると、テキストの色が青くなります。\n\nセレクタ {プロパティ: 値;}\np {color: blue; /* テキストの色を青にする */}\n\n【CSSの基本（スタイルシートの指定方法）】\nスタイルシートの指定方法は、3種類あり、それぞれ優先順位があります。\n1. インラインスタイル（直接HTML要素にstyle属性で指定）\n2. 内部スタイルシート（head要素内にstyle要素で指定）\n3. 外部スタイルシート（head要素内にlink要素で外部CSSファイルを指定）\n\n■ インラインスタイルの例\nHTML要素のstyle属性を使用して個々の要素に直接スタイルを指定します。\n\n■ 内部スタイルシートの例\nHTMLのhead要素内にstyle要素を使用して、ページごとにスタイルを指定します。\n\n<p style=\"color: blue; font-size: 16px;\">青い16pxのテキストです。</p>\n\n<head>\n  <style> p {color: blue;  font-size: 16px;}</style>\n</head>\n<body><p>青い16pxのテキストです。</p></body>\n\n【CSSの基本（外部スタイルシートの例）】\n■ 外部スタイルシートの例\n別ファイル（.css）にスタイルを記述し、HTMLファイルからリンクします。\n複数のHTMLページで同じスタイルを共有できます。\n\n<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body><p>青い16pxのテキストです。</p></body>\n\np { color: blue; font-size: 16px;}\n\n【CSSの基本（コメント）】\nCSSでは、「/*」と「*/」で囲まれた部分をコメントとして扱います。\nコメントは、複数行で記述することもできます。\nコードの説明やデバッグの際に使用します。\n\n/* ここはコメント部分です。\n コメントは複数行でOKです。\n*/\np { color: gray; text-align: right; }\n\n【CSSの基本（ディレクティブ：@charset）】\nHTML文書の中で、特定の動作やスタイルを指定するためのタグや属性をディレクティブと言います。\nよく使用するディレクティブを2つ確認します。\n\n1. @charset\nCSSファイルの文字エンコーディング（文字コード）を指定するためのディレクティブです。\n@charsetは、CSSファイルの最初に記述します。\nスタイルがどの文字エンコーディングで記述されているかをブラウザに伝えます。\nHTMLとは別のエンコーディングをCSSに適用する場合、@charsetの指定が必要です。\n\n/* charset.css */\n@charset \"UTF-8\";\nbody {\n  background-color: #f0f0f0;\n  color: #333;\n}\n\n【CSSの基本（ディレクティブ：@import）】\n2. @import\n@importは、別ファイルの外部スタイルシートを取り込む際に使用するディレクティブです。\n@importは、HTML内の<style>タグ内や外部スタイルシートの中で記述できます。\n\n上記では、main.css というCSSファイルにcascarding.cssをインポートしています。\n\n[LOOK]\nHTML内の<style>タグ内で@importでインポートされたスタイルシートは、<link>タグで読み込まれたスタイルシートに比べて優先度が低くなります。\n\n/* import.css */\n@import url(\"cascarding.css\");\nbody {\n  background-color: #f0f0f0;\n  color: #333;\n}\n\n【CSSとは - 値の単位と色の指定方式】\n章扉：値の単位と色の指定方式（本セクションのトピック）\n・CSSの基本\n・値の単位と色の指定方式（現在位置）\n\n【CSSの構造（CSSで指定する値の単位）】\n■ CSSで指定する値の単位\nCSSでは、要素の幅・高さ・フォントサイズ・余白（マージン）・内側の余白（パディング）などのプロパティに対して数値を指定する際の単位があります。\nCSSの単位には、絶対単位と相対単位の2種類があります。\n\n[表：CSSの単位一覧]\n【相対単位】\n・em：適用する要素のfont-sizeプロパティの値を1とする大きさ。\n・ex：適用する要素の小文字の「x」の高さを1とする大きさ。\n・%：基準値に対する割合をパーセントで指定する。プロパティ毎に基準値は異なる。\n\n【絶対単位】\n・px：1ピクセルを1とする大きさ。実際のサイズはディスプレイの解像度に依存します。\n・in：インチ(1in = 2.54cm)\n・cm：センチメートル\n・mm：ミリメートル\n・pt：ポイント(1pt = 1/72in = 0.3528mm)\n・pc：パイカ(1pc = 12pt)\n\n【CSSの構造（CSSでの色の指定方法）】\n■ CSSでの色の指定方法\nCSSでは、様々な方法で色を指定することができます。\n\n1. キーワードによる指定\n140以上の色の名前（キーワード）が定義されており、それを使って色を指定することができます。\n\n2. 16進数カラーコード（Hex）による指定\n16進数のカラーコード（#RRGGBB形式）を使用して色を指定します。\n\n3. 関数による指定\nrgb()、rgba()、hsl()、hsla()などの関数を使用して色や透明度を指定します。\n\np {color: red;/* 赤 */ background-color: blue; /* 青 */ }\n\nh1 {color: #ff0000; /* 赤 */ background-color: #00ff00; /* 緑 */}\n\nh1{color: rgb(255, 0, 0); /* 赤 */}\nh2{background-color: rgba(0, 0, 255, 0.5); /* 半透明の青 */}\nh3{color: hsl(240, 100%, 50%); /* 青 */}\nh4{background-color: hsla(120, 100%, 50%, 0.3); /* 半透明の緑 */}\n\n【今回のまとめ】\n今回のまとめです。以下のポイントを押さえておきましょう。\n・CSSは、HTMLの見た目やレイアウトを定義するスタイルシート言語です。\n・CSSは、セレクタ・プロパティ・値で構成されます。\n・CSSの指定方法は、インラインスタイル・内部スタイルシート・外部スタイルシートの3つがあります。\n・@charsetは、CSSファイルの文字エンコーディングを指定するためのディレクティブです。\n・@importは、別ファイルの外部スタイルシートを取り込む際に使用するディレクティブです。\n・CSSで指定する値の単位には、絶対単位と相対単位の2種類があります。\n・CSSでは、色をキーワード・16進数カラーコード・関数の3つの方法で指定できます。",
+  "studyMeta": {
+    "summary": "CSS（Cascading Style Sheets）は、HTMLの見た目やレイアウトを定義するスタイルシート言語です。基本構文は「セレクタ { プロパティ: 値; }」で構成され、インライン・内部・外部の3種類の指定方法があります。また、@charsetや@importといったディレクティブ、相対単位・絶対単位などの値の単位、キーワード・16進数・関数による色の指定方法を学びます。",
+    "keyPoints": [
+      "CSSはHTMLの見た目やレイアウトを定義する言語で、現在はバージョン番号ではなく機能ごとの「モジュール」として開発されている",
+      "CSSの基本構文は「セレクタ」「プロパティ」「値」の3要素で構成される",
+      "スタイルシートの指定方法は「インラインスタイル」「内部スタイルシート」「外部スタイルシート」の3種類がある",
+      "CSSのコメントは /* と */ で囲み、複数行での記述も可能",
+      "@charset はCSSファイルの文字コードを指定するディレクティブで、ファイルの先頭に記述する",
+      "@import は外部スタイルシートを取り込むディレクティブだが、<link>タグより優先度が低くなる",
+      "値の単位には相対単位（em, ex, %）と絶対単位（px, in, cm, mm, pt, pc）の2種類がある",
+      "色の指定方法にはキーワード、16進数カラーコード（#RRGGBB）、関数（rgb, rgba, hsl, hsla）の3種類がある"
+    ],
+    "terms": [
+      {
+        "term": "CSS (Cascading Style Sheets)",
+        "meaning": "HTMLの見た目やレイアウトを定義するスタイルシート言語。"
+      },
+      {
+        "term": "セレクタ",
+        "meaning": "CSSでスタイルを適用する対象のHTML要素を指定する部分。"
+      },
+      {
+        "term": "プロパティ",
+        "meaning": "どのスタイル（色、文字サイズなど）を変更するかを指定する項目。"
+      },
+      {
+        "term": "インラインスタイル",
+        "meaning": "HTML要素のstyle属性に直接スタイルを記述する指定方法。"
+      },
+      {
+        "term": "内部スタイルシート",
+        "meaning": "HTMLのhead要素内にstyle要素を記述してページごとにスタイルを指定する方法。"
+      },
+      {
+        "term": "外部スタイルシート",
+        "meaning": "別ファイル（.css）にスタイルを記述し、head要素内のlink要素で読み込む方法。複数ページで共有できる。"
+      },
+      {
+        "term": "@charset",
+        "meaning": "CSSファイルの文字エンコーディング（文字コード）を指定するディレクティブ。ファイルの先頭に記述する。"
+      },
+      {
+        "term": "@import",
+        "meaning": "別ファイルの外部スタイルシートを取り込むためのディレクティブ。"
+      },
+      {
+        "term": "相対単位 (em / ex / %)",
+        "meaning": "基準となる要素のフォントサイズや親要素の値などに対する相対的な大きさで指定する単位。"
+      },
+      {
+        "term": "絶対単位 (px / pt / cm など)",
+        "meaning": "ピクセルや物理的な長さなど、固定の基準で大きさを指定する単位。"
+      },
+      {
+        "term": "16進数カラーコード (Hex)",
+        "meaning": "#RRGGBB形式で赤・緑・青の値を16進数で指定する色の表現方法。"
+      },
+      {
+        "term": "rgba() / hsla()",
+        "meaning": "色に加えて透明度（アルファ値：0〜1）を指定できるCSSの色関数。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "複数のHTMLページで同じスタイルを共有したい場合、最も適したCSSの指定方法はどれか？",
+        "choices": [
+          "A. 外部スタイルシート",
+          "B. 内部スタイルシート",
+          "C. インラインスタイル",
+          "D. @charsetディレクティブ"
+        ],
+        "answer": "A. 外部スタイルシート",
+        "explanation": "外部スタイルシートは別ファイル（.css）にスタイルを記述して<link>要素で読み込むため、複数のHTMLページで同じデザインを共有できメンテナンス性が高まります。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "CSSで文字エンコーディングを指定するディレクティブは [ ____ ] であり、CSSファイルの最初に記述する。",
+        "answer": "@charset",
+        "explanation": "@charset \"UTF-8\"; のようにファイルの先頭に記述して文字コードを指定します。"
+      },
+      {
+        "type": "選択",
+        "question": "CSSの値の単位のうち、「相対単位」に分類される組み合わせはどれか？",
+        "choices": [
+          "A. em, ex, %",
+          "B. px, pt, pc",
+          "C. cm, mm, in",
+          "D. px, em, %"
+        ],
+        "answer": "A. em, ex, %",
+        "explanation": "em、ex、%は基準値に対する相対単位です。px、in、cm、mm、pt、pcは絶対単位に分類されます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "CSSでコメントを記述するときは [ ____ ] と */ で囲む。",
+        "answer": "/*",
+        "explanation": "CSSのコメントは /* と */ で囲んで記述し、複数行にまたがることもできます。"
+      },
+      {
+        "type": "記述",
+        "question": "CSSの「セレクタ」「プロパティ」「値」のそれぞれの役割を簡潔に説明せよ。",
+        "answer": "セレクタはスタイルを適用する対象を指定し、プロパティは変更するスタイルの種類を指定し、値はプロパティに設定する具体的な内容を指定する。",
+        "explanation": "例：p { color: blue; } では、pがセレクタ、colorがプロパティ、blueが値にあたります。"
+      }
+    ]
+  }
+}

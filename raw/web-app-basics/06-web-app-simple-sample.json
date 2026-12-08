@@ -1,0 +1,235 @@
+{
+  "book": "Webアプリケーション基礎",
+  "bookSlug": "web-app-basics",
+  "syllabusRef": "Webアプリケーション講座 基礎",
+  "lessonNumbers": [
+    10,
+    11
+  ],
+  "unitId": "6",
+  "unitTitle": "6. Webアプリケーション簡易サンプル",
+  "unitSlug": "06-web-app-simple-sample",
+  "fetchedAt": "2026-12-08T08:34:58.089Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "Webアプリケーション簡易サンプル",
+      "text": "06 Webアプリケーション簡易サンプル\n\nこの章で学ぶポイント:\n- TODOサンプル\n- 社員名簿サンプル\n- コードの読み方（流れを掴む）\n- 行番号付きで処理の順番を追う",
+      "codeBlocks": [],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "サンプルの要件と構成",
+      "text": "- 開発言語: PHP\n- 目的: データの「入力」・「一覧表示」・「保存」という、Webアプリケーションの基本的なデータの流れを把握する\n- システム構成: クライアント → Apache → アプリ → 簡易データストア\n\nポイント: 詳細なコード記述よりも、「データがどう流れて保存されるか」の仕組みを理解しましょう。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "TODOアプリ：要件とフロー",
+      "text": "- 機能：追加、一覧表示\n- 画面：一覧（入力欄付き）\n- データ：CSVファイルで保存\n\nポイント: 学習目的は“流れ”の理解。作り込みは最小でOK",
+      "codeBlocks": [],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "TODOアプリ：追加＋一覧（CSV読み込み部）",
+      "text": "todo.php（1〜13行目）: CSVファイル（todo.csv）が存在すれば fopen('r') で開き、fgetcsv() で1行ずつ読み込んで $todos 配列に title と done フラグを格納し、fclose() で閉じる。",
+      "codeBlocks": [
+        "<?php\n$file = 'todo.csv';\n// CSVからTODOリストを読み込む\n$todos = [];\nif (file_exists($file)) {\n  $fp = fopen($file, 'r');\n  while (($row = fgetcsv($fp)) !== false) {\n    if (count($row) >= 2) {\n      $todos[] = ['title' => $row[0], 'done' => $row[1] === '1'];\n    }\n  }\n  fclose($fp);\n}"
+      ],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "TODOアプリ：追加＋一覧（POST処理・CSV書き込み部）",
+      "text": "todo.php（14〜30行目）: POSTリクエスト時に $_POST['title'] を trim() で整形し、空でなければ $todos に追加する。その後 fopen('w') と fputcsv() で全件をCSVファイルに書き込み、header('Location: todo.php') と exit でリダイレクト（PRGパターン）する。",
+      "codeBlocks": [
+        "// POSTリクエスト処理\nif ($_SERVER['REQUEST_METHOD'] === 'POST') {\n  $t = trim($_POST['title'] ?? '');\n  if ($t !== '') {\n    $todos[] = ['title' => $t, 'done' => false];\n  }\n  // CSVに書き込む\n  $fp = fopen($file, 'w');\n  foreach ($todos as $todo) {\n    fputcsv($fp, [$todo['title'], $todo['done'] ? '1' : '0']);\n  }\n  fclose($fp);\n\n  header('Location: todo.php');\n  exit;\n}\n?>"
+      ],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "TODOアプリ：追加＋一覧（HTML出力部）",
+      "text": "todo.php（31〜37行目）: POST送信フォームと、$todos を foreach でループして一覧表示するHTML部。出力時には htmlspecialchars() でエスケープ処理を行っている。\n\nポイント: ファイル保存でも「入力→処理→出力」の流れは同じ",
+      "codeBlocks": [
+        "<h1>TODO</h1>\n<form method=\"post\"><input name=\"title\"><button>追加</button></form>\n<ul>\n  <?php foreach ($todos as $v): ?>\n    <li><?= htmlspecialchars($v['title']) ?><?= $v['done'] ? '（完了）' : '' ?></li>\n  <?php endforeach; ?>\n</ul>"
+      ],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "社員名簿：画面フロー",
+      "text": "[図解] 社員名簿の画面フロー: 一覧画面 (List) → 追加フォーム (Form) → 追加処理 (Process) → リダイレクト (Redirect)\n\n入力項目 (Input):\n- 氏名 (Name): 社員の名前を入力\n- 部署 (Dept): 所属部署を入力\n- メール (Email): 連絡先メールアドレス\n\nバリデーション概要:\n- 必須チェック: 全ての項目が入力されているか\n- 形式チェック: メールアドレスの形式（@有無など）\n- 長さチェック: 極端に長い文字列を制限\n\nポイント: 「一覧表示」と「データ追加」というWebアプリの最も基本的なサイクルを確認します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "社員名簿：一覧表示（CSV読み込み部）",
+      "text": "list.php（1〜12行目）: members.csv が存在すれば fopen('r') と fgetcsv() で読み込み、氏名（name）と部署（dept）を $data 配列へ格納する。",
+      "codeBlocks": [
+        "<?php\n$data = [];\nif (file_exists('members.csv')) {\n  $fp = fopen('members.csv', 'r');\n  while (($row = fgetcsv($fp)) !== false) {\n    if (count($row) >= 2) {\n      $data[] = ['name' => $row[0], 'dept' => $row[1]];\n    }\n  }\n  fclose($fp);\n}\n?>"
+      ],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "社員名簿：一覧表示（HTML出力部）",
+      "text": "list.php（13〜20行目）: $data を foreach で展開し、氏名と部署を htmlspecialchars() でエスケープしながらリスト表示する。\n\nポイント: 出力時は必ずエスケープ（XSS対策）を行う",
+      "codeBlocks": [
+        "<h1>社員一覧</h1>\n<ul>\n  <?php foreach ($data as $m): ?>\n    <li>\n      <?= htmlspecialchars($m['name']) ?> (<?= htmlspecialchars($m['dept']) ?>)\n    </li>\n  <?php endforeach; ?>\n</ul>"
+      ],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "社員名簿：追加フォーム",
+      "text": "form.html（1〜7行目）: UTF-8のmetaタグを指定し、action=\"process.php\" method=\"post\" で氏名（name）と部署（dept）を送信するフォーム。\n\nポイント: ファイルをUTF-8で保存する場合は、metaタグを入れる",
+      "codeBlocks": [
+        "<meta charset=\"utf-8\">\n<h1>追加</h1>\n<form action=\"process.php\" method=\"post\">\n  <input name=\"name\">\n  <input name=\"dept\">\n  <input type=\"submit\" value=\"送信\">\n</form>"
+      ],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "社員名簿：追加処理",
+      "text": "process.php（1〜15行目）: $_POST から name と dept を受け取って trim() し、どちらかが空なら form.html へリダイレクトする（必須チェック）。入力が揃っていれば members.csv を追記モード ('a') で開いて fputcsv() で1行追記し、list.php へリダイレクトする。\n\nポイント: 必須チェック → 保存 → リダイレクト の基本の流れ",
+      "codeBlocks": [
+        "<?php\n$name = trim($_POST['name'] ?? '');\n$dept = trim($_POST['dept'] ?? '');\n\nif ($name === '' || $dept === '') {\n  header('Location: form.html');\n  exit;\n}\n\n$fp = fopen('members.csv', 'a');\nfputcsv($fp, [$name, $dept]);\nfclose($fp);\n\nheader('Location: list.php');\nexit;"
+      ],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "データ保存の選択肢",
+      "text": "データ保存方式の比較:\n- ファイル (JSON/CSV) | メリット: 手軽に利用できる、特別な構築作業が不要 | デメリット: 同時更新に弱い（競合しやすい）、データ検索や集計が遅い\n- RDB (MySQL等) | メリット: 同時性・検索・整合性に強い、複雑な条件での抽出が得意 | デメリット: DBサーバの構築・運用が必要、SQLの習得コストがかかる\n\n学習段階に応じて選ぶ:\n初学者はファイル保存で「流れ」を掴み、実務レベルではRDBを採用するのが一般的です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "次に進むためのポイント",
+      "text": "- PHP文法の基礎: 基本的な構文、関数、クラスなどの言語仕様を深く学ぶ\n- HTML/CSSの強化: 見やすく使いやすいUIを作るためのフロントエンド技術\n- セッション・バリデーションの実装演習: セキュリティとユーザビリティを意識した実践的な実装力\n\nポイント: “読める → 書ける → 設計できる”の順で伸ばす",
+      "codeBlocks": [],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "heading": "第6章 まとめ",
+      "text": "- 社員名簿/TODOで「入力→処理→保存→表示」を体験\n- 行番号で処理の順番を追うと理解が深まる\n- 実務ではDBと安全対策を前提に発展させる",
+      "codeBlocks": [],
+      "screenshotPath": "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p14.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "1-6. Webアプリケーション簡易サンプル",
+      "pageCount": 14,
+      "slides": [
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p01.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p02.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p03.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p04.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p05.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p06.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p07.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p08.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p09.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p10.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p11.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p12.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p13.png",
+        "raw/web-app-basics/slides/06-web-app-simple-sample/01-06-1-6-web-p14.png"
+      ]
+    }
+  ],
+  "slideCount": 14,
+  "fullText": "## Webアプリケーション簡易サンプル\n06 Webアプリケーション簡易サンプル\n\nこの章で学ぶポイント:\n- TODOサンプル\n- 社員名簿サンプル\n- コードの読み方（流れを掴む）\n- 行番号付きで処理の順番を追う\n\n## サンプルの要件と構成\n- 開発言語: PHP\n- 目的: データの「入力」・「一覧表示」・「保存」という、Webアプリケーションの基本的なデータの流れを把握する\n- システム構成: クライアント → Apache → アプリ → 簡易データストア\n\nポイント: 詳細なコード記述よりも、「データがどう流れて保存されるか」の仕組みを理解しましょう。\n\n## TODOアプリ：要件とフロー\n- 機能：追加、一覧表示\n- 画面：一覧（入力欄付き）\n- データ：CSVファイルで保存\n\nポイント: 学習目的は“流れ”の理解。作り込みは最小でOK\n\n## TODOアプリ：追加＋一覧（CSV読み込み部）\ntodo.php（1〜13行目）: CSVファイル（todo.csv）が存在すれば fopen('r') で開き、fgetcsv() で1行ずつ読み込んで $todos 配列に title と done フラグを格納し、fclose() で閉じる。\n\n```\n<?php\n$file = 'todo.csv';\n// CSVからTODOリストを読み込む\n$todos = [];\nif (file_exists($file)) {\n  $fp = fopen($file, 'r');\n  while (($row = fgetcsv($fp)) !== false) {\n    if (count($row) >= 2) {\n      $todos[] = ['title' => $row[0], 'done' => $row[1] === '1'];\n    }\n  }\n  fclose($fp);\n}\n```\n\n## TODOアプリ：追加＋一覧（POST処理・CSV書き込み部）\ntodo.php（14〜30行目）: POSTリクエスト時に $_POST['title'] を trim() で整形し、空でなければ $todos に追加する。その後 fopen('w') と fputcsv() で全件をCSVファイルに書き込み、header('Location: todo.php') と exit でリダイレクト（PRGパターン）する。\n\n```\n// POSTリクエスト処理\nif ($_SERVER['REQUEST_METHOD'] === 'POST') {\n  $t = trim($_POST['title'] ?? '');\n  if ($t !== '') {\n    $todos[] = ['title' => $t, 'done' => false];\n  }\n  // CSVに書き込む\n  $fp = fopen($file, 'w');\n  foreach ($todos as $todo) {\n    fputcsv($fp, [$todo['title'], $todo['done'] ? '1' : '0']);\n  }\n  fclose($fp);\n\n  header('Location: todo.php');\n  exit;\n}\n?>\n```\n\n## TODOアプリ：追加＋一覧（HTML出力部）\ntodo.php（31〜37行目）: POST送信フォームと、$todos を foreach でループして一覧表示するHTML部。出力時には htmlspecialchars() でエスケープ処理を行っている。\n\nポイント: ファイル保存でも「入力→処理→出力」の流れは同じ\n\n```\n<h1>TODO</h1>\n<form method=\"post\"><input name=\"title\"><button>追加</button></form>\n<ul>\n  <?php foreach ($todos as $v): ?>\n    <li><?= htmlspecialchars($v['title']) ?><?= $v['done'] ? '（完了）' : '' ?></li>\n  <?php endforeach; ?>\n</ul>\n```\n\n## 社員名簿：画面フロー\n[図解] 社員名簿の画面フロー: 一覧画面 (List) → 追加フォーム (Form) → 追加処理 (Process) → リダイレクト (Redirect)\n\n入力項目 (Input):\n- 氏名 (Name): 社員の名前を入力\n- 部署 (Dept): 所属部署を入力\n- メール (Email): 連絡先メールアドレス\n\nバリデーション概要:\n- 必須チェック: 全ての項目が入力されているか\n- 形式チェック: メールアドレスの形式（@有無など）\n- 長さチェック: 極端に長い文字列を制限\n\nポイント: 「一覧表示」と「データ追加」というWebアプリの最も基本的なサイクルを確認します。\n\n## 社員名簿：一覧表示（CSV読み込み部）\nlist.php（1〜12行目）: members.csv が存在すれば fopen('r') と fgetcsv() で読み込み、氏名（name）と部署（dept）を $data 配列へ格納する。\n\n```\n<?php\n$data = [];\nif (file_exists('members.csv')) {\n  $fp = fopen('members.csv', 'r');\n  while (($row = fgetcsv($fp)) !== false) {\n    if (count($row) >= 2) {\n      $data[] = ['name' => $row[0], 'dept' => $row[1]];\n    }\n  }\n  fclose($fp);\n}\n?>\n```\n\n## 社員名簿：一覧表示（HTML出力部）\nlist.php（13〜20行目）: $data を foreach で展開し、氏名と部署を htmlspecialchars() でエスケープしながらリスト表示する。\n\nポイント: 出力時は必ずエスケープ（XSS対策）を行う\n\n```\n<h1>社員一覧</h1>\n<ul>\n  <?php foreach ($data as $m): ?>\n    <li>\n      <?= htmlspecialchars($m['name']) ?> (<?= htmlspecialchars($m['dept']) ?>)\n    </li>\n  <?php endforeach; ?>\n</ul>\n```\n\n## 社員名簿：追加フォーム\nform.html（1〜7行目）: UTF-8のmetaタグを指定し、action=\"process.php\" method=\"post\" で氏名（name）と部署（dept）を送信するフォーム。\n\nポイント: ファイルをUTF-8で保存する場合は、metaタグを入れる\n\n```\n<meta charset=\"utf-8\">\n<h1>追加</h1>\n<form action=\"process.php\" method=\"post\">\n  <input name=\"name\">\n  <input name=\"dept\">\n  <input type=\"submit\" value=\"送信\">\n</form>\n```\n\n## 社員名簿：追加処理\nprocess.php（1〜15行目）: $_POST から name と dept を受け取って trim() し、どちらかが空なら form.html へリダイレクトする（必須チェック）。入力が揃っていれば members.csv を追記モード ('a') で開いて fputcsv() で1行追記し、list.php へリダイレクトする。\n\nポイント: 必須チェック → 保存 → リダイレクト の基本の流れ\n\n```\n<?php\n$name = trim($_POST['name'] ?? '');\n$dept = trim($_POST['dept'] ?? '');\n\nif ($name === '' || $dept === '') {\n  header('Location: form.html');\n  exit;\n}\n\n$fp = fopen('members.csv', 'a');\nfputcsv($fp, [$name, $dept]);\nfclose($fp);\n\nheader('Location: list.php');\nexit;\n```\n\n## データ保存の選択肢\nデータ保存方式の比較:\n- ファイル (JSON/CSV) | メリット: 手軽に利用できる、特別な構築作業が不要 | デメリット: 同時更新に弱い（競合しやすい）、データ検索や集計が遅い\n- RDB (MySQL等) | メリット: 同時性・検索・整合性に強い、複雑な条件での抽出が得意 | デメリット: DBサーバの構築・運用が必要、SQLの習得コストがかかる\n\n学習段階に応じて選ぶ:\n初学者はファイル保存で「流れ」を掴み、実務レベルではRDBを採用するのが一般的です。\n\n## 次に進むためのポイント\n- PHP文法の基礎: 基本的な構文、関数、クラスなどの言語仕様を深く学ぶ\n- HTML/CSSの強化: 見やすく使いやすいUIを作るためのフロントエンド技術\n- セッション・バリデーションの実装演習: セキュリティとユーザビリティを意識した実践的な実装力\n\nポイント: “読める → 書ける → 設計できる”の順で伸ばす\n\n## 第6章 まとめ\n- 社員名簿/TODOで「入力→処理→保存→表示」を体験\n- 行番号で処理の順番を追うと理解が深まる\n- 実務ではDBと安全対策を前提に発展させる",
+  "studyMeta": {
+    "summary": "PHPとCSVファイルを使った2つの簡易Webアプリ（「TODOアプリ」と「社員名簿」）のコードを通じて、「入力→検証→処理→保存→リダイレクト→一覧表示」という基本サイクルを学ぶ単元です。fopen/fgetcsv/fputcsvによるファイル操作、htmlspecialcharsによるXSS対策、header('Location: ...')によるリダイレクト、およびファイル保存とRDBの比較を解説しています。",
+    "keyPoints": [
+      "TODOアプリ（todo.php）は1ファイルでCSV読み込み・POST追加＆保存・リダイレクト・一覧表示を完結させている",
+      "社員名簿は list.php（一覧）・form.html（入力フォーム）・process.php（検証・追記保存・リダイレクト）の3ファイルに役割分離している",
+      "POST処理後は header('Location: ...') と exit でリダイレクトし、二重送信を防ぎつつ一覧画面へ遷移させる",
+      "HTML出力時は必ず htmlspecialchars() でエスケープ処理を行いXSSを防ぐ",
+      "UTF-8で保存したHTMLファイルには <meta charset=\"utf-8\"> を記述して文字化けを防ぐ",
+      "CSV等のファイル保存は手軽だが同時更新や検索に弱いため、実務レベルでは同時性・検索・整合性に強いRDB（MySQL等）を採用する"
+    ],
+    "terms": [
+      {
+        "term": "fopen / fgetcsv / fputcsv / fclose",
+        "meaning": "PHPでCSVファイルを開き（'r'読込/'w'上書/'a'追記）、1行ずつ読み書きして閉じるファイル操作関数群。"
+      },
+      {
+        "term": "header('Location: ...') + exit",
+        "meaning": "HTTPレスポンスのLocationヘッダで指定URLへリダイレクトし、以降のPHP実行を終了させる定番パターン。"
+      },
+      {
+        "term": "$_SERVER['REQUEST_METHOD']",
+        "meaning": "現在のHTTPリクエストのメソッド（'GET' や 'POST' など）を取得するPHPのスーパーグローバル変数。"
+      },
+      {
+        "term": "trim() / ??（Null合体演算子）",
+        "meaning": "trim()は文字列前後の空白を除去し、??は左辺が未定義・nullのときに右辺のデフォルト値を返す。"
+      },
+      {
+        "term": "<meta charset=\"utf-8\">",
+        "meaning": "HTMLファイルの文字エンコーディングがUTF-8であることをブラウザに伝え、文字化けを防ぐタグ。"
+      },
+      {
+        "term": "ファイル保存 vs RDB",
+        "meaning": "ファイル（CSV/JSON）は手軽だが同時更新や検索に弱く、RDB（MySQL等）は構築コストがあるが同時性・検索・整合性に強い。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "社員名簿の process.php で、既存の members.csv の末尾に新しい1行を追記するために使用している fopen のモードはどれか？",
+        "choices": [
+          "A. 'r'",
+          "B. 'w'",
+          "C. 'a'",
+          "D. 'x'"
+        ],
+        "answer": "C. 'a'",
+        "explanation": "'r'は読み込み、'w'は上書き、'a'は末尾への追記（append）モードです。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "PHPでデータを保存した後に一覧画面へ遷移させる際は、header('Location: list.php'); を実行した直後に [ ____ ]; を書いて処理を終了させる。",
+        "answer": "exit",
+        "explanation": "header('Location: ...') だけではスクリプトの実行が続いてしまうため、直後に exit; を記述します。"
+      },
+      {
+        "type": "選択",
+        "question": "CSVやJSONによるファイル保存と比較した、RDB（MySQL等）のメリットとして正しいものはどれか？",
+        "choices": [
+          "A. DBサーバの構築や運用が一切不要である",
+          "B. 同時更新・検索・整合性に強く、複雑な条件での抽出が得意である",
+          "C. SQLを学ぶ必要がなく初学者でも即座に使える",
+          "D. 出力時のXSS対策（htmlspecialchars）が不要になる"
+        ],
+        "answer": "B. 同時更新・検索・整合性に強く、複雑な条件での抽出が得意である",
+        "explanation": "ファイル保存は手軽ですが同時更新の競合や検索速度に弱く、実務では同時性・検索・整合性に強いRDBが使われます。"
+      }
+    ]
+  }
+}

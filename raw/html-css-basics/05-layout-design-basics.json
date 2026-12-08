@@ -1,0 +1,505 @@
+{
+  "book": "HTML/CSS講座 基礎",
+  "bookSlug": "html-css-basics",
+  "syllabusRef": "HTML/CSS基礎講座",
+  "lessonNumbers": [
+    3
+  ],
+  "unitId": "5",
+  "unitTitle": "5. レイアウトデザインの基礎",
+  "unitSlug": "05-layout-design-basics",
+  "fetchedAt": "2026-12-08T08:29:19.654Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "今回の内容",
+      "text": "・マルチデバイス対応\n・レスポンシブデザイン",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン",
+      "text": "【トピック】マルチデバイス対応（これから学習する項目）\n・レスポンシブデザイン",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン - マルチデバイス対応",
+      "text": "ウェブサイトは、様々なデバイスでアクセスされます。\n様々なデバイスに対応し、最適な表示と操作性を提供する設計を「マルチデバイス対応」と言います。\n\n[図解] 1つのサーバーからノートPC・スマートフォン・タブレットの3種類のデバイスへ矢印が伸びており、1つのウェブサイトが多様なデバイスからアクセスされる様子を示している。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン - マルチデバイス対応",
+      "text": "以下に示すのは、サイトの仕組みによるマルチデバイス対応方法です。\n\n1. レスポンシブデザイン\nCSSメディアクエリを用い、画面サイズ・解像度に合わせレイアウトを動的に調整する。\n・同じURLと同じHTMLコードを使用するため、SEOに有利です。\n・管理が簡単で、1つのコードベースを維持するだけで済みます。\n\n2. ダイナミックサービング\nサーバー側でデバイスの種類を検出し、デバイスごとに異なるHTMLコードやCSSを返します。\nこれにより、ユーザーのデバイスに最適なコンテンツを提供しますが、URLは同じです。\n・レスポンシブデザインと同様、同じURLを使用するためSEOに関して有利です。\n・サーバー側でのデバイス判別において、誤判定が発生するリスクがあります。\n\n3. セパレートURL\nモバイルデバイス用とデスクトップ用に異なるURLを持たせます。\nデスクトップサイトとは別のHTMLやCSSが提供されます。\n・2つの異なるURLを管理しなければならず、運用コストが高くなります。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン - マルチデバイス対応",
+      "text": "■ レスポンシブデザイン\n同じリソースのリクエストには、同じHTML・CSSを返します。\nCSSメディアクエリによって、各ブラウザは異なるスタイルを適用します。\n[図解] サーバーからPCとスマートフォンへ同じHTML・CSSファイルが返送されている。\n\n■ ダイナミックサービング\n同じリソースのリクエストに、デバイスごとに異なるHTML・CSSを返します。\nアクセスするURLはどのデバイスでも同じです。\n[図解] サーバーからPCにはPC用のHTML・CSS、スマートフォンにはスマホ用の別HTML・CSSが返送されている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン - マルチデバイス対応",
+      "text": "■ セパレートURL\nモバイルデバイス用とデスクトップ用に、異なるURLを持たせます。\nモバイルデバイスとデスクトップデバイスにそれぞれ最適化されたウェブページを個別に提供することができます。\n\n[図解] デスクトップPCは example.com にアクセスしてPC用HTML・CSSを受け取り、スマートフォンは m.example.com にアクセスしてモバイル用HTML・CSSを受け取っている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン",
+      "text": "・マルチデバイス対応\n【トピック】レスポンシブデザイン（これから学習する項目）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン - レスポンシブデザイン",
+      "text": "Webサイトを閲覧するユーザーが利用しているデバイスの画面サイズ・解像度に合わせて、デザインを柔軟に調整表示することを「レスポンシブデザイン」と言います。\n\nレスポンシブデザインを実現するレイアウトを「レスポンシブレイアウト」と言います。\n他のレイアウト方式（リキッド・フレキシブル・グリッド）を組み合わせて使用します。\n\n[図解] 「レスポンシブレイアウト」を頂点に、「リキッドレイアウト」「フレキシブルレイアウト」「グリッドレイアウト」の3つが枝分かれしてぶら下がる構成図。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン - レスポンシブデザイン",
+      "text": "■ レスポンシブレイアウト\nメディアクエリを使用して、画面幅（ブレイクポイント）で異なるCSSスタイルを適用します。\n他のレイアウト方式（リキッド・フレキシブル・グリッド）を組み合わせて使用します。\n\n・リキッドレイアウト\n相対的な幅を使用して、コンテンツを自然にスケーリングするレイアウトです。\n画面の幅に応じてコンテンツが拡大または縮小します。\n\n・フレキシブルレイアウト\n要素の幅や高さがコンテナや画面サイズに対して柔軟に変化するレイアウト方式です。\nFlexbox（フレックスボックス）を使用することが多いです。\n\n・グリッドレイアウト\nウェブページ全体やコンテナ内での2次元レイアウト（行と列）を作成するレイアウト方式です。\nCSS Gridを使用して実装します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン - レスポンシブデザイン",
+      "text": "レスポンシブデザインは、以下の手順で実装します。\n\n① meta viewport(ビューポートタグ)を記述\nビューポートは、画面上の仮想ウィンドウのサイズを指定するものです。\nこれによりページのレンダリング方法が調整されます。\n\n基本的な記述例:\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\nwidth=device-widthは、画面の幅に合わせてビューポートの幅を設定します。\ninitial-scale=1.0は、ページが表示されたときの拡大率を1倍（100%）に設定します。",
+      "codeBlocks": [
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "マルチデバイス対応とレスポンシブデザイン - レスポンシブデザイン",
+      "text": "② 各デバイスのCSSを記述する\nデバイスや画面サイズごとに適用するスタイルを@mediaルールで記述します。\n\nスマートフォン用（max-width: 600px）、タブレット用（min-width: 601px and max-width: 1024px）、デスクトップ用（min-width: 1025px）のそれぞれに body の font-size を変える例を示している。",
+      "codeBlocks": [
+        "/* スマートフォン用 */\n@media (max-width: 600px) {\n  body {font-size: 14px;}\n}\n/* タブレット用 */\n@media (min-width: 601px) and (max-width: 1024px) {\n  body {font-size: 16px;}\n}\n/* デスクトップ用 */\n@media (min-width: 1025px) {\n  body {font-size: 18px;}\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n\n・様々なデバイスに対応し、最適な表示と操作性を提供する設計を「マルチデバイス対応」と言います。\n・Webサイトを閲覧するユーザーが利用しているデバイスの画面サイズ・解像度に合わせて、デザインを柔軟に調整表示することを「レスポンシブデザイン」と言います。\n・レスポンシブデザインを実現するレイアウトを「レスポンシブレイアウト」と言います。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "今回の内容",
+      "text": "・グリッドレイアウトとは\n・グリッドに関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p01.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト",
+      "text": "【トピック】グリッドレイアウトとは（これから学習する項目）\n・グリッドに関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p02.png"
+    },
+    {
+      "pageNumber": 15,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト - グリッドレイアウトとは",
+      "text": "グリッドレイアウト（CSS Grid Layout）は、CSSで提供されるレイアウトシステムの1つです。\nウェブページのコンテンツを2次元のグリッド（行と列）で配置します。\n\n[図解] 縦方向と横方向の矢印で囲まれた破線の格子の中に、大きさの異なる5つの矩形アイテムが行・列に沿って配置されている図。\n\n・2次元のレイアウト\nグリッドレイアウトは、行（row）と列（column）の両方を同時に管理することができます。\n\n・アイテムの自由な配置\nグリッド内のアイテムを、指定したグリッドエリアに自由に配置することができます。要素を複数の行または列にまたがるように指定することも可能です。\n\n・レスポンシブデザインへの適用\nCSSメディアクエリと組み合わせて使用することで、レスポンシブデザインが簡単に実現できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p03.png"
+    },
+    {
+      "pageNumber": 16,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト - グリッドレイアウトとは",
+      "text": "グリッドの基本的な構造は、以下の通りです。\n\n① グリッドコンテナ\nグリッドを適用する親要素です。\n子要素（グリッドアイテム）を配置するための行と列を定義します。\n\n② グリッドアイテム\nグリッドコンテナ内の子要素です。\n\n③ ライン\nグリッドを分ける垂直および水平の線。\n上・左から1から順に正の番号が割り振られ、下・右からは-1から順に負の番号が割り振られます。\n\n④ トラック\nグリッドの行および列。\n\n⑤ セル\n隣接する垂直および水平方向のラインが作る、アイテムを配置できる最小の単位。\n\n⑥ エリア\n1つあるいは複数のセルが結合してできるセルの集まり。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p04.png"
+    },
+    {
+      "pageNumber": 17,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト - グリッドレイアウトとは",
+      "text": "[図解] グリッド構造の視覚的な対応図。\n・上図（コンテナとアイテム、ライン）: コンテナ内に5つのアイテムが配置され、垂直ラインが左から 1(-4), 2(-3), 3(-2), 4(-1)、水平ラインが上から 1(-2), 2(-1) と番号付けされている。\n・下図（トラック、セル、エリア）: 列や行の幅を示す「トラック」、1マス分の最小単位である「セル」、1つまたは複数セルをまとめた「エリア」の位置関係が破線枠で示されている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p05.png"
+    },
+    {
+      "pageNumber": 18,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト",
+      "text": "・グリッドレイアウトとは？\n【トピック】グリッドレイアウトに関するプロパティ（これから学習する項目）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p06.png"
+    },
+    {
+      "pageNumber": 19,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト - グリッドに関するプロパティ",
+      "text": "グリッドに関するプロパティとして、以下のプロパティを確認します。\n\n・グリッドコンテナに関するプロパティ\n① display\n② grid-template-columns\n③ grid-template-rows\n\n・グリッドアイテムに関するプロパティ\n④ justify-items\n⑤ align-items",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p07.png"
+    },
+    {
+      "pageNumber": 20,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト - グリッドに関するプロパティ",
+      "text": "① display\nボックスの種類を指定・制御するプロパティです。\n\n| 値 | 意味 |\n|---|---|\n| inline | ボックスをインライン要素として表示します。幅はコンテンツに応じて決まり、他の要素と同じ行に配置されます。 |\n| block | ボックスをブロックレベル要素として表示します。幅は親要素の全幅を占め、他の要素とは別の行に配置されます。 |\n| inline-block | ボックスをインライン要素のように同じ行に配置しますが、ブロック要素のように幅や高さを指定できます。 |\n| none | 要素を表示しません。 |\n| flex | ボックスをフレックスコンテナとして表示します。 |\n| grid | ボックスをグリッドコンテナとして表示します。 |\n| inline-flex | ボックスをインライン要素として表示されるフレックスコンテナとします。 |\n| inline-grid | ボックスをインライン要素として表示されるグリッドコンテナとします。 |\n\nグリッドコンテナに対し、displayプロパティでgrid・inline-gridのいずれかを指定します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p08.png"
+    },
+    {
+      "pageNumber": 21,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト - グリッドに関するプロパティ",
+      "text": "グリッドを記述する上で、HTMLに記述する要素は\n・コンテナ（グリッド全体を表す親要素）\n・アイテム（グリッドのエリアに配置する子要素）\nの2つです。\n\n[図解] 幅500px・高さ300pxのコンテナ内に、アイテム1・2・3が縦に3段並んで表示されている様子。\n\nCHECK: グリッドコンテナに対しては、displayプロパティでgrid・inline-gridのいずれかを指定します。",
+      "codeBlocks": [
+        "<div id=\"container\"> <!-- コンテナ -->\n  <div id=\"item1\">1</div> <!-- アイテム -->\n  <div id=\"item2\">2</div> <!-- アイテム -->\n  <div id=\"item3\">3</div> <!-- アイテム -->\n</div>",
+        "#container {\n  display: grid;\n  width: 500px;\n  height: 300px;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p09.png"
+    },
+    {
+      "pageNumber": 22,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト - グリッドに関するプロパティ",
+      "text": "② grid-template-columns: グリッドコンテナ内の列の数と幅を指定します。\n③ grid-template-rows: グリッドコンテナ内の行の数と幅を指定します。\n\n・pxによる値の指定\n列幅を 100px 50px、行の高さを 100px 50px に指定する例。\n[図解] 1行目に100px×100pxのアイテム1と50px×100pxのアイテム2、2行目に100px×50pxのアイテム3が配置され、右下のセルが空になっている。\n\n・%による値の指定\n列幅を 50% 50%、行の高さを 50% 50% に指定する例。\n[図解] 2×2の均等な格子にアイテム1・2・3が配置され、右下のセルが空になっている。",
+      "codeBlocks": [
+        "#container {\n  display: grid;\n  grid-template-columns: 100px 50px;\n  grid-template-rows: 100px 50px;\n}",
+        "#container {\n  display: grid;\n  grid-template-columns: 50% 50%;\n  grid-template-rows: 50% 50%;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p10.png"
+    },
+    {
+      "pageNumber": 23,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "グリッドレイアウト - グリッドに関するプロパティ",
+      "text": "④ justify-items: グリッド内のアイテムを水平方向に整列します。\n⑤ align-items: グリッド内のアイテムを垂直方向に整列します。\n\n| 値 | justify-items | align-items |\n|---|---|---|\n| start | アイテムをセルの左端に揃えます。 | アイテムをセルの上端に揃えます。 |\n| end | アイテムをセルの右端に揃えます。 | アイテムをセルの下端に揃えます。 |\n| center | アイテムをセルの中央に揃えます。 | アイテムをセルの中央に揃えます。 |\n| stretch（スライド表記: strtch） | アイテムがセルの幅一杯に伸びます。 | アイテムがセルの高さ一杯に伸びます。 |\n\n[図解] 左側に justify-items で水平方向に start（左寄せ）・end（右寄せ）・center（中央）・stretch（幅一杯）に整列した例、右側に align-items で垂直方向に start（上寄せ）・end（下寄せ）・center（中央）・stretch（高さ一杯）に整列した例を示している。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p11.png"
+    },
+    {
+      "pageNumber": 24,
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n\n・グリッドレイアウト（CSS Grid Layout）は、CSSで提供されるレイアウトシステムの1つです。ウェブページのコンテンツを2次元のグリッド（行と列）で配置します。\n・グリッドコンテナに対しては、displayプロパティでgrid・inline-gridのいずれかを指定します。\n・grid-template-columnsは、グリッドコンテナ内の列の数と幅を指定するプロパティです。grid-template-rowsは、グリッドコンテナ内の行の数と幅を指定するプロパティです。\n・justify-itemsは、グリッド内のアイテムを水平方向に整列するプロパティです。align-itemsは、グリッド内のアイテムを垂直方向に整列するプロパティです。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p12.png"
+    },
+    {
+      "pageNumber": 25,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "今回の内容",
+      "text": "・フレキシブルレイアウトとは\n・フレックスボックスに関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p01.png"
+    },
+    {
+      "pageNumber": 26,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト",
+      "text": "【トピック】フレキシブルレイアウトとは（これから学習する項目）\n・フレキシブルボックスに関するプロパティ",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p02.png"
+    },
+    {
+      "pageNumber": 27,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト - フレキシブルレイアウトとは",
+      "text": "フレキシブルレイアウト（Flexible Layout）とは、CSSで提供されるレイアウトシステムの1つです。\nウェブページの要素の幅や高さを、画面サイズやウィンドウの幅に応じて動的に変更します。\n\n[図解] 横幅が広いときは3つのアイテムが1行に横並びになり、横幅が狭くなると2つ＋1つに折り返されて配置される様子。\n\n・フレックスボックス（Flexbox）の使用\nフレックスボックスは、画面サイズ・ウィンドウ幅に応じて自動並び替え・間隔調整が可能です。\n\n・柔軟なスペース配分\n要素のサイズや配置がコンテナ内のスペースに対して柔軟に調整されます。\n\n・レスポンシブデザインへの適用\nCSSメディアクエリと組み合わせて使用することで、レスポンシブデザインが簡単に実現できます。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p03.png"
+    },
+    {
+      "pageNumber": 28,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト - フレキシブルレイアウトとは",
+      "text": "フレックスボックスの基本的な構造は、以下の通りです。\n\n① フレックスコンテナ\nフレックスボックス（スライド原文では「グリッドレイアウト」と記載）を適用する親要素です。\n子要素を配置するための行と列を定義します。\n\n② フレックスアイテム\nフレックスコンテナ内の子要素です。\n\n③ 主軸 (main axis)\nフレックスアイテムが配置されている方向に走る軸です。\n主軸の始点と終点は、主始点 (main start)・主終点 (main end) と呼ばれます。\n主始点から主終点までの長さは主軸長 (main size) です。\n\n④ 交差軸 (cross axis)\nフレックスアイテムが配置されている方向に対して垂直に走る軸です。\n交差軸の始点と終点は、交差始点 (cross start) と交差終点 (cross end) と呼ばれます。\n交差始点から交差終点までの長さは交差長 (cross size、スライド表記: corss size) です。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p04.png"
+    },
+    {
+      "pageNumber": 29,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト - フレキシブルレイアウトとは",
+      "text": "[図解] フレックスボックスの軸と構成要素の図。\n・上図: フレックスコンテナの中に3つの「フレックスアイテム」が横並びに配置されている。\n・下図: フレックスコンテナ内の横方向の矢印が「主軸 (main axis)」、その左端が「主始点 (main start)」、右端が「主終点 (main end)」。縦方向の矢印が「交差軸 (cross axis)」、その上端が「交差始点 (cross start)」、下端が「交差終点 (cross end)」として示されている。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p05.png"
+    },
+    {
+      "pageNumber": 30,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト",
+      "text": "・フレキシブルレイアウトとは\n【トピック】フレックスボックスに関するプロパティ（これから学習する項目）",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p06.png"
+    },
+    {
+      "pageNumber": 31,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト - フレックスボックスに関するプロパティ",
+      "text": "フレックスボックスに関するプロパティとして、以下のプロパティを確認します。\n\n・フレックスコンテナに関するプロパティ\n① display\n② flex-direction\n③ flex-wrap\n\n・フレックスアイテムに関するプロパティ\n④ order\n⑤ flex-grow\n⑥ flex-shrink",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p07.png"
+    },
+    {
+      "pageNumber": 32,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト - フレックスボックスに関するプロパティ",
+      "text": "① display\nボックスの種類を指定・制御するプロパティです。\n\n| 値 | 意味 |\n|---|---|\n| inline | ボックスをインライン要素として表示します。幅はコンテンツに応じて決まり、他の要素と同じ行に配置されます。 |\n| block | ボックスをブロックレベル要素として表示します。幅は親要素の全幅を占め、他の要素とは別の行に配置されます。 |\n| inline-block | ボックスをインライン要素のように同じ行に配置しますが、ブロック要素のように幅や高さを指定できます。 |\n| none | 要素を表示しません。 |\n| flex | ボックスをフレックスコンテナとして表示します。 |\n| grid | ボックスをグリッドコンテナとして表示します。 |\n| inline-flex | ボックスをインライン要素として表示されるフレックスコンテナとします。 |\n| inline-grid | ボックスをインライン要素として表示されるグリッドコンテナとします。 |\n\nフレックスコンテナに対し、displayプロパティでflex・inline-flexのいずれかを指定します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p08.png"
+    },
+    {
+      "pageNumber": 33,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト - フレックスボックスに関するプロパティ",
+      "text": "フレックスボックスを記述する上で、HTMLに記述する要素は\n・コンテナ（フレックスボックス全体を表す親要素）\n・アイテム（コンテナ内に配置する子要素）\nの2つです。\n\n[図解] 幅500px・高さ300pxのコンテナ内に、アイテム1・2・3が横並びに3列で表示されている様子。\n\nCHECK: フレックスコンテナには、displayプロパティでflex・inline-flexのいずれかを指定します。",
+      "codeBlocks": [
+        "<div id=\"container\"> <!-- コンテナ -->\n  <div id=\"item1\">1</div> <!-- アイテム -->\n  <div id=\"item2\">2</div> <!-- アイテム -->\n  <div id=\"item3\">3</div> <!-- アイテム -->\n</div>",
+        "#container {\n  display: flex;\n  width: 500px;\n  height: 300px;\n}"
+      ],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p09.png"
+    },
+    {
+      "pageNumber": 34,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト - フレックスボックスに関するプロパティ",
+      "text": "② flex-direction\n子要素（フレックスアイテム）の配置方向を設定するプロパティです。\n\n| 値 | 意味 |\n|---|---|\n| row | デフォルト。フレックスアイテムは、左から右に横並びに配置されます。 |\n| row-reverse | フレックスアイテムは、右から左に横並びに配置されます。 |\n| column | フレックスアイテムは、上から下に縦並びに配置されます。 |\n| column-reverse | フレックスアイテムは、下から上に縦並びに配置されます。 |\n\n③ flex-wrap\nフレックスアイテムがコンテナの幅を超えた場合に折り返すか否かを指定します。\n\n| 値 | 意味 |\n|---|---|\n| nowrap | デフォルト。コンテナの幅を超えても、折り返されません。 |\n| wrap | コンテナの幅を超えると、折り返して次の行に配置されます。 |\n| wrap-reverse | コンテナの幅を超えると、折り返して逆順に配置されます。 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p10.png"
+    },
+    {
+      "pageNumber": 35,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "フレキシブルレイアウト - フレックスボックスに関するプロパティ",
+      "text": "④ order\nフレックスアイテムの表示順序を変更するプロパティです。\nデフォルト値は0で、値は数値を指定します。小さい値ほど優先され、早く表示されます。\n\n⑤ flex-grow\nフレックスアイテムが利用可能な空間をどれだけ拡張するかを指定するプロパティです。\nデフォルト値は0で余白を拡張しません。\n他のアイテムと比較して、この値が大きいほど多くの空間を占有します。\n\n⑥ flex-shrink\nフレックスアイテムがコンテナのサイズが縮小する際に、どの程度縮小するかを指定するプロパティです。デフォルト値は1であり、縮小可能を意味します。\n縮小率は、各アイテムの flex-shrink 値を合計したものを基準に計算されます。\n例えば、アイテムAが flex-shrink: 1、アイテムBが flex-shrink: 2 の場合、アイテムAは全体の縮小分の1/3を担当し、アイテムBは全体の縮小分の2/3を担当します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p11.png"
+    },
+    {
+      "pageNumber": 36,
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "heading": "今回のまとめ",
+      "text": "今回のまとめです。以下のポイントを押さえておきましょう。\n\n・フレキシブルレイアウト（Flexible Layout）とは、CSSで提供されるレイアウトシステムの1つです。ウェブページの要素の幅や高さを、画面サイズやウィンドウの幅に応じて動的に変更します。\n・フレックスコンテナに対しては、displayプロパティでflex・inline-flexのいずれかを指定します。\n・flex-directionは、子要素（フレックスアイテム）の配置方向を設定するプロパティです。flex-wrapは、フレックスアイテムがコンテナの幅を超えた場合に折り返すか否かを指定するプロパティです。\n・orderは、フレックスアイテムの表示順序を変更するプロパティです。flex-growは、フレックスアイテムが利用可能な空間をどれだけ拡張するかを指定するプロパティです。flex-shrinkは、フレックスアイテムがコンテナのサイズが縮小する際に、どの程度縮小するかを指定するプロパティです。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p12.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "5-1. マルチデバイス対応とレスポンシブデザイン",
+      "pageCount": 12,
+      "slides": [
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p01.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p02.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p03.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p04.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p05.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p06.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p07.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p08.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p09.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p10.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p11.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-01-5-1-p12.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-2. グリッドレイアウト",
+      "pageCount": 12,
+      "slides": [
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p01.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p02.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p03.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p04.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p05.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p06.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p07.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p08.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p09.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p10.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p11.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-02-5-2-p12.png"
+      ]
+    },
+    {
+      "sectionTitle": "5-3. フレキシブルレイアウト",
+      "pageCount": 12,
+      "slides": [
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p01.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p02.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p03.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p04.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p05.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p06.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p07.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p08.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p09.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p10.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p11.png",
+        "raw/html-css-basics/slides/05-layout-design-basics/05-03-5-3-p12.png"
+      ]
+    }
+  ],
+  "slideCount": 36,
+  "fullText": "5-1. マルチデバイス対応とレスポンシブデザイン\n\nマルチデバイス対応とは、PC・スマートフォン・タブレットなど様々なデバイスに最適な表示と操作性を提供する設計である。対応方式にはレスポンシブデザイン、ダイナミックサービング、セパレートURLの3つがある。レスポンシブデザインは同じURL・同じHTML/CSSを用い、meta viewportタグとCSSの@mediaルール（メディアクエリ）でブレイクポイントごとにスタイルを切り替える。\n\n5-2. グリッドレイアウト\n\nCSS Grid Layoutは行（row）と列（column）の2次元レイアウトを提供する。グリッドコンテナ（親要素）に display: grid または inline-grid を指定し、grid-template-columns / grid-template-rows で列・行の数と幅を定義する。アイテムの整列には justify-items（水平方向）と align-items（垂直方向）を使用し、start / end / center / stretch などを指定できる。基本構造にはコンテナ、アイテム、ライン、トラック、セル、エリアがある。\n\n5-3. フレキシブルレイアウト\n\nFlexbox（Flexible Layout）は画面サイズやウィンドウ幅に応じて要素を柔軟に配置・伸縮させるレイアウトシステムである。フレックスコンテナ（親要素）に display: flex または inline-flex を指定し、主軸（main axis）と交差軸（cross axis）に沿ってフレックスアイテムを配置する。コンテナ側では flex-direction（配置方向）と flex-wrap（折り返し）、アイテム側では order（表示順序）、flex-grow（余白の拡張比率）、flex-shrink（縮小比率）を設定できる。",
+  "studyMeta": {
+    "summary": "マルチデバイス対応の基本方式（レスポンシブデザイン・ダイナミックサービング・セパレートURL）と、meta viewportタグおよび@mediaルールによるレスポンシブデザインの実装手順を学ぶ単元です。さらに、2次元レイアウトを実現するCSS Grid（グリッドレイアウト）と、柔軟な1次元配置を行うFlexbox（フレキシブルレイアウト）の基本構造および主要プロパティを解説します。",
+    "keyPoints": [
+      "マルチデバイス対応の3方式（レスポンシブデザイン・ダイナミックサービング・セパレートURL）の違いとSEO・運用コストの特徴",
+      "レスポンシブデザインの実装手順：① meta viewportタグの記述、② @mediaルールによるブレイクポイントごとのCSS記述",
+      "レスポンシブレイアウトはリキッド・フレキシブル・グリッドの各レイアウト方式を組み合わせて実現する",
+      "CSS Gridは行（row）と列（column）を同時に管理できる2次元レイアウトで、display: grid / inline-grid を親要素に指定する",
+      "グリッドの基本構造：コンテナ・アイテム・ライン（正/負の番号）・トラック・セル・エリア",
+      "grid-template-columns / grid-template-rows で列・行の数とサイズを指定し、justify-items / align-items でアイテムを整列する",
+      "Flexboxは display: flex / inline-flex を親要素に指定し、主軸（main axis）と交差軸（cross axis）で配置を制御する",
+      "flex-direction / flex-wrap で並び方向と折り返しを、order / flex-grow / flex-shrink でアイテムの表示順と伸縮比率を制御する"
+    ],
+    "terms": [
+      {
+        "term": "マルチデバイス対応",
+        "meaning": "PC・スマートフォン・タブレットなど様々なデバイスに対応し、最適な表示と操作性を提供する設計。"
+      },
+      {
+        "term": "レスポンシブデザイン",
+        "meaning": "同じURL・同じHTML/CSSを使用し、CSSメディアクエリで画面サイズ・解像度に合わせてレイアウトを動的に調整する手法。SEOに有利で管理しやすい。"
+      },
+      {
+        "term": "ダイナミックサービング",
+        "meaning": "同じURLのまま、サーバー側でデバイスの種類を検出してデバイスごとに異なるHTML/CSSを返す手法。"
+      },
+      {
+        "term": "セパレートURL",
+        "meaning": "デスクトップ用（example.com）とモバイル用（m.example.com）など異なるURLを用意する手法。運用コストが高くなる。"
+      },
+      {
+        "term": "meta viewport",
+        "meaning": "画面上の仮想ウィンドウのサイズを指定するHTMLタグ。例: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">。"
+      },
+      {
+        "term": "@media（メディアクエリ）",
+        "meaning": "画面幅（ブレイクポイント）などの条件に応じて異なるCSSスタイルを適用するためのルール。"
+      },
+      {
+        "term": "グリッドレイアウト（CSS Grid Layout）",
+        "meaning": "行（row）と列（column）の2次元で要素を配置するCSSレイアウトシステム。親要素に display: grid / inline-grid を指定する。"
+      },
+      {
+        "term": "grid-template-columns / grid-template-rows",
+        "meaning": "グリッドコンテナ内の列（columns）および行（rows）の数と幅・高さを px や % などで指定するプロパティ。"
+      },
+      {
+        "term": "justify-items / align-items",
+        "meaning": "グリッド内のアイテムを水平方向（justify-items）・垂直方向（align-items）に整列するプロパティ。値は start / end / center / stretch。"
+      },
+      {
+        "term": "ライン / トラック / セル / エリア",
+        "meaning": "グリッドの構成要素。ラインは区切り線、トラックは行・列、セルは最小単位の1マス、エリアは1つ以上のセルの集まり。"
+      },
+      {
+        "term": "フレキシブルレイアウト（Flexbox）",
+        "meaning": "画面サイズやコンテナ幅に応じて要素のサイズ・配置を柔軟に変更するCSSレイアウトシステム。親要素に display: flex / inline-flex を指定する。"
+      },
+      {
+        "term": "主軸（main axis）/ 交差軸（cross axis）",
+        "meaning": "Flexboxにおいて、アイテムが配置される方向に走る軸が主軸、それに垂直に走る軸が交差軸。"
+      },
+      {
+        "term": "flex-direction",
+        "meaning": "フレックスアイテムの配置方向を設定するプロパティ。row（デフォルト）/ row-reverse / column / column-reverse がある。"
+      },
+      {
+        "term": "flex-wrap",
+        "meaning": "フレックスアイテムがコンテナ幅を超えたときに折り返すかを指定するプロパティ。nowrap（デフォルト）/ wrap / wrap-reverse がある。"
+      },
+      {
+        "term": "order / flex-grow / flex-shrink",
+        "meaning": "フレックスアイテムに指定するプロパティ。orderは表示順序（デフォルト0）、flex-growは余白の拡張比率（デフォルト0）、flex-shrinkは縮小比率（デフォルト1）。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "同じURLと同じHTML/CSSを使用し、CSSメディアクエリで画面サイズに応じてスタイルを切り替えるマルチデバイス対応方式はどれか？",
+        "choices": [
+          "A. レスポンシブデザイン",
+          "B. ダイナミックサービング",
+          "C. セパレートURL",
+          "D. リキッドサービング"
+        ],
+        "answer": "A. レスポンシブデザイン",
+        "explanation": "レスポンシブデザインは同一URL・同一HTML/CSSを返し、ブラウザ側でCSSメディアクエリによりスタイルを切り替えます。SEOに有利で1つのコードベースで管理できます。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "レスポンシブデザインを実装する際、HTMLのhead内に記述して画面幅にビューポートを合わせるタグは <meta name=\"[ ____ ]\" content=\"width=device-width, initial-scale=1.0\"> である。",
+        "answer": "viewport",
+        "explanation": "meta viewportタグで width=device-width（画面幅に合わせる）と initial-scale=1.0（初期拡大率100%）を指定します。"
+      },
+      {
+        "type": "選択",
+        "question": "CSS Gridで、グリッドコンテナ内のアイテムを「垂直方向」に整列するプロパティはどれか？",
+        "choices": [
+          "A. justify-items",
+          "B. align-items",
+          "C. grid-template-rows",
+          "D. flex-direction"
+        ],
+        "answer": "B. align-items",
+        "explanation": "align-items はグリッド内のアイテムを垂直方向に整列します。水平方向の整列は justify-items を使用します。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "Flexboxでコンテナの幅を超えたアイテムを次の行に折り返すには、コンテナに flex-wrap: [ ____ ]; を指定する。",
+        "answer": "wrap",
+        "explanation": "flex-wrap のデフォルトは nowrap（折り返さない）であり、wrap を指定するとコンテナ幅を超えた際に次の行へ折り返されます。"
+      },
+      {
+        "type": "選択",
+        "question": "Flexboxにおいて、アイテムAに flex-shrink: 1、アイテムBに flex-shrink: 2 を指定したとき、コンテナ縮小時にアイテムBが担当する縮小分の割合はどれか？",
+        "choices": [
+          "A. 1/2",
+          "B. 1/3",
+          "C. 2/3",
+          "D. 縮小しない"
+        ],
+        "answer": "C. 2/3",
+        "explanation": "縮小率は各アイテムの flex-shrink 値の合計（1 + 2 = 3）を基準に計算されるため、アイテムAは1/3、アイテムBは2/3を担当します。"
+      },
+      {
+        "type": "記述",
+        "question": "CSS Grid（グリッドレイアウト）とFlexbox（フレキシブルレイアウト）で、親要素をそれぞれのコンテナにするために指定する display プロパティの値を2つずつ挙げよ。",
+        "answer": "Grid: grid, inline-grid / Flexbox: flex, inline-flex",
+        "explanation": "グリッドコンテナには display: grid または inline-grid を、フレックスコンテナには display: flex または inline-flex を指定します。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    7
+  ],
+  "unitId": "12-3",
+  "unitTitle": "12-3. 数値関数",
+  "unitSlug": "12-03-numeric-functions",
+  "fetchedAt": "2026-12-08T07:57:55.326Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. PHPプログラミング (2)",
+      "text": "12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■is_numeric関数\nis_numeric関数は、変数が数字または数値形式の文字列かを調べます。\n\n・構文\nis_numeric( var )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| var | 評価変数 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | 数値または数値形式の文字列である場合に TRUE、それ以外の場合に FALSE を返します。 |",
+      "codeBlocks": [
+        "is_numeric( var )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■is_numeric関数の例\nSample49.php\n[図解] Sample49.php の実行結果として「$varは数値です」と表示される。\n\n★$var の値を変えて試してみましょう。\n【例1】\n$var = \"100\";\n【例2】\n$var = \"Hello\";",
+      "codeBlocks": [
+        "<?php\n$var = 100;\n\nif (is_numeric($var)) {\n    echo '$varは数値です';\n} else {\n    echo '$varは数値ではありません。';\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■floor関数\nfloor関数は、少数の端数を切り捨てた値を返します。\n\n・構文\nfloor( value )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| value | 丸める値 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | float |\n| 値の説明 | value をこえない最大の整数の値を返します。配列等を渡して、エラーが起きると FALSE を返します。 |",
+      "codeBlocks": [
+        "floor( value )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■round関数\nround関数は、浮動小数点数を丸めた値を返します。\n\n・構文\nround( val, [ precision, [ mode ] ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| val | 丸める値 |\n| precision | 丸める桁数。省略可能で、デフォルトは0 |\n| mode | 丸めるモードを選択する。詳しくは公式レファレンス参照。省略可能 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | float |\n| 値の説明 | precision で与えられた精度に丸められた値を返す。 |",
+      "codeBlocks": [
+        "round( val, [ precision, [ mode ] ] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■floor関数とround関数の例\nSample50.php\n[図解] Sample50.php の実行結果として、区切り線（hr）を挟んで「9」「10」「9.877」「9.876」が表示される。",
+      "codeBlocks": [
+        "<?php\n// floorの例\n$val = 9.8765;\necho floor($val);\necho \"<hr>\";\n\n// roundの例1\necho round($val);\necho \"<hr>\";\n\n// roundの例2\necho round($val, 3);\necho \"<hr>\";\n\n// roundの例3(偶数丸め)\necho round($val, 3, PHP_ROUND_HALF_EVEN);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■max関数\nmax関数は、複数の数値の中で最大の電値を返します。（複数の数値の中で最大の数値）\n\n・構文\nmax( values )\nmax( value1, [ value2, [ value3, ... ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| values | 値を含む配列 |\n| value1 ... | 任意の比較可能な値 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | mixed |\n| 値の説明 | 配列(values)だけ渡したときは、配列の中で最大の値を返す。複数の値(value1, value2 ...)の時は、それらの中で最大の値を返す |",
+      "codeBlocks": [
+        "max( values )\nmax( value1, [ value2, [ value3, ... ] ])"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■min関数\nmin関数は、複数の数値の中で最小の数値を返します。\n\n・構文\nmin( values )\nmin( value1, [ value2, [ value3, ... ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| values | 値を含む配列 |\n| value1 ... | 任意の比較可能な値 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | mixed |\n| 値の説明 | 配列(values)だけ渡したときは、配列の中で最小の値を返す。複数の値(value1, value2 ...)の時は、それらの中で最小の値を返す |",
+      "codeBlocks": [
+        "min( values )\nmin( value1, [ value2, [ value3, ... ] ])"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■max関数とmin関数の例\nSample51.php\n[図解] Sample51.php の実行結果として、区切り線（hr）を挟んで「valuesの最大は90 最小は50」「abcの最大は300 最小は100」が表示される。",
+      "codeBlocks": [
+        "<?php\n$values = [80, 50, 70, 90, 60];\n\necho \"valuesの最大は\".max($values);\necho \" 最小は\".min($values);\necho \"<hr>\";\n\n$a = 100;\n$b = 300;\n$c = 200;\n\necho \"abcの最大は\".max($a, $b, $c);\necho \" 最小は\".min($a, $b, $c);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■rand関数\nrand関数は、乱数を生成して返します。\n\n・構文\nrand()\nrand( min, max )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| min | 返す値の最小値（指定しない場合 0） |\n| max | 返す値の最大値（指定しない場合 2147483647） |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | min以上、max以下の整数値をランダムで返します。指定しない場合0 から 2147483647の間の乱数。※ 2147483647 は getrandmax() の値 |",
+      "codeBlocks": [
+        "rand()\nrand( min, max )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "12-3. 数値関数",
+      "heading": "12. 3. 数値関数",
+      "text": "■rand関数の例\nSample52.php\n[図解] Sample52.php の実行結果例として、区切り線（hr）を挟んで「1043342506」「13」「はずれ」が表示される。",
+      "codeBlocks": [
+        "<?php\n// 引数無し\necho rand();\necho \"<hr>\";\n\n// 引数有り\necho rand(10, 15);\necho \"<hr>\";\n\n// 例\n$val = rand(1, 3);\nswitch ($val) {\n    case 1:\n        echo \"大当たり\";\n        break;\n    case 2:\n        echo \"当たり\";\n        break;\n    case 3:\n        echo \"はずれ\";\n        break;\n}\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p11.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "12-3. 数値関数",
+      "pageCount": 11,
+      "slides": [
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p01.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p02.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p03.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p04.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p05.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p06.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p07.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p08.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p09.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p10.png",
+        "raw/lamp-basics/slides/12-03-numeric-functions/12-03-12-3-p11.png"
+      ]
+    }
+  ],
+  "slideCount": 11,
+  "fullText": "12. PHPプログラミング (2)\n12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。\n\n12. 3. 数値関数\n■is_numeric関数\nis_numeric関数は、変数が数字または数値形式の文字列かを調べます。\n\n・構文\nis_numeric( var )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| var | 評価変数 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | bool |\n| 値の説明 | 数値または数値形式の文字列である場合に TRUE、それ以外の場合に FALSE を返します。 |\nis_numeric( var )\n\n12. 3. 数値関数\n■is_numeric関数の例\nSample49.php\n[図解] Sample49.php の実行結果として「$varは数値です」と表示される。\n\n★$var の値を変えて試してみましょう。\n【例1】\n$var = \"100\";\n【例2】\n$var = \"Hello\";\n<?php\n$var = 100;\n\nif (is_numeric($var)) {\n    echo '$varは数値です';\n} else {\n    echo '$varは数値ではありません。';\n}\n?>\n\n12. 3. 数値関数\n■floor関数\nfloor関数は、少数の端数を切り捨てた値を返します。\n\n・構文\nfloor( value )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| value | 丸める値 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | float |\n| 値の説明 | value をこえない最大の整数の値を返します。配列等を渡して、エラーが起きると FALSE を返します。 |\nfloor( value )\n\n12. 3. 数値関数\n■round関数\nround関数は、浮動小数点数を丸めた値を返します。\n\n・構文\nround( val, [ precision, [ mode ] ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| val | 丸める値 |\n| precision | 丸める桁数。省略可能で、デフォルトは0 |\n| mode | 丸めるモードを選択する。詳しくは公式レファレンス参照。省略可能 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | float |\n| 値の説明 | precision で与えられた精度に丸められた値を返す。 |\nround( val, [ precision, [ mode ] ] )\n\n12. 3. 数値関数\n■floor関数とround関数の例\nSample50.php\n[図解] Sample50.php の実行結果として、区切り線（hr）を挟んで「9」「10」「9.877」「9.876」が表示される。\n<?php\n// floorの例\n$val = 9.8765;\necho floor($val);\necho \"<hr>\";\n\n// roundの例1\necho round($val);\necho \"<hr>\";\n\n// roundの例2\necho round($val, 3);\necho \"<hr>\";\n\n// roundの例3(偶数丸め)\necho round($val, 3, PHP_ROUND_HALF_EVEN);\n?>\n\n12. 3. 数値関数\n■max関数\nmax関数は、複数の数値の中で最大の電値を返します。（複数の数値の中で最大の数値）\n\n・構文\nmax( values )\nmax( value1, [ value2, [ value3, ... ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| values | 値を含む配列 |\n| value1 ... | 任意の比較可能な値 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | mixed |\n| 値の説明 | 配列(values)だけ渡したときは、配列の中で最大の値を返す。複数の値(value1, value2 ...)の時は、それらの中で最大の値を返す |\nmax( values )\nmax( value1, [ value2, [ value3, ... ] ])\n\n12. 3. 数値関数\n■min関数\nmin関数は、複数の数値の中で最小の数値を返します。\n\n・構文\nmin( values )\nmin( value1, [ value2, [ value3, ... ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| values | 値を含む配列 |\n| value1 ... | 任意の比較可能な値 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | mixed |\n| 値の説明 | 配列(values)だけ渡したときは、配列の中で最小の値を返す。複数の値(value1, value2 ...)の時は、それらの中で最小の値を返す |\nmin( values )\nmin( value1, [ value2, [ value3, ... ] ])\n\n12. 3. 数値関数\n■max関数とmin関数の例\nSample51.php\n[図解] Sample51.php の実行結果として、区切り線（hr）を挟んで「valuesの最大は90 最小は50」「abcの最大は300 最小は100」が表示される。\n<?php\n$values = [80, 50, 70, 90, 60];\n\necho \"valuesの最大は\".max($values);\necho \" 最小は\".min($values);\necho \"<hr>\";\n\n$a = 100;\n$b = 300;\n$c = 200;\n\necho \"abcの最大は\".max($a, $b, $c);\necho \" 最小は\".min($a, $b, $c);\n?>\n\n12. 3. 数値関数\n■rand関数\nrand関数は、乱数を生成して返します。\n\n・構文\nrand()\nrand( min, max )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| min | 返す値の最小値（指定しない場合 0） |\n| max | 返す値の最大値（指定しない場合 2147483647） |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | min以上、max以下の整数値をランダムで返します。指定しない場合0 から 2147483647の間の乱数。※ 2147483647 は getrandmax() の値 |\nrand()\nrand( min, max )\n\n12. 3. 数値関数\n■rand関数の例\nSample52.php\n[図解] Sample52.php の実行結果例として、区切り線（hr）を挟んで「1043342506」「13」「はずれ」が表示される。\n<?php\n// 引数無し\necho rand();\necho \"<hr>\";\n\n// 引数有り\necho rand(10, 15);\necho \"<hr>\";\n\n// 例\n$val = rand(1, 3);\nswitch ($val) {\n    case 1:\n        echo \"大当たり\";\n        break;\n    case 2:\n        echo \"当たり\";\n        break;\n    case 3:\n        echo \"はずれ\";\n        break;\n}\n?>",
+  "studyMeta": {
+    "summary": "PHPの数値処理に関する基本関数（is_numeric, floor, round, max, min, rand）を学ぶ単元です。数値判定、小数の切り捨てや四捨五入・偶数丸め、配列や複数値からの最大値・最小値取得、指定範囲での乱数生成の構文と使い方をサンプルコードで確認します。",
+    "keyPoints": [
+      "is_numeric() は変数が数値または数値形式の文字列（例: \"100\"）であるかを判定し bool を返す",
+      "floor() は小数の端数を切り捨て、元の値を超えない最大の整数を float 型で返す",
+      "round() は浮動小数点数を指定桁数（デフォルト0）で丸め、第3引数で偶数丸め（PHP_ROUND_HALF_EVEN）などのモードを指定できる",
+      "max()・min() は配列または複数の引数の中から最大値・最小値を返す",
+      "rand(min, max) は min 以上 max 以下のランダムな整数を返す（引数省略時は 0 〜 getrandmax()）"
+    ],
+    "terms": [
+      {
+        "term": "is_numeric()",
+        "meaning": "変数が数値または数値形式の文字列かどうかを判定し、TRUE / FALSE を返す関数。"
+      },
+      {
+        "term": "floor()",
+        "meaning": "小数の端数を切り捨て、引数以下の最大の整数を float 型で返す関数。"
+      },
+      {
+        "term": "round()",
+        "meaning": "浮動小数点数を指定の桁数・丸めモードで丸めた値を返す関数。"
+      },
+      {
+        "term": "PHP_ROUND_HALF_EVEN",
+        "meaning": "round() の第3引数に指定する定数で、端数がちょうど0.5のときに最も近い偶数へ丸める（偶数丸め）。"
+      },
+      {
+        "term": "max()",
+        "meaning": "配列または複数の引数の中から最大の値を返す関数。"
+      },
+      {
+        "term": "min()",
+        "meaning": "配列または複数の引数の中から最小の値を返す関数。"
+      },
+      {
+        "term": "rand()",
+        "meaning": "指定した最小値（min）以上、最大値（max）以下の整数乱数を生成する関数。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "`is_numeric(\"100\")` の戻り値として正しいものはどれか？",
+        "choices": [
+          "A. TRUE",
+          "B. FALSE",
+          "C. 100",
+          "D. エラーになる"
+        ],
+        "answer": "A. TRUE",
+        "explanation": "is_numeric() は数値だけでなく、\"100\" のような数値形式の文字列に対しても TRUE を返します。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "小数の端数を切り捨てたいときは [ ____ ] 関数を使い、指定した桁数で丸めたいときは round 関数を使う。",
+        "answer": "floor",
+        "explanation": "floor() は引数を超えない最大の整数（切り捨て）を返します。"
+      },
+      {
+        "type": "選択",
+        "question": "`round(9.8765, 3, PHP_ROUND_HALF_EVEN)` の結果として正しいものはどれか？",
+        "choices": [
+          "A. 9.876",
+          "B. 9.877",
+          "C. 9.88",
+          "D. 10"
+        ],
+        "answer": "A. 9.876",
+        "explanation": "PHP_ROUND_HALF_EVEN（偶数丸め）では、小数第4位が5のとき、小数第3位が偶数になる方向（6）へ丸められます。"
+      },
+      {
+        "type": "記述",
+        "question": "10以上15以下のランダムな整数を生成するPHPの関数呼び出しを記述せよ。",
+        "answer": "rand(10, 15)",
+        "explanation": "rand(min, max) は min 以上 max 以下の整数乱数を返します。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "book": "LAMP講座 基礎",
+  "bookSlug": "lamp-basics",
+  "syllabusRef": "LAMP基礎",
+  "lessonNumbers": [
+    7
+  ],
+  "unitId": "12-5",
+  "unitTitle": "12-5. 日付・時刻関数",
+  "unitSlug": "12-05-date-time-functions",
+  "fetchedAt": "2026-12-08T07:59:43.697Z",
+  "url": "https://app.bookns.jp/",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. PHPプログラミング (2)",
+      "text": "12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p01.png"
+    },
+    {
+      "pageNumber": 2,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■date関数\ndate関数は、指定されたタイムスタンプを、指定の書式にフォーマットした日付文字列を返します。\n\n・構文\ndate( format [, timestamp ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| format | 出力される日付文字列の書式。※詳細は次ページ以降 |\n| timestamp | integer 型の Unix タイムスタンプ |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 日付を表す文字列を返します。 |\n\n【補足】\nUnixタイムスタンプ・・・1970年1月1日の0時0分0秒からの経過秒数。",
+      "codeBlocks": [
+        "date( format [, timestamp ] )"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p02.png"
+    },
+    {
+      "pageNumber": 3,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■date関数のフォーマット文字列（日・週）\n| format 文字 | 説明 | 戻り値の例 |\n| --- | --- | --- |\n| d | 日。二桁の数字（先頭にゼロがつく場合も） | 01 から 31 |\n| D | 曜日。3文字のテキスト形式。 | Mon から Sun |\n| j | 日。先頭にゼロをつけない。 | 1 から 31 |\n| l（小文字の 'L'） | 曜日。フルスペル形式。 | Sunday から Saturday |\n| N | ISO-8601 形式の、曜日の数値表現 (PHP 5.1.0 で追加)。 | 1（月曜日）から 7（日曜日） |\n| S | 英語形式の序数を表すサフィックス。2 文字。 | st, nd, rd または th。jと一緒に使用することができる。 |\n| w | 曜日。数値。 | 0（日曜）から 6（土曜） |\n| z | 年間の通算日。数字。（ゼロから開始） | 0 から 365 |\n| W | ISO-8601 月曜日に始まる年単位の週番号 (PHP 4.1.0 で追加) | 例: 42 (年の第 42 週目) |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p03.png"
+    },
+    {
+      "pageNumber": 4,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■date関数のフォーマット文字列（月・年）\n| format 文字 | 説明 | 戻り値の例 |\n| --- | --- | --- |\n| F | 月。フルスペルの文字。 | January から December |\n| m | 月。数字。先頭にゼロをつける。 | 01 から 12 |\n| M | 月。3 文字形式。 | Jan から Dec |\n| n | 月。数字。先頭にゼロをつけない。 | 1 から 12 |\n| t | 指定した月の日数。 | 28 から 31 |\n| L | 閏年であるかどうか。 | 1なら閏年。0なら閏年ではない。 |\n| o | ISO-8601 形式の年。これは Y ほぼ同じだが、ISO 週番号 (W) が前年あるいは翌年に属する場合がある点で異なる (PHP 5.1.0 で追加)。 | 例: 1999 あるいは 2003 |\n| Y | 年。4 桁の数字。 | 例: 1999または2003 |\n| y | 年。2 桁の数字。 | 例: 99 または 03 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p04.png"
+    },
+    {
+      "pageNumber": 5,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■date関数のフォーマット文字列（時・タイムゾーン）\n| format 文字 | 説明 | 戻り値の例 |\n| --- | --- | --- |\n| a | 午前または午後（小文字） | am または pm |\n| A | 午前または午後（大文字） | AM または PM |\n| B | Swatch インターネット時間 | 000 から 999 |\n| g | 時。12時間単位。先頭にゼロを付けない。 | 1 から 12 |\n| G | 時。24時間単位。先頭にゼロを付けない。 | 0 から 23 |\n| h | 時。数字。12 時間単位。 | 01 から 12 |\n| H | 時。数字。24 時間単位。 | 00 から 23 |\n| i | 分。先頭にゼロをつける。 | 00 から 59 |\n| s | 秒。先頭にゼロをつける。 | 00 から 59 |\n| u | マイクロ秒 (PHP 5.2.2 で追加)。 | 例: 654321 |\n| v | ミリ秒 (PHP 7.0.0 で追加) | 例: 654 |\n| e | タイムゾーン識別子 (PHP 5.1.0 で追加) | 例: UTC, GMT, Atlantic/Azores |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p05.png"
+    },
+    {
+      "pageNumber": 6,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■date関数のフォーマット文字列（タイムゾーン・全ての日付/時刻）\n| format 文字 | 説明 | 戻り値の例 |\n| --- | --- | --- |\n| I（大文字の i） | サマータイム中か否か | 1ならサマータイム中。0ならそうではない。 |\n| O | グリニッジ標準時 (GMT) との時差 | 例: +0200 |\n| P | グリニッジ標準時 (GMT) との時差。時間と分をコロンで区切った形式 (PHP 5.1.3 で追加)。 | 例: +02:00 |\n| T | タイムゾーンの略称 | 例: EST, MDT ... |\n| Z | タイムゾーンのオフセット秒数。UTC の西側のタイムゾーン用のオフセットは常に負です。そして、UTC の東側のオフセットは常に正です。 | -43200 から 50400 |\n| c | ISO 8601 日付 (PHP 5 で追加されました) | 2004-02-12T15:19:21+00:00 |\n| r | RFC 2822 フォーマットされた日付 | 例: Thu, 21 Dec 2000 16:01:07 +0200 |\n| U | UnixEpoch(1970年1月1日0時0分0秒)からの秒数 | time() も参照 |",
+      "codeBlocks": [],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p06.png"
+    },
+    {
+      "pageNumber": 7,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■date関数の例\nSample59.php\n[図解] Sample59.php の実行結果例として、区切り線（hr）を挟んで「2020年2月14日 9時43分11秒」「2020/02/14 09:43:11」「09:43:11 AM」「Friday」が表示される。",
+      "codeBlocks": [
+        "<?php\n//「2020年1月1日 1時23分45秒」の形式\n$date1 = date(\"Y年n月j日 G時i分s秒\");\n\n//「2020/01/01 01:23:45」の形式\n$date2 = date(\"Y/m/d H:i:s\");\n\n//「01:23:45 AM」の形式\n$date3 = date(\"h:i:s A\");\n\n// 今日の曜日(Sunday〜Saturday)\n$date4 = date(\"l\");\n\n// 表示\necho $date1;\necho \"<hr>\";\necho $date2;\necho \"<hr>\";\necho $date3;\necho \"<hr>\";\necho $date4;\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p07.png"
+    },
+    {
+      "pageNumber": 8,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■date関数の例\nフォーマット文字列で定義されている文字を出力する場合、バックスラッシュを付けてエスケープする必要があります。\nさらに「\\t」などの特別な意味を持つ文字に関しては、「\\\\t」のように2重にエスケープする必要があります。\n\nSample60.php\n[図解] Sample60.php の実行結果例として「Friday the 14th」が表示される。\n\n■タイムゾーンの設定について\n現在時刻が日本の時間となっていない場合には、以下の設定を行ってください。\n\nphp.ini\ndate.timezone=Asia/Tokyo\n\n※反映には、Apacheの再起動が必要。",
+      "codeBlocks": [
+        "<?php\n$date = date(\"l \\\\t\\h\\\\e jS\");\necho $date;\n?>",
+        "date.timezone=Asia/Tokyo"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p08.png"
+    },
+    {
+      "pageNumber": 9,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■mktime関数\nmktime関数は、日付をUnixのタイムスタンプとして取得します。\n\n・構文\nmktime ([ hour [, minute [, second [, month [, day [, year [, is_dst ] ] ] ] ] ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| hour | 「時」 ※マイナスは前日、23より大きい値は翌日。 |\n| minute | 「分」 ※マイナスは前の時刻、59より大きい値は次の時以降の時間。 |\n| second | 「秒」 ※マイナスは前の時刻、59より大きい値は次の分以降の時間。 |\n| month | 「月」 ※0以下は前年より前の月、13以上は翌年以降の月。 |\n| day | 「日」 ※0以下は前月の最終日より前の日、最終日以降は翌月の日。 |\n| year | 「年」 ※2桁または4桁。0-69は2000-2069に、70-100は1970-2000。 |\n| is_dst | サマータイムの設定。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 与えられた引数の Unix タイムスタンプを返します |",
+      "codeBlocks": [
+        "mktime ([ hour [, minute [, second [, month [, day [, year [, is_dst ] ] ] ] ] ] ])"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p09.png"
+    },
+    {
+      "pageNumber": 10,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■mktime関数の例\nSample61.php\n[図解] Sample61.php の実行結果として、区切り線（hr）を挟んで「3600」と「1582902000」が3行表示される。\n\n※実行結果は、タイムゾーンが「Asia/Tokyo」に設定されている場合",
+      "codeBlocks": [
+        "<?php\n// 1970年1月1日 10時0分0秒\n$ts1 = mktime(10, 0, 0, 1, 1, 1970);\necho $ts1;\necho \"<hr>\";\n\n// 以下は同じ\n$ts2 = mktime(0, 0, 0, 2, 29, 2020);\n$ts3 = mktime(0, 0, 0, 3, 0, 2020);\n$ts4 = mktime(-24, 0, 0, 3, 1, 2020);\necho $ts2.\"<br>\\n\";\necho $ts3.\"<br>\\n\";\necho $ts4;\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p10.png"
+    },
+    {
+      "pageNumber": 11,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■mktime関数とdate関数の組み合わせ例\nSample62.php\n[図解] Sample62.php の実行結果例として、区切り線（hr）を挟んで「2020年04月01日」「2020年02月15日」「2020年02月01日」「2020年02月29日」が表示される。",
+      "codeBlocks": [
+        "<?php\n// 2020年4月1日\n$ts1 = mktime(0, 0, 0, 4, 1, 2020);\necho date(\"Y年m月d日\", $ts1);\necho \"<hr>\";\n\n// 明日の日付\n$ts2 = mktime(0, 0, 0, date(\"m\"), date(\"d\") + 1, date(\"Y\"));\necho date(\"Y年m月d日\", $ts2);\necho \"<hr>\";\n\n// 今月の1日\n$ts3 = mktime(0, 0, 0, date(\"m\"), 1, date(\"Y\"));\necho date(\"Y年m月d日\", $ts3);\necho \"<hr>\";\n\n// 今月の最終日\n$ts4 = mktime(0, 0, 0, date(\"m\") + 1, 0, date(\"Y\"));\necho date(\"Y年m月d日\", $ts4);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p11.png"
+    },
+    {
+      "pageNumber": 12,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■time関数\ntime関数は、現在のUnixタイムスタンプを返します。\n\n・構文\ntime( )\n\n・引数\nなし\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 現在のUnixタイムスタンプ |\n\nSample63.php\n[図解] Sample63.php の実行結果例として「2020-02-15」が表示される。",
+      "codeBlocks": [
+        "time( )",
+        "<?php\n$tomorrow = time() + (24 * 60 * 60);\necho date(\"Y-m-d\", $tomorrow);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p12.png"
+    },
+    {
+      "pageNumber": 13,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■strtotime関数\nstrtotime関数は、英文形式の日付を Unix タイムスタンプに変換して返します。\n\n・構文\nstrtotime( time [, now ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| time | 日付/時刻 文字列。有効な書式の詳細は、公式レファレンス参照。 |\n| now | フォーマットする（基準とする）タイムスタンプを指定します。省略した場合は、現在時刻。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 成功時はタイムスタンプ、そうでなければ FALSE を返します。 |",
+      "codeBlocks": [
+        "strtotime( time [, now ])"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p13.png"
+    },
+    {
+      "pageNumber": 14,
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "heading": "12. 5. 日付・時刻関数",
+      "text": "■strtotime関数の例\nSample64.php\n[図解] Sample64.php の実行結果例として、区切り線（hr）を挟んで「2020/02/14」「2020/02/15」「2020/03/31」「2020/04/01」「2020/02/16」「2020/02/19」が表示される。",
+      "codeBlocks": [
+        "<?php\n$now = strtotime(\"now\");\n$tomorrow = strtotime(\"tomorrow\");\n$lastday = strtotime(\"last day of next month\");\n$aprilfool = strtotime(\"2020/4/1\");\n$sunday = strtotime(\"next sunday\");\n$plus5day = strtotime(\"+5 day\");\n\necho date(\"Y/m/d\", $now);\necho \"<hr>\";\necho date(\"Y/m/d\", $tomorrow);\necho \"<hr>\";\necho date(\"Y/m/d\", $lastday);\necho \"<hr>\";\necho date(\"Y/m/d\", $aprilfool);\necho \"<hr>\";\necho date(\"Y/m/d\", $sunday);\necho \"<hr>\";\necho date(\"Y/m/d\", $plus5day);\n?>"
+      ],
+      "screenshotPath": "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p14.png"
+    }
+  ],
+  "sections": [
+    {
+      "sectionTitle": "12-5. 日付・時刻関数",
+      "pageCount": 14,
+      "slides": [
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p01.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p02.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p03.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p04.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p05.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p06.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p07.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p08.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p09.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p10.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p11.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p12.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p13.png",
+        "raw/lamp-basics/slides/12-05-date-time-functions/12-05-12-5-p14.png"
+      ]
+    }
+  ],
+  "slideCount": 14,
+  "fullText": "12. PHPプログラミング (2)\n12. 1. 関数とは\n12. 2. 文字列関数\n12. 3. 数値関数\n12. 4. 配列関数\n12. 5. 日付・時刻関数\n12. 6. ユーザー定義関数\n12. 7. MYSQLi関数\n12. 8. ファイルシステム関数\n12. 9. その他の関数\n\n【学習内容】\nPHPの基本的な関数について学習します。\n\n12. 5. 日付・時刻関数\n■date関数\ndate関数は、指定されたタイムスタンプを、指定の書式にフォーマットした日付文字列を返します。\n\n・構文\ndate( format [, timestamp ] )\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| format | 出力される日付文字列の書式。※詳細は次ページ以降 |\n| timestamp | integer 型の Unix タイムスタンプ |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | string |\n| 値の説明 | 日付を表す文字列を返します。 |\n\n【補足】\nUnixタイムスタンプ・・・1970年1月1日の0時0分0秒からの経過秒数。\ndate( format [, timestamp ] )\n\n12. 5. 日付・時刻関数\n■date関数のフォーマット文字列（日・週）\n| format 文字 | 説明 | 戻り値の例 |\n| --- | --- | --- |\n| d | 日。二桁の数字（先頭にゼロがつく場合も） | 01 から 31 |\n| D | 曜日。3文字のテキスト形式。 | Mon から Sun |\n| j | 日。先頭にゼロをつけない。 | 1 から 31 |\n| l（小文字の 'L'） | 曜日。フルスペル形式。 | Sunday から Saturday |\n| N | ISO-8601 形式の、曜日の数値表現 (PHP 5.1.0 で追加)。 | 1（月曜日）から 7（日曜日） |\n| S | 英語形式の序数を表すサフィックス。2 文字。 | st, nd, rd または th。jと一緒に使用することができる。 |\n| w | 曜日。数値。 | 0（日曜）から 6（土曜） |\n| z | 年間の通算日。数字。（ゼロから開始） | 0 から 365 |\n| W | ISO-8601 月曜日に始まる年単位の週番号 (PHP 4.1.0 で追加) | 例: 42 (年の第 42 週目) |\n\n12. 5. 日付・時刻関数\n■date関数のフォーマット文字列（月・年）\n| format 文字 | 説明 | 戻り値の例 |\n| --- | --- | --- |\n| F | 月。フルスペルの文字。 | January から December |\n| m | 月。数字。先頭にゼロをつける。 | 01 から 12 |\n| M | 月。3 文字形式。 | Jan から Dec |\n| n | 月。数字。先頭にゼロをつけない。 | 1 から 12 |\n| t | 指定した月の日数。 | 28 から 31 |\n| L | 閏年であるかどうか。 | 1なら閏年。0なら閏年ではない。 |\n| o | ISO-8601 形式の年。これは Y ほぼ同じだが、ISO 週番号 (W) が前年あるいは翌年に属する場合がある点で異なる (PHP 5.1.0 で追加)。 | 例: 1999 あるいは 2003 |\n| Y | 年。4 桁の数字。 | 例: 1999または2003 |\n| y | 年。2 桁の数字。 | 例: 99 または 03 |\n\n12. 5. 日付・時刻関数\n■date関数のフォーマット文字列（時・タイムゾーン）\n| format 文字 | 説明 | 戻り値の例 |\n| --- | --- | --- |\n| a | 午前または午後（小文字） | am または pm |\n| A | 午前または午後（大文字） | AM または PM |\n| B | Swatch インターネット時間 | 000 から 999 |\n| g | 時。12時間単位。先頭にゼロを付けない。 | 1 から 12 |\n| G | 時。24時間単位。先頭にゼロを付けない。 | 0 から 23 |\n| h | 時。数字。12 時間単位。 | 01 から 12 |\n| H | 時。数字。24 時間単位。 | 00 から 23 |\n| i | 分。先頭にゼロをつける。 | 00 から 59 |\n| s | 秒。先頭にゼロをつける。 | 00 から 59 |\n| u | マイクロ秒 (PHP 5.2.2 で追加)。 | 例: 654321 |\n| v | ミリ秒 (PHP 7.0.0 で追加) | 例: 654 |\n| e | タイムゾーン識別子 (PHP 5.1.0 で追加) | 例: UTC, GMT, Atlantic/Azores |\n\n12. 5. 日付・時刻関数\n■date関数のフォーマット文字列（タイムゾーン・全ての日付/時刻）\n| format 文字 | 説明 | 戻り値の例 |\n| --- | --- | --- |\n| I（大文字の i） | サマータイム中か否か | 1ならサマータイム中。0ならそうではない。 |\n| O | グリニッジ標準時 (GMT) との時差 | 例: +0200 |\n| P | グリニッジ標準時 (GMT) との時差。時間と分をコロンで区切った形式 (PHP 5.1.3 で追加)。 | 例: +02:00 |\n| T | タイムゾーンの略称 | 例: EST, MDT ... |\n| Z | タイムゾーンのオフセット秒数。UTC の西側のタイムゾーン用のオフセットは常に負です。そして、UTC の東側のオフセットは常に正です。 | -43200 から 50400 |\n| c | ISO 8601 日付 (PHP 5 で追加されました) | 2004-02-12T15:19:21+00:00 |\n| r | RFC 2822 フォーマットされた日付 | 例: Thu, 21 Dec 2000 16:01:07 +0200 |\n| U | UnixEpoch(1970年1月1日0時0分0秒)からの秒数 | time() も参照 |\n\n12. 5. 日付・時刻関数\n■date関数の例\nSample59.php\n[図解] Sample59.php の実行結果例として、区切り線（hr）を挟んで「2020年2月14日 9時43分11秒」「2020/02/14 09:43:11」「09:43:11 AM」「Friday」が表示される。\n<?php\n//「2020年1月1日 1時23分45秒」の形式\n$date1 = date(\"Y年n月j日 G時i分s秒\");\n\n//「2020/01/01 01:23:45」の形式\n$date2 = date(\"Y/m/d H:i:s\");\n\n//「01:23:45 AM」の形式\n$date3 = date(\"h:i:s A\");\n\n// 今日の曜日(Sunday〜Saturday)\n$date4 = date(\"l\");\n\n// 表示\necho $date1;\necho \"<hr>\";\necho $date2;\necho \"<hr>\";\necho $date3;\necho \"<hr>\";\necho $date4;\n?>\n\n12. 5. 日付・時刻関数\n■date関数の例\nフォーマット文字列で定義されている文字を出力する場合、バックスラッシュを付けてエスケープする必要があります。\nさらに「\\t」などの特別な意味を持つ文字に関しては、「\\\\t」のように2重にエスケープする必要があります。\n\nSample60.php\n[図解] Sample60.php の実行結果例として「Friday the 14th」が表示される。\n\n■タイムゾーンの設定について\n現在時刻が日本の時間となっていない場合には、以下の設定を行ってください。\n\nphp.ini\ndate.timezone=Asia/Tokyo\n\n※反映には、Apacheの再起動が必要。\n<?php\n$date = date(\"l \\\\t\\h\\\\e jS\");\necho $date;\n?>\ndate.timezone=Asia/Tokyo\n\n12. 5. 日付・時刻関数\n■mktime関数\nmktime関数は、日付をUnixのタイムスタンプとして取得します。\n\n・構文\nmktime ([ hour [, minute [, second [, month [, day [, year [, is_dst ] ] ] ] ] ] ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| hour | 「時」 ※マイナスは前日、23より大きい値は翌日。 |\n| minute | 「分」 ※マイナスは前の時刻、59より大きい値は次の時以降の時間。 |\n| second | 「秒」 ※マイナスは前の時刻、59より大きい値は次の分以降の時間。 |\n| month | 「月」 ※0以下は前年より前の月、13以上は翌年以降の月。 |\n| day | 「日」 ※0以下は前月の最終日より前の日、最終日以降は翌月の日。 |\n| year | 「年」 ※2桁または4桁。0-69は2000-2069に、70-100は1970-2000。 |\n| is_dst | サマータイムの設定。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 与えられた引数の Unix タイムスタンプを返します |\nmktime ([ hour [, minute [, second [, month [, day [, year [, is_dst ] ] ] ] ] ] ])\n\n12. 5. 日付・時刻関数\n■mktime関数の例\nSample61.php\n[図解] Sample61.php の実行結果として、区切り線（hr）を挟んで「3600」と「1582902000」が3行表示される。\n\n※実行結果は、タイムゾーンが「Asia/Tokyo」に設定されている場合\n<?php\n// 1970年1月1日 10時0分0秒\n$ts1 = mktime(10, 0, 0, 1, 1, 1970);\necho $ts1;\necho \"<hr>\";\n\n// 以下は同じ\n$ts2 = mktime(0, 0, 0, 2, 29, 2020);\n$ts3 = mktime(0, 0, 0, 3, 0, 2020);\n$ts4 = mktime(-24, 0, 0, 3, 1, 2020);\necho $ts2.\"<br>\\n\";\necho $ts3.\"<br>\\n\";\necho $ts4;\n?>\n\n12. 5. 日付・時刻関数\n■mktime関数とdate関数の組み合わせ例\nSample62.php\n[図解] Sample62.php の実行結果例として、区切り線（hr）を挟んで「2020年04月01日」「2020年02月15日」「2020年02月01日」「2020年02月29日」が表示される。\n<?php\n// 2020年4月1日\n$ts1 = mktime(0, 0, 0, 4, 1, 2020);\necho date(\"Y年m月d日\", $ts1);\necho \"<hr>\";\n\n// 明日の日付\n$ts2 = mktime(0, 0, 0, date(\"m\"), date(\"d\") + 1, date(\"Y\"));\necho date(\"Y年m月d日\", $ts2);\necho \"<hr>\";\n\n// 今月の1日\n$ts3 = mktime(0, 0, 0, date(\"m\"), 1, date(\"Y\"));\necho date(\"Y年m月d日\", $ts3);\necho \"<hr>\";\n\n// 今月の最終日\n$ts4 = mktime(0, 0, 0, date(\"m\") + 1, 0, date(\"Y\"));\necho date(\"Y年m月d日\", $ts4);\n?>\n\n12. 5. 日付・時刻関数\n■time関数\ntime関数は、現在のUnixタイムスタンプを返します。\n\n・構文\ntime( )\n\n・引数\nなし\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 現在のUnixタイムスタンプ |\n\nSample63.php\n[図解] Sample63.php の実行結果例として「2020-02-15」が表示される。\ntime( )\n<?php\n$tomorrow = time() + (24 * 60 * 60);\necho date(\"Y-m-d\", $tomorrow);\n?>\n\n12. 5. 日付・時刻関数\n■strtotime関数\nstrtotime関数は、英文形式の日付を Unix タイムスタンプに変換して返します。\n\n・構文\nstrtotime( time [, now ])\n\n・引数\n| 引数 | 説明 |\n| --- | --- |\n| time | 日付/時刻 文字列。有効な書式の詳細は、公式レファレンス参照。 |\n| now | フォーマットする（基準とする）タイムスタンプを指定します。省略した場合は、現在時刻。 |\n\n・戻り値\n| 項目 | 内容 |\n| --- | --- |\n| データ型 | int |\n| 値の説明 | 成功時はタイムスタンプ、そうでなければ FALSE を返します。 |\nstrtotime( time [, now ])\n\n12. 5. 日付・時刻関数\n■strtotime関数の例\nSample64.php\n[図解] Sample64.php の実行結果例として、区切り線（hr）を挟んで「2020/02/14」「2020/02/15」「2020/03/31」「2020/04/01」「2020/02/16」「2020/02/19」が表示される。\n<?php\n$now = strtotime(\"now\");\n$tomorrow = strtotime(\"tomorrow\");\n$lastday = strtotime(\"last day of next month\");\n$aprilfool = strtotime(\"2020/4/1\");\n$sunday = strtotime(\"next sunday\");\n$plus5day = strtotime(\"+5 day\");\n\necho date(\"Y/m/d\", $now);\necho \"<hr>\";\necho date(\"Y/m/d\", $tomorrow);\necho \"<hr>\";\necho date(\"Y/m/d\", $lastday);\necho \"<hr>\";\necho date(\"Y/m/d\", $aprilfool);\necho \"<hr>\";\necho date(\"Y/m/d\", $sunday);\necho \"<hr>\";\necho date(\"Y/m/d\", $plus5day);\n?>",
+  "studyMeta": {
+    "summary": "PHPの日付・時刻を扱う基本関数（date, mktime, time, strtotime）とUnixタイムスタンプの仕組みを学ぶ単元です。date() の多彩なフォーマット文字一覧、php.ini でのタイムゾーン設定（Asia/Tokyo）、mktime() を使った月末日・翌日の計算、strtotime() による英文形式からのタイムスタンプ変換を実例で習得します。",
+    "keyPoints": [
+      "Unixタイムスタンプは「1970年1月1日 0時0分0秒（UTC）からの経過秒数」を表す整数",
+      "date(format, timestamp) はタイムスタンプを指定フォーマット（Y/m/d H:i:s など）の文字列に変換する",
+      "php.ini で `date.timezone=Asia/Tokyo` を設定し Apache を再起動することで日本時間に合わせられる",
+      "mktime(時, 分, 秒, 月, 日, 年) は指定日時のUnixタイムスタンプを返し、日に 0 を指定すると前月の最終日を取得できる",
+      "time() は引数なしで現在のUnixタイムスタンプを返す",
+      "strtotime() は \"tomorrow\" や \"+5 day\"、\"last day of next month\" などの英文形式の日付文字列をタイムスタンプに変換する"
+    ],
+    "terms": [
+      {
+        "term": "Unixタイムスタンプ",
+        "meaning": "1970年1月1日 0時0分0秒からの経過秒数を整数で表した日時表現。"
+      },
+      {
+        "term": "date()",
+        "meaning": "指定したUnixタイムスタンプ（省略時は現在時刻）を書式文字列に従って日付文字列にフォーマットする関数。"
+      },
+      {
+        "term": "date.timezone",
+        "meaning": "php.ini でタイムゾーンを指定する設定項目。日本時間の場合は `Asia/Tokyo` を指定する。"
+      },
+      {
+        "term": "mktime()",
+        "meaning": "時・分・秒・月・日・年を指定してUnixタイムスタンプを取得する関数。"
+      },
+      {
+        "term": "time()",
+        "meaning": "現在のUnixタイムスタンプを int 型で返す関数。"
+      },
+      {
+        "term": "strtotime()",
+        "meaning": "\"now\" や \"+5 day\" などの英文形式の日付文字列をUnixタイムスタンプに変換する関数。"
+      }
+    ],
+    "quizzes": [
+      {
+        "type": "選択",
+        "question": "Unixタイムスタンプの基準となる日時として正しいものはどれか？",
+        "choices": [
+          "A. 1970年1月1日 0時0分0秒",
+          "B. 2000年1月1日 0時0分0秒",
+          "C. 1900年1月1日 0時0分0秒",
+          "D. 1980年1月1日 0時0分0秒"
+        ],
+        "answer": "A. 1970年1月1日 0時0分0秒",
+        "explanation": "Unixタイムスタンプ（Unix Epoch）は1970年1月1日 0時0分0秒からの経過秒数です。"
+      },
+      {
+        "type": "穴埋め",
+        "question": "date() で「2020/02/14 09:43:11」のようにゼロ埋め2桁で年月日・24時間表記の時分秒を出力するフォーマット文字列は `\"Y/m/d [ ____ ]:i:s\"` である。",
+        "answer": "H",
+        "explanation": "大文字の H は24時間単位で先頭にゼロをつける（00〜23）フォーマット文字です。"
+      },
+      {
+        "type": "選択",
+        "question": "`mktime(0, 0, 0, 3, 0, 2020)` が表す日付として正しいものはどれか？",
+        "choices": [
+          "A. 2020年2月29日",
+          "B. 2020年3月1日",
+          "C. 2020年2月28日",
+          "D. エラーになる"
+        ],
+        "answer": "A. 2020年2月29日",
+        "explanation": "mktime() の日（day）に0を指定すると前月の最終日になります。2020年は閏年のため2月29日になります。"
+      },
+      {
+        "type": "記述",
+        "question": "英文形式の文字列 `\"+5 day\"` をUnixタイムスタンプに変換するPHPの関数名を答えよ。",
+        "answer": "strtotime",
+        "explanation": "strtotime(\"+5 day\") のように英文形式の日付・相対表現をタイムスタンプに変換できます。"
+      }
+    ]
+  }
+}
